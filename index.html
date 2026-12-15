@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dein Geldhebel | Mehr Netto &amp; Rente – Kostenlose Checkliste</title>
+  <meta name="description" content="Kostenlose 2-Seiten-Checkliste für Arbeitnehmer &amp; Azubis: Wie du dir bis zu 300 € Krankenkassen-Bonus sicherst und damit deine Altersvorsorge hebelst.">
+  <meta name="theme-color" content="#0D1B2A">
+  <meta property="og:title" content="Bis zu 300 € Krankenkassen-Bonus sichern – und die Altersvorsorge hebeln">
+  <meta property="og:description" content="Kostenlose 2-Seiten-Checkliste für Arbeitnehmer &amp; Azubis von Dein Geldhebel.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#optin">Direkt zum Formular</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Dein Geldhebel – Startseite">
+        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <rect x="7" y="29" width="7" height="12" rx="1.5" fill="#FFFFFF"/>
+          <rect x="18" y="22" width="7" height="19" rx="1.5" fill="#FFFFFF"/>
+          <rect x="29" y="14" width="7" height="27" rx="1.5" fill="#FFFFFF"/>
+          <path d="M4 33 L38 9" stroke="#D4AF37" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M30.5 8.2 L40.5 7.5 L37 16.9 Z" fill="#D4AF37"/>
+          <path d="M11 44 L15 37.5 L19 44 Z" fill="#D4AF37"/>
+        </svg>
+        <span class="logo__text">Dein Geld<span>hebel</span></span>
+      </a>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <!-- ================= HERO ================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <span class="eyebrow">Kostenlose 2-Seiten-Checkliste für Arbeitnehmer &amp; Azubis</span>
+          <h1 id="hero-title">Wie du dir bis zu <span class="highlight">300&nbsp;€ Krankenkassen-Bonus</span> sicherst – und damit deine Altersvorsorge hebelst</h1>
+          <p class="hero__lead">Nutze den staatlichen Hebel, um deine Altersvorsorge smart zu optimieren und ungenutzte Zuschüsse freizuschalten.</p>
+
+          <ul class="trust-list">
+            <li>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#D4AF37"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#0D1B2A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>100&nbsp;% kostenlos &amp; unverbindlich</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#D4AF37"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#0D1B2A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Kompakt auf 2 Seiten – in 5 Minuten gelesen</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#D4AF37"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#0D1B2A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Unabhängige Finanzbildung, verständlich erklärt</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#D4AF37"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#0D1B2A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Abmeldung jederzeit mit einem Klick</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- ================= FORMULAR-KARTE ================= -->
+        <div class="card form-card" id="optin">
+          <h2>Jetzt kostenlose Checkliste sichern</h2>
+          <p class="form-card__sub">Trag dich ein – die Checkliste kommt sofort per E-Mail zu dir.</p>
+
+          <!--
+            FORM-ACTION EINTRAGEN:
+            Formspree:  action="https://formspree.io/f/DEINE_ID"            + data-submit-mode="ajax"
+            Brevo:      action="https://XXXX.sibforms.com/serve/XXXXXXXX"   + data-submit-mode="native"
+                        (Weiterleitung auf danke.html im Brevo-Formular einstellen)
+            Solange action leer ist, läuft der TESTMODUS → Weiterleitung auf danke.html.
+            Feldnamen FIRSTNAME / EMAIL entsprechen den Brevo-Standardattributen
+            und funktionieren ebenso mit Formspree.
+          -->
+          <form action="" method="POST" data-form="optin" data-submit-mode="ajax" data-redirect="danke.html" novalidate>
+            <div class="form-field">
+              <label for="vorname">Dein Vorname</label>
+              <input id="vorname" name="FIRSTNAME" type="text" autocomplete="given-name" placeholder="z. B. Max" required minlength="2" maxlength="40" data-firstname aria-describedby="vorname-error">
+              <p class="field-error" id="vorname-error">Bitte gib deinen Vornamen ein.</p>
+            </div>
+
+            <div class="form-field">
+              <label for="email">Deine beste E-Mail-Adresse</label>
+              <input id="email" name="EMAIL" type="email" autocomplete="email" inputmode="email" placeholder="name@beispiel.de" required maxlength="120" aria-describedby="email-error">
+              <p class="field-error" id="email-error">Bitte gib eine gültige E-Mail-Adresse ein.</p>
+            </div>
+
+            <!-- Honeypot gegen Spam-Bots (für Menschen unsichtbar) -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="website">Website</label>
+              <input id="website" class="hp-input" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" name="quelle" value="checkliste-krankenkassen-bonus">
+
+            <div class="checkbox">
+              <input id="datenschutz" name="OPT_IN" type="checkbox" value="1" required aria-describedby="datenschutz-error">
+              <div>
+                <label for="datenschutz">Ich stimme den <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzbestimmungen</a> zu.</label>
+                <p class="field-error" id="datenschutz-error">Bitte bestätige die Datenschutzbestimmungen.</p>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn--gold btn--block">Jetzt kostenlose Checkliste anfordern&nbsp;→</button>
+
+            <p class="form-error-msg" role="alert">Ups – das hat nicht geklappt. Bitte versuche es in einem Moment erneut.</p>
+            <p class="form-note">🔒 Kein Spam. Du erhältst eine Bestätigungs-E-Mail (Double-Opt-In) und kannst dich jederzeit abmelden.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VORTEILE ================= -->
+    <section class="section section--light" aria-labelledby="benefits-title">
+      <div class="container">
+        <div class="section__head">
+          <span class="kicker">Das steckt in der Checkliste</span>
+          <h2 id="benefits-title">Drei Hebel für mehr Netto &amp; Rente</h2>
+          <p>Kein Fachchinesisch – nur die Punkte, die für Arbeitnehmer und Azubis wirklich zählen.</p>
+        </div>
+
+        <div class="benefits">
+          <article class="benefit">
+            <div class="benefit__icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28"><path d="M14 3l9 4v6.5c0 5.4-3.8 10-9 11.5C8.8 23.5 5 18.9 5 13.5V7z" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linejoin="round"/><path d="M14 9v9M10 13.5h8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h3>1. 300&nbsp;€ Kassen-Hebel</h3>
+            <p>Wie gesetzlich Versicherte hohe Bonus-Auszahlungen für Vorsorge &amp; Sport mitnehmen und unkompliziert wechseln.</p>
+          </article>
+
+          <article class="benefit">
+            <div class="benefit__icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28"><path d="M4 22h20" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><path d="M6 18l5-5 4 3 7-8" stroke="#D4AF37" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 8H22v4.5" stroke="#D4AF37" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>2. Staatliche Zulagen &amp; Depot</h3>
+            <p>Wie Bonus-Geld statt auf dem Girokonto direkt in geförderte Bausteine für die Rente fließt.</p>
+          </article>
+
+          <article class="benefit">
+            <div class="benefit__icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28"><path d="M14 4L3 23h22z" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linejoin="round"/><path d="M14 11v5.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/><circle cx="14" cy="19.6" r="1.3" fill="#FFFFFF"/></svg>
+            </div>
+            <h3>3. Denkfehler vermeiden</h3>
+            <p>Worauf du bei Zusatzbeiträgen, Fristen und Förderanträgen achten musst.</p>
+          </article>
+        </div>
+
+        <div class="cta-band">
+          <a href="#optin" class="btn btn--gold">Jetzt kostenlose Checkliste anfordern&nbsp;→</a>
+          <p>Kostenlos · 2 Seiten · sofort per E-Mail</p>
+        </div>
+
+        <p class="disclaimer">Hinweis: Dein Geldhebel ist ein unabhängiges Finanzbildungsangebot. Die Inhalte dienen ausschließlich der allgemeinen Information und stellen keine Anlage-, Steuer- oder Versicherungsberatung dar. Bonushöhen und Förderbedingungen unterscheiden sich je nach Krankenkasse, Tarif und persönlicher Situation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <a class="logo" href="index.html" aria-label="Dein Geldhebel – Startseite">
+        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <rect x="7" y="29" width="7" height="12" rx="1.5" fill="#FFFFFF"/>
+          <rect x="18" y="22" width="7" height="19" rx="1.5" fill="#FFFFFF"/>
+          <rect x="29" y="14" width="7" height="27" rx="1.5" fill="#FFFFFF"/>
+          <path d="M4 33 L38 9" stroke="#D4AF37" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M30.5 8.2 L40.5 7.5 L37 16.9 Z" fill="#D4AF37"/>
+          <path d="M11 44 L15 37.5 L19 44 Z" fill="#D4AF37"/>
+        </svg>
+        <span class="logo__text">Dein Geld<span>hebel</span></span>
+      </a>
+      <ul class="footer-links">
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+      </ul>
+      <small>© <span data-year>2026</span> Dein Geldhebel | Mehr Netto &amp; Rente · Unabhängige Finanzbildung</small>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
