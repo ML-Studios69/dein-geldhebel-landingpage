@@ -597,6 +597,39 @@
     .rl-save-note { font-size: 0.8rem; color: #CBD5E1; }
 
 
+    /* Altersvorsorgedepot-Sparte */
+    .avd-intro { max-width: 760px; margin: 0 auto 32px; text-align: center; color: var(--muted); }
+    .avd-stand { display: inline-block; font-size: 0.78rem; font-weight: 600; color: var(--navy); background: #F4F6F9; border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; margin-top: 12px; }
+    .avd-subhead { font-size: 1.25rem; color: var(--navy); margin: 44px 0 16px; text-align: center; }
+    .avd-foerder-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .avd-foerder { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; text-align: center; box-shadow: var(--shadow); }
+    .avd-foerder-big { font-size: 1.7rem; font-weight: 800; color: var(--navy); line-height: 1.1; }
+    .avd-foerder-big span { color: var(--gold-hover); }
+    .avd-foerder p { font-size: 0.88rem; color: var(--muted); margin-top: 8px; }
+    .avd-example { margin-top: 16px; text-align: center; font-size: 0.92rem; color: var(--navy); }
+    .avd-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .avd-table { width: 100%; min-width: 620px; border-collapse: collapse; background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); font-size: 0.9rem; }
+    .avd-table th, .avd-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .avd-table thead th { background: var(--navy); color: var(--white); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    .avd-table tr.avd-hl td { background: rgba(212, 175, 55, 0.12); }
+    .avd-table td strong { color: var(--navy); }
+    .avd-check { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .avd-check li { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; font-size: 0.92rem; color: var(--muted); }
+    .avd-check li strong { display: block; color: var(--navy); margin-bottom: 4px; }
+    .avd-hebel { margin-top: 44px; background: var(--navy); color: var(--white); border-radius: var(--radius); padding: 28px; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 24px; align-items: center; }
+    .avd-hebel h3 { color: var(--gold); font-size: 1.35rem; margin-bottom: 8px; }
+    .avd-hebel p { color: #CBD5E1; font-size: 0.94rem; }
+    .avd-hebel-math { background: rgba(255,255,255,0.06); border: 1px solid rgba(212,175,55,0.35); border-radius: 12px; padding: 16px; font-size: 0.9rem; }
+    .avd-hebel-math div { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; }
+    .avd-hebel-math div:last-child { border-top: 1px solid rgba(255,255,255,0.15); margin-top: 4px; padding-top: 9px; font-weight: 800; color: var(--gold); }
+    .avd-hebel-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .avd-disclaimer { font-size: 0.8rem; color: var(--muted); text-align: center; max-width: 760px; margin: 24px auto 0; }
+    .avd-kids { display: flex; gap: 8px; flex-wrap: wrap; }
+    .avd-kid-btn { min-width: 46px; padding: 9px 12px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.06); color: var(--white); font-weight: 700; cursor: pointer; font-size: 0.95rem; }
+    .avd-kid-btn.active { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+    .avd-calc-hint { margin-top: 12px; font-size: 0.82rem; color: #CBD5E1; }
+    .avd-calc-hint strong { color: var(--gold); }
+
     /* Kassenkompass Banner */
     .kk-banner {
       background: var(--gold-soft);
@@ -679,6 +712,7 @@
       .hebel-panel--plain { padding: 0; }
       .calc-detail-list li { flex-direction: column; gap: 2px; }
       .check-card { padding: 20px 16px; }
+      .avd-hebel { grid-template-columns: 1fr; padding: 22px 18px; }
     }
   </style>
 </head>
@@ -701,6 +735,7 @@
       <nav class="nav-links">
         <a href="#so-laeufts">So läuft’s</a>
         <a href="#rechner">Geldhebel-Rechner</a>
+        <a href="#altersvorsorgedepot">Altersvorsorgedepot</a>
         <a href="#transparenz">Fair &amp; Transparent</a>
         <a href="#faq">FAQ</a>
         <a href="#finanzcheck" class="btn-gold">Check starten</a>
@@ -843,6 +878,7 @@
       <div class="hebel-tabs" role="tablist" aria-label="Rechner auswählen">
         <button type="button" class="hebel-tab active" data-panel="tab-rente" role="tab" aria-selected="true">Rentenlücken-Rechner</button>
         <button type="button" class="hebel-tab" data-panel="tab-zins" role="tab" aria-selected="false">Zinseszins-Rechner</button>
+        <button type="button" class="hebel-tab" data-panel="tab-avd" role="tab" aria-selected="false">Förder-Rechner</button>
       </div>
 
       <!-- HTML für Tab 1: Rentenlücken-Rechner (Komplettmodul: Info-Reiter 1 & 2 -> Selbständiger Rechner ab 16 J. & Renteneintritt mit 67) -->
@@ -1184,7 +1220,128 @@
         </div>
       </div>
 
+      <!-- Tab 3: Förder-Rechner Altersvorsorgedepot -->
+      <div class="hebel-panel hebel-panel--plain" id="tab-avd" style="display:none;">
+        <div class="calc-box">
+          <div>
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Dein Eigenbeitrag ins Altersvorsorgedepot</span>
+                <span style="color:var(--gold);" id="lbl-avd-beitrag">30 € / Monat</span>
+              </div>
+              <input type="range" id="rng-avd-beitrag" min="10" max="150" step="5" value="30" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Dein aktuelles Alter</span>
+                <span style="color:var(--gold);" id="lbl-avd-age">28 Jahre</span>
+              </div>
+              <input type="range" id="rng-avd-age" min="16" max="60" step="1" value="28" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label"><span>Kinder mit Kindergeldanspruch</span></div>
+              <div class="avd-kids" id="avd-kids">
+                <button type="button" class="avd-kid-btn active" data-kids="0">0</button>
+                <button type="button" class="avd-kid-btn" data-kids="1">1</button>
+                <button type="button" class="avd-kid-btn" data-kids="2">2</button>
+                <button type="button" class="avd-kid-btn" data-kids="3">3</button>
+                <button type="button" class="avd-kid-btn" data-kids="4">4+</button>
+              </div>
+            </div>
+            <p class="avd-calc-hint" id="avd-calc-hint">Tipp: Die ersten <strong>30 € im Monat</strong> bekommen die höchste Förderung (50 %) – genau den Betrag kannst du oft mit deinem Kassen-Bonus finanzieren.</p>
+          </div>
+
+          <div class="calc-output">
+            <div class="calc-kicker">Staatliche Zulage pro Jahr</div>
+            <div class="calc-big" id="avd-zulage">180 €</div>
+            <div class="calc-sub" id="avd-quote">= 50 % auf deinen Eigenbeitrag</div>
+            <ul class="calc-detail-list" style="margin-top:14px;">
+              <li><span>Dein Eigenbeitrag / Jahr</span><strong id="avd-eigen">360 €</strong></li>
+              <li><span>Grundzulage</span><strong id="avd-grund">180 €</strong></li>
+              <li><span>Kinderzulage</span><strong id="avd-kind">0 €</strong></li>
+              <li><span>Starterbonus (einmalig, unter 25)</span><strong id="avd-start">–</strong></li>
+              <li><span>Mögliches Depot mit 67*</span><strong id="avd-depot" style="color:var(--gold);">–</strong></li>
+              <li><span>davon selbst eingezahlt</span><strong id="avd-eingezahlt">–</strong></li>
+            </ul>
+            <div class="calc-sub" style="margin-top:10px;font-size:0.75rem;">* Beispielrechnung bei Ø 7 % p. a. vor Kosten &amp; Steuern, Kinderzulage für max. 18 Jahre. Keine Garantie.</div>
+          </div>
+        </div>
+      </div>
+
       <script>
+        (function () {
+          const rngB = document.getElementById('rng-avd-beitrag');
+          const rngA = document.getElementById('rng-avd-age');
+          let kids = 0;
+          const eur = n => Math.round(n).toLocaleString('de-DE') + ' €';
+
+          function zulagen(monthly, kidsCount) {
+            const e = monthly * 12;
+            if (e < 120) return { grund: 0, kind: 0 }; // Mindesteigenbeitrag 120 € / Jahr
+            const grund = 0.5 * Math.min(e, 360) + 0.25 * Math.max(0, Math.min(e, 1800) - 360);
+            const kind = kidsCount * Math.min(e, 300);
+            return { grund, kind };
+          }
+
+          function updateAvd() {
+            const monthly = Number(rngB.value);
+            const age = Number(rngA.value);
+            const years = Math.max(1, 67 - age);
+            const z = zulagen(monthly, kids);
+            const total = z.grund + z.kind;
+            const starter = age < 25 ? 200 : 0;
+
+            document.getElementById('lbl-avd-beitrag').textContent = `${monthly} € / Monat`;
+            document.getElementById('lbl-avd-age').textContent = `${age} Jahre`;
+            document.getElementById('avd-zulage').textContent = eur(total);
+            document.getElementById('avd-quote').textContent = `= ${Math.round(total / (monthly * 12) * 100)} % auf deinen Eigenbeitrag`;
+            document.getElementById('avd-eigen').textContent = eur(monthly * 12);
+            document.getElementById('avd-grund').textContent = eur(z.grund);
+            document.getElementById('avd-kind').textContent = eur(z.kind);
+            document.getElementById('avd-start').textContent = starter ? '+ 200 €' : '–';
+
+            // Monatliche Simulation bis 67: Eigenbeitrag monatlich, Zulagen einmal jährlich
+            const r = Math.pow(1.07, 1 / 12) - 1;
+            let depot = starter;
+            for (let m = 1; m <= years * 12; m++) {
+              depot = depot * (1 + r) + monthly;
+              if (m % 12 === 0) {
+                const y = m / 12;
+                depot += z.grund + (y <= 18 ? z.kind : 0);
+              }
+            }
+            document.getElementById('avd-depot').textContent = 'ca. ' + eur(Math.round(depot / 100) * 100);
+            document.getElementById('avd-eingezahlt').textContent = eur(monthly * 12 * years);
+
+            const hint = document.getElementById('avd-calc-hint');
+            hint.innerHTML = monthly <= 30
+              ? 'Tipp: Die ersten <strong>30 € im Monat</strong> bekommen die höchste Förderung (50 %) – genau den Betrag kannst du oft mit deinem Kassen-Bonus finanzieren.'
+              : monthly >= 150
+                ? 'Mit <strong>150 € im Monat</strong> holst du die volle Grundzulage von <strong>540 € im Jahr</strong>. Mehr wird nicht gefördert.'
+                : 'Ab 30 € gibt es auf jeden weiteren Euro <strong>25 % Zulage</strong> – bis 150 € im Monat.';
+          }
+
+          rngB.addEventListener('input', updateAvd);
+          rngA.addEventListener('input', updateAvd);
+          document.querySelectorAll('.avd-kid-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              document.querySelectorAll('.avd-kid-btn').forEach(b => b.classList.toggle('active', b === btn));
+              kids = Number(btn.dataset.kids);
+              updateAvd();
+            });
+          });
+          updateAvd();
+        })();
+      </script>
+
+      <script>
+        // Link aus der Altersvorsorgedepot-Sparte öffnet direkt den Förder-Rechner
+        document.addEventListener('DOMContentLoaded', () => {
+          const l = document.getElementById('avd-to-calc');
+          if (l) l.addEventListener('click', () => document.querySelector('.hebel-tab[data-panel="tab-avd"]').click());
+        });
         // Umschalten zwischen den Rechner-Tabs
         document.querySelectorAll('.hebel-tab').forEach(tab => {
           tab.addEventListener('click', () => {
@@ -1202,8 +1359,93 @@
     </div>
   </section>
 
+  <!-- Altersvorsorgedepot -->
+  <section class="block alt" id="altersvorsorgedepot">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">Neu ab 1. Januar 2027</div>
+        <h2>Das Altersvorsorgedepot: Was es ist &amp; wie du die Förderung hebelst</h2>
+        <p>Ein staatlich gefördertes Depot für deine Altersvorsorge. Es löst die Riester-Rente ab: Du legst frei in Fonds und ETFs an, der Staat legt Zulagen oben drauf, und die Kosten sind gedeckelt.</p>
+        <span class="avd-stand">Stand: Dezember 2026 · Gesetzliche Details können sich ändern</span>
+      </div>
+
+      <!-- Block 1: Förderung -->
+      <h3 class="avd-subhead">So viel legt der Staat drauf</h3>
+      <div class="avd-foerder-grid">
+        <div class="avd-foerder">
+          <div class="avd-foerder-big">30 € <span>→ 45 €</span></div>
+          <p><strong>50 % Zulage</strong> auf die ersten 30 € im Monat (360 € im Jahr)</p>
+        </div>
+        <div class="avd-foerder">
+          <div class="avd-foerder-big"><span>+ 25 %</span></div>
+          <p>auf jeden weiteren Euro <strong>von 30 bis 150 € im Monat</strong> – zusammen max. <strong>540 € im Jahr</strong></p>
+        </div>
+        <div class="avd-foerder">
+          <div class="avd-foerder-big"><span>+ 300 €</span></div>
+          <p><strong>Kinderzulage pro Kind</strong> und Jahr (100 % auf die ersten 25 € im Monat), solange Kindergeld bezogen wird</p>
+        </div>
+        <div class="avd-foerder">
+          <div class="avd-foerder-big"><span>+ 200 €</span></div>
+          <p><strong>Einmaliger Starterbonus</strong> für alle unter 25 Jahren</p>
+        </div>
+      </div>
+      <p class="avd-example">Gefördert werden alle – auch <strong>Selbstständige und Beamte</strong>. Mindesteigenbeitrag: 120 € im Jahr.<br />
+        Beispiel Familie mit 2 Kindern: <strong>30 € im Monat selbst</strong> = 360 € Eigenbeitrag + 180 € Grundzulage + 600 € Kinderzulage = <strong>1.140 € im Jahr im Depot</strong>.</p>
+      <div style="text-align:center;margin-top:16px;">
+        <a href="#rechner" class="btn-navy" id="avd-to-calc">Deine Zulage im Förder-Rechner ausrechnen →</a>
+      </div>
+
+      <!-- Block 2: Drei-Schichten-Modell -->
+      <h3 class="avd-subhead">Wo das Depot einzuordnen ist: das Drei-Schichten-Modell</h3>
+      <p class="avd-intro">Keine Schicht ist die alleinige Lösung. Die wichtigste Frage ist: <strong>Was ist dir wichtiger – Förderung oder Zugriff aufs Geld?</strong></p>
+      <div class="avd-table-wrap">
+        <table class="avd-table">
+          <thead>
+            <tr><th>Schicht</th><th>Beispiele</th><th>Förderung</th><th>Zugriff aufs Geld</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1. Basis</strong></td><td>Gesetzliche Rente, Basisrente</td><td>Beiträge heute steuerlich absetzbar</td><td>Kein Zugriff vor Rentenbeginn</td></tr>
+            <tr class="avd-hl"><td><strong>2. Gefördert</strong></td><td>Betriebliche Altersvorsorge, <strong>Altersvorsorgedepot</strong></td><td>Zulagen bzw. Steuer- &amp; SV-Vorteile heute</td><td>Eingeschränkt – bei vorzeitiger Entnahme muss die Förderung zurückgezahlt werden</td></tr>
+            <tr><td><strong>3. Privat</strong></td><td>Private Rentenversicherung, ETF-Police, freies Depot</td><td>Steuervorteile erst bei der Auszahlung</td><td>Flexibel – jederzeit verfügbar</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Block 3: Checkliste -->
+      <h3 class="avd-subhead">Worauf du beim Altersvorsorgedepot achten solltest</h3>
+      <ul class="avd-check">
+        <li><strong>⏳ Auszahlplan oder lebenslange Rente?</strong>Ein Auszahlplan endet oft mit 85. Jeder zweite Mann, der heute 27 ist, wird laut Statistik aber über 90 – Frauen noch älter. Eine lebenslange Rente zahlt, solange du lebst.</li>
+        <li><strong>💶 Kosten</strong>Für das Standardprodukt sind die Effektivkosten auf max. 1 % pro Jahr gedeckelt. Bei alten Riester-Verträgen waren 3–4 % keine Seltenheit.</li>
+        <li><strong>🌍 Breite Streuung</strong>Wo fließt dein Geld hin? Viele Länder, viele Unternehmen – auch kleinere – und ein Aktienanteil, der zu deiner Laufzeit und deinem Risikogefühl passt.</li>
+        <li><strong>🔁 Alter Riester-Vertrag?</strong>Bestehendes Riester-Guthaben kann ins Altersvorsorgedepot übertragen werden. Ob sich das lohnt, muss individuell geprüft werden.</li>
+        <li><strong>🏠 Eigenheim</strong>Gefördertes Guthaben kann unter Bedingungen für selbst genutztes Wohneigentum eingesetzt werden – nicht jeder Anbieter bietet das an.</li>
+        <li><strong>🧩 Nur ein Baustein</strong>Gefördert werden max. 150 € im Monat. Für eine große Rentenlücke reicht das allein meist nicht – es ist ein Baustein in deinem Gesamtplan.</li>
+      </ul>
+
+      <!-- Block 4: Geldhebel -->
+      <div class="avd-hebel">
+        <div>
+          <span class="calc-kicker" style="color:var(--gold);">Der Geldhebel</span>
+          <h3>Die 30 € im Monat finanziert deine Krankenkasse</h3>
+          <p>Viele gesetzliche Kassen zahlen dir für Vorsorge-Untersuchungen, Sport oder Impfungen einen Bonus von bis zu 300–400 € im Jahr. Legst du genau diesen Bonus ins Altersvorsorgedepot, bekommst du die höchste Förderstufe von 50 % – <strong style="color:var(--white);">fast ohne eigenes Geld aus deinem Netto.</strong></p>
+          <div class="avd-hebel-actions">
+            <a href="https://kassenkompass.de/bonusrechner.php?fra=19&bdt=eyJ2IjoiNTRRMjdWIiwidmFyIjoiYmVpdHJhZ3NzaWVnZXIifQ.R3WG_GiYsTs25WnvW3S1ng" target="_blank" rel="noopener noreferrer" class="btn-gold">Kassen-Bonus prüfen →</a>
+            <a href="danke.html#termin" class="btn-navy" style="border:1.5px solid rgba(255,255,255,0.3);">Im 15-Min.-Check durchrechnen</a>
+          </div>
+        </div>
+        <div class="avd-hebel-math">
+          <div><span>Kassen-Bonus</span><span>360 € / Jahr</span></div>
+          <div><span>+ Grundzulage (50 %)</span><span>180 € / Jahr</span></div>
+          <div><span>Im Depot</span><span>540 € / Jahr</span></div>
+        </div>
+      </div>
+
+      <p class="avd-disclaimer">Allgemeine Information, keine Anlage- oder Steuerberatung. Angaben nach aktuellem Stand des Gesetzes zur Reform der privaten Altersvorsorge; maßgeblich ist der Gesetzestext. Krankenkassen zahlen den Bonus für Gesundheitsvorsorge aus – nicht direkt ins Depot. Ob und wie viel deine Kasse zahlt, hängt von ihrem Bonusprogramm ab.</p>
+    </div>
+  </section>
+
   <!-- PDF Opt-in Sektion -->
-  <section class="block alt" id="pdf-sichern">
+  <section class="block" id="pdf-sichern">
     <div class="container">
       <div class="optin-box">
         <span class="section-eyebrow">Kostenloser Download</span>
@@ -1230,7 +1472,7 @@
   </section>
 
   <!-- Fair & Transparent -->
-  <section class="block" id="transparenz">
+  <section class="block alt" id="transparenz">
     <div class="container">
       <div class="section-head">
         <div class="section-eyebrow">Fair &amp; Transparent</div>
@@ -1251,7 +1493,7 @@
   </section>
 
   <!-- FAQ -->
-  <section class="block alt" id="faq">
+  <section class="block" id="faq">
     <div class="container" style="max-width:780px;">
       <div class="section-head">
         <div class="section-eyebrow">Häufige Fragen</div>
@@ -1264,6 +1506,10 @@
       <details>
         <summary>Muss ich meine Krankenkasse wechseln, um den Bonus zu bekommen?</summary>
         <p>Nicht zwingend. Viele gesetzliche Krankenkassen zahlen bereits bestehende Boni (oft 100–300 € im Jahr) für Zahnvorsorge, Sport oder Impfungen – man muss sie nur aktiv einreichen. Falls deine Kasse kaum Bonus zahlt oder einen hohen Zusatzbeitrag verlangt, kannst du über <strong>Kassenkompass.de</strong> in wenigen Minuten vergleichen.</p>
+      </details>
+      <details>
+        <summary>Was ist das Altersvorsorgedepot und für wen lohnt es sich?</summary>
+        <p>Das Altersvorsorgedepot ersetzt ab 2027 die Riester-Rente. Du sparst in Fonds bzw. ETFs, der Staat zahlt Zulagen: 50 % auf die ersten 30 € im Monat, 25 % bis 150 € im Monat (max. 540 € im Jahr), bis zu 300 € je Kind und einmalig 200 € für unter 25-Jährige. Gefördert wird jeder, auch Selbstständige und Beamte. Besonders stark ist der Hebel bei kleinen Beiträgen und für Familien.</p>
       </details>
       <details>
         <summary>Lohnt sich das auch als Azubi, Student oder in Teilzeit?</summary>
