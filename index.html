@@ -1098,7 +1098,7 @@
             <li>🔒 anonym, ohne Anmeldung</li>
             <li>📊 sofortiges Ergebnis</li>
           </ul>
-          <button type="button" class="btn-gold check-intro-btn" id="btn-start-check">Check starten →</button>
+          <button type="button" class="btn-gold check-intro-btn" id="btn-start-check">Finanzcheck starten →</button>
         </div>
 
         <!-- Quiz Container -->
@@ -1147,7 +1147,7 @@
             <a href="danke.html#termin" class="btn-navy" id="btn-to-termin">Kostenlosen 30-Minuten-Check anfragen →</a>
           </div>
           <div style="text-align:center;margin-top:14px;">
-            <button type="button" class="skip-link" id="btn-restart">Check neu starten</button>
+            <button type="button" class="skip-link" id="btn-restart">Finanzcheck neu beginnen</button>
           </div>
         </div>
       </div>
@@ -2249,6 +2249,23 @@
     const btnBack = document.getElementById('btn-back');
     const btnNext = document.getElementById('btn-next');
 
+    // Professionelle Anzeigetexte der Antwort-Buttons (die gespeicherten Werte bleiben unverändert)
+    const OPTION_LABELS = {
+      age: { 'Unter 30': 'Unter 30 Jahre', '30 bis 39': '30 – 39 Jahre', '40 bis 59': '40 – 59 Jahre', '60 oder älter': '60 Jahre und älter' },
+      living: { 'Allein': 'Alleinstehend', 'Mit Partner (nicht verheiratet)': 'In Partnerschaft (unverheiratet)', 'Verheiratet / eingetragene Partnerschaft': 'Verheiratet / eingetragene Lebenspartnerschaft' },
+      children: { 'Keine': 'Keine Kinder', '1': '1 Kind', '2': '2 Kinder', '3 oder mehr': '3 oder mehr Kinder' },
+      childrenWish: { 'Ja, in den nächsten Jahren': 'Ja, in den kommenden Jahren', 'Vielleicht': 'Noch offen', 'Nein': 'Nein' },
+      pets: { 'Ja': 'Ja, im Haushalt leben Haustiere', 'Nein': 'Nein, keine Haustiere' },
+      job: { 'Angestellt': 'Angestellt', 'Selbstständig': 'Selbstständig', 'Verbeamtet': 'Verbeamtet', 'In Elternzeit': 'Elternzeit', 'In Ausbildung': 'Ausbildung', 'Im Studium': 'Studium', 'In Rente / Pension': 'Ruhestand (Rente / Pension)', 'Aktuell nicht berufstätig': 'Derzeit nicht erwerbstätig', 'Anderes': 'Sonstiges' },
+      workHours: { 'Teilzeit (25 Std. oder mehr)': 'Teilzeit (ab 25 Wochenstunden)', 'Teilzeit (unter 25 Stunden)': 'Teilzeit (unter 25 Wochenstunden)', 'Minijob': 'Minijob / geringfügige Beschäftigung', 'Anderes': 'Sonstiges' },
+      tracking: { 'Sehr genau, ich tracke sie': 'Sehr genau – ich führe ein Haushaltsbuch oder nutze eine App', 'So ungefähr': 'Ungefähr – ich habe einen groben Überblick', 'Ehrlich gesagt kaum': 'Eher wenig – hier gibt es noch Potenzial' },
+      housing: { 'Zur Miete': 'Zur Miete', 'Eigentum mit laufendem Kredit': 'Wohneigentum mit laufender Finanzierung', 'Eigentum abbezahlt': 'Wohneigentum (schuldenfrei)', 'Andere': 'Sonstige Wohnform' },
+      assets: { 'Depot (Aktien, ETFs und Fonds)': 'Wertpapierdepot (Aktien, ETFs, Fonds)', 'Anteile an Unternehmen (nicht börsennotiert)': 'Unternehmensbeteiligungen (nicht börsennotiert)', 'Rente oder Lebensversicherung': 'Renten- oder Lebensversicherung', 'Gold, Silber oder andere Edelmetalle': 'Edelmetalle (z. B. Gold, Silber)', 'Krypto': 'Kryptowerte', 'Bisher nichts davon': 'Keine der genannten Anlagen' },
+      retirement: { 'Gesetzliche Rente': 'Gesetzliche Rentenversicherung', 'Pension': 'Beamtenversorgung (Pension)', 'Riester, Rürup oder Altersvorsorgedepot': 'Riester-/Rürup-Rente oder Altersvorsorgedepot', 'Eigenes Depot fürs Alter': 'Eigenes Wertpapierdepot für den Ruhestand', 'Weiß ich nicht genau': 'Kann ich nicht genau sagen' },
+      pensionInfo: { 'Ja, ich kenne meine Renteninformation': 'Ja, meine Renteninformation liegt mir vor', 'So grob': 'Ungefähr', 'Nein': 'Nein, noch nicht' }
+    };
+    const optLabel = (qid, opt) => (OPTION_LABELS[qid] && OPTION_LABELS[qid][opt]) || opt;
+
     // Je Schritt werden zwei thematisch passende Fragen gemeinsam angezeigt (16 Fragen in 8 Schritten)
     const PAGES = [
       ['age', 'living'],
@@ -2303,7 +2320,7 @@
         if (s === qs[0].stage) pill.classList.add('active');
       }
       btnBack.disabled = currentIndex === 0;
-      btnNext.textContent = currentIndex === total - 1 ? 'Mein Ergebnis anzeigen ✓' : 'Weiter →';
+      btnNext.textContent = currentIndex === total - 1 ? 'Auswertung anzeigen →' : 'Weiter →';
 
       inputArea.innerHTML = '';
       inputArea.classList.toggle('q-page--wide', qs.some(q => q.type === 'multi' && q.options.length > 6));
@@ -2327,7 +2344,7 @@
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'opt-btn' + (q.type === 'multi' ? ' multi' : '') + (isSel ? ' selected' : '');
-            btn.innerHTML = `<span>${opt}</span><span class="opt-check">${isSel ? '✓' : ''}</span>`;
+            btn.innerHTML = `<span>${optLabel(q.id, opt)}</span><span class="opt-check">${isSel ? '✓' : ''}</span>`;
             btn.onclick = () => {
               if (q.type === 'single') {
                 answers[q.id] = opt;
@@ -2371,7 +2388,7 @@
             const skip = document.createElement('button');
             skip.type = 'button';
             skip.className = 'skip-link' + (answers[q.id] === 'Keine Angabe' ? ' is-active' : '');
-            skip.textContent = answers[q.id] === 'Keine Angabe' ? '✓ Keine Angabe (wieder eintragen? Einfach Zahl eingeben)' : 'Möchte ich lieber nicht angeben';
+            skip.textContent = answers[q.id] === 'Keine Angabe' ? '✓ Keine Angabe – zum Ändern einfach einen Betrag eintragen' : 'Keine Angabe';
             skip.onclick = () => { answers[q.id] = 'Keine Angabe'; input.value = ''; renderQuestion(); };
             wrap.appendChild(skip);
           }
