@@ -44,32 +44,56 @@
     h1 { font-size: 1.7rem; color: var(--navy); margin-bottom: 8px; }
     h2 { font-size: 1.3rem; color: var(--navy); margin-bottom: 8px; }
     p { color: var(--muted); margin-bottom: 16px; }
+    /* Veredelte Haupt-Buttons (Gold) */
     .btn-gold {
-      background: var(--gold);
-      color: var(--navy);
+      background: linear-gradient(180deg, #E3C14C 0%, #D4AF37 100%);
+      color: #0D1B2A;
       font-weight: 700;
-      padding: 13px 22px;
+      padding: 12px 22px;
       border-radius: 999px;
       text-decoration: none;
-      border: none;
+      border: 1px solid #C5A028;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
       cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.18s ease;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      font-size: 0.96rem;
     }
-    .btn-gold:hover { background: var(--gold-hover); }
+    .btn-gold:hover {
+      background: linear-gradient(180deg, #EAC95A 0%, #CFA92E 100%);
+      transform: translateY(-1.5px);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+    .btn-gold:active {
+      transform: translateY(0);
+    }
+
+    /* Veredelte Sekundär-Buttons (Navy) */
     .btn-navy {
-      background: var(--navy);
-      color: var(--white);
+      background: linear-gradient(180deg, #1E344E 0%, #0D1B2A 100%);
+      color: #FFFFFF;
       font-weight: 700;
-      padding: 13px 22px;
+      padding: 12px 22px;
       border-radius: 999px;
       text-decoration: none;
+      border: 1px solid #263F5C;
+      box-shadow: 0 4px 14px rgba(13, 27, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.18s ease;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      font-size: 0.96rem;
+    }
+    .btn-navy:hover {
+      background: linear-gradient(180deg, #253F5E 0%, #132539 100%);
+      border-color: #D4AF37;
+      transform: translateY(-1.5px);
+      box-shadow: 0 6px 18px rgba(13, 27, 42, 0.3);
     }
     .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
     .form-row { margin-bottom: 14px; }
