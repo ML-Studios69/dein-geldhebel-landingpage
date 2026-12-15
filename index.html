@@ -849,6 +849,131 @@
       .js .reveal { opacity: 1; transform: none; transition: none; }
       .card:hover, .avd-foerder:hover, .avd-check li:hover { transform: none; }
     }
+    /* =========================================================
+       Geldhebel-Rechner: modernisiert (mehr Platz, klare Zahlen)
+       ========================================================= */
+    #rechner { padding-top: 88px; padding-bottom: 96px; }
+    #rechner .container { max-width: 1180px; }
+    #rechner .section-head { margin-bottom: 36px; }
+
+    /* Tabs als moderne Auswahlkarten */
+    #rechner .hebel-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: 900px; margin: 0 auto 28px; }
+    #rechner .hebel-tab {
+      display: flex; align-items: center; gap: 12px; text-align: left;
+      padding: 14px 18px; border-radius: 16px; border: 1.5px solid var(--border);
+      background: var(--white); color: var(--navy); font-size: 1rem; font-weight: 800;
+      box-shadow: 0 4px 14px rgba(8, 20, 37, 0.06);
+    }
+    #rechner .hebel-tab .tab-ico { font-size: 1.5rem; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: var(--bg); flex-shrink: 0; }
+    #rechner .hebel-tab .tab-txt { display: flex; flex-direction: column; line-height: 1.2; }
+    #rechner .hebel-tab small { font-size: 0.76rem; font-weight: 600; color: var(--muted); margin-top: 3px; }
+    #rechner .hebel-tab:hover { border-color: var(--gold); transform: translateY(-2px); }
+    #rechner .hebel-tab.active {
+      background: linear-gradient(150deg, #143A66 0%, #081425 100%); color: #FFFFFF; border-color: transparent;
+      box-shadow: 0 14px 30px rgba(8, 20, 37, 0.28), 0 0 0 2px rgba(232, 181, 35, 0.55);
+    }
+    #rechner .hebel-tab.active .tab-ico { background: rgba(232, 181, 35, 0.18); }
+    #rechner .hebel-tab.active small { color: #F8CF4A; }
+
+    /* Panels: großzügiger, mit Tiefe */
+    #rechner .hebel-panel, #rechner .calc-box {
+      border-radius: 24px;
+      background:
+        radial-gradient(700px 300px at 100% 0%, rgba(232, 181, 35, 0.10), transparent 60%),
+        radial-gradient(600px 320px at 0% 100%, rgba(41, 98, 168, 0.28), transparent 60%),
+        linear-gradient(160deg, #0B1B33 0%, #081425 100%);
+      box-shadow: 0 30px 60px rgba(8, 20, 37, 0.25);
+    }
+    #rechner .hebel-panel { padding: 48px; }
+    #rechner .hebel-panel--plain { background: none; box-shadow: none; padding: 0; }
+    #rechner .calc-box { padding: 48px; gap: 48px; grid-template-columns: 1.05fr 0.95fr; align-items: stretch; }
+    #rl-calc-view > div[style*="grid-template-columns"] { gap: 48px !important; align-items: stretch !important; }
+
+    /* Eingaben */
+    #rechner .slider-group { margin-bottom: 30px; }
+    #rechner .slider-label { align-items: flex-start; gap: 16px; margin-bottom: 14px; font-size: 1rem; }
+    #rechner .slider-label > span:first-child { display: flex; flex-direction: column; }
+    #rechner .slider-hint { font-size: 0.8rem; font-weight: 500; color: #94A3B8; margin-top: 2px; }
+    #rechner .slider-label > span:last-child:not(:first-child) {
+      white-space: nowrap; flex-shrink: 0;
+      background: rgba(232, 181, 35, 0.14); border: 1px solid rgba(232, 181, 35, 0.35);
+      color: #F8CF4A !important; font-weight: 800; font-variant-numeric: tabular-nums;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.95rem;
+    }
+    #rechner input[type="range"] {
+      -webkit-appearance: none; appearance: none; height: 8px; border-radius: 999px; outline: none;
+      background: linear-gradient(90deg, #F8CF4A 0%, #E2A917 var(--fill, 50%), rgba(255,255,255,0.14) var(--fill, 50%));
+    }
+    #rechner input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%;
+      background: #FFFFFF; border: 4px solid #E8B523; box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+      cursor: grab; transition: transform .15s ease;
+    }
+    #rechner input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.12); }
+    #rechner input[type="range"]::-moz-range-thumb {
+      width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; border: 4px solid #E8B523;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.35); cursor: grab;
+    }
+    #rechner input[type="range"]:focus-visible { box-shadow: 0 0 0 3px rgba(232, 181, 35, 0.45); }
+    #rechner .toggle-row {
+      padding: 16px 18px; border-radius: 14px; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12); font-size: 0.92rem; gap: 14px;
+    }
+    #rechner .toggle-row input[type="checkbox"] { width: 22px; height: 22px; accent-color: #E8B523; flex-shrink: 0; }
+
+    /* Ergebnis-Karte */
+    #rechner .calc-output {
+      padding: 36px 32px; border-radius: 20px; display: flex; flex-direction: column; justify-content: center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    #rechner .calc-kicker { font-size: 0.78rem; letter-spacing: 0.1em; color: #94A3B8; }
+    #rechner .calc-big {
+      font-size: clamp(2.6rem, 5.2vw, 3.6rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.05;
+      margin: 10px 0 8px; font-variant-numeric: tabular-nums; color: #F8CF4A;
+    }
+    #rechner .num-val { white-space: nowrap; }
+    #rechner .num-unit { display: inline-block; margin-left: 8px; font-size: 0.38em; font-weight: 700; letter-spacing: 0; color: #CBD5E1; vertical-align: middle; }
+    #rechner .num-pre { display: inline-block; margin-right: 6px; font-size: 0.45em; font-weight: 700; color: #94A3B8; vertical-align: middle; }
+    #rechner .calc-sub { font-size: 0.88rem; color: #CBD5E1; }
+    #rechner .calc-detail-list { margin-top: 6px; }
+    #rechner .calc-detail-list li { padding: 12px 0; font-size: 0.9rem; align-items: center; }
+    #rechner .calc-detail-list strong { font-size: 1rem; font-variant-numeric: tabular-nums; }
+    #rechner .calc-detail-list strong .num-pre { font-size: 0.8em; }
+    #rechner .rl-save-highlight {
+      margin-top: 20px; padding: 24px 20px; border-radius: 18px;
+      background: linear-gradient(160deg, rgba(248, 207, 74, 0.22) 0%, rgba(226, 169, 23, 0.08) 100%);
+      border: 1.5px solid rgba(232, 181, 35, 0.75);
+      box-shadow: 0 12px 30px rgba(232, 181, 35, 0.18);
+    }
+    #rechner .rl-save-label { font-size: 0.78rem; letter-spacing: 0.08em; color: #F8FAFC; }
+    #rechner .rl-save-amount { font-size: clamp(2.2rem, 4.4vw, 2.9rem); font-weight: 900; letter-spacing: -0.03em; color: #F8CF4A; margin: 8px 0 4px; font-variant-numeric: tabular-nums; }
+    #rechner .rl-save-amount .num-unit { color: #F8FAFC; }
+    #rechner .rl-locked { padding: 12px 4px; }
+    #rechner .rl-locked-icon { font-size: 2.6rem; }
+    #rechner .avd-calc-hint { font-size: 0.88rem; line-height: 1.5; padding: 14px 16px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px dashed rgba(232,181,35,0.35); }
+    #rechner .avd-kid-btn { min-width: 52px; padding: 11px 14px; border-radius: 12px; }
+
+    @media (max-width: 900px) {
+      #rechner .calc-box { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      #rechner { padding-top: 64px; padding-bottom: 64px; }
+      #rechner .hebel-tabs { gap: 8px; }
+      #rechner .hebel-tab { flex-direction: column; text-align: center; gap: 6px; padding: 12px 6px; font-size: 0.86rem; }
+      #rechner .hebel-tab .tab-txt { align-items: center; }
+      #rechner .hebel-tab .tab-ico { width: 38px; height: 38px; font-size: 1.25rem; }
+      #rechner .hebel-tab small { display: none; }
+      #rechner .hebel-panel, #rechner .calc-box { padding: 26px 18px; border-radius: 20px; }
+      #rechner .hebel-panel--plain { padding: 0; }
+      #rechner .calc-box { gap: 28px; }
+      #rl-calc-view > div[style*="grid-template-columns"] { gap: 28px !important; }
+      #rechner .calc-output { padding: 28px 18px; }
+      #rechner .slider-label { font-size: 0.95rem; }
+      #rechner .calc-detail-list li { flex-direction: row; }
+    }
+
   </style>
 </head>
 <body>
@@ -1016,6 +1141,34 @@
 
   <!-- Geldhebel-Rechner: Tab 1 Rentenlücke, Tab 2 Zinseszins -->
   <section class="block" id="rechner">
+    <script>
+      // Zahlen in den Rechnern weich hochzählen und Einheit kleiner darstellen
+      window.setNum = function (el, value, opts) {
+        if (!el) return;
+        opts = opts || {};
+        const fmt = n => Math.round(n).toLocaleString('de-DE');
+        const pre = opts.pre ? `<span class="num-pre">${opts.pre}</span>` : '';
+        const unit = opts.unit ? `<span class="num-unit">${opts.unit}</span>` : '';
+        const from = Number(el.dataset.num || value);
+        el.dataset.num = value;
+        const render = n => { el.innerHTML = `${pre}<span class="num-val">${fmt(n)}&nbsp;€</span>${unit}`; };
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || from === value) return render(value);
+        cancelAnimationFrame(el._raf);
+        const t0 = performance.now(), dur = 380;
+        const step = t => {
+          const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+          render(from + (value - from) * e);
+          if (p < 1) el._raf = requestAnimationFrame(step);
+        };
+        el._raf = requestAnimationFrame(step);
+      };
+      // Goldene Füllung der Schieberegler
+      window.paintRange = function (r) {
+        const p = (r.value - r.min) / (r.max - r.min) * 100;
+        r.style.setProperty('--fill', p + '%');
+      };
+      document.addEventListener('input', e => { if (e.target.matches('input[type="range"]')) window.paintRange(e.target); });
+    </script>
     <div class="container">
       <div class="section-head">
         <div class="section-eyebrow">Geldhebel-Rechner</div>
@@ -1024,9 +1177,9 @@
       </div>
 
       <div class="hebel-tabs" role="tablist" aria-label="Rechner auswählen">
-        <button type="button" class="hebel-tab active" data-panel="tab-rente" role="tab" aria-selected="true">Rentenlücken-Rechner</button>
-        <button type="button" class="hebel-tab" data-panel="tab-zins" role="tab" aria-selected="false">Zinseszins-Rechner</button>
-        <button type="button" class="hebel-tab" data-panel="tab-avd" role="tab" aria-selected="false">Förder-Rechner</button>
+        <button type="button" class="hebel-tab active" data-panel="tab-rente" role="tab" aria-selected="true"><span class="tab-ico" aria-hidden="true">📉</span><span class="tab-txt">Rentenlücke<small>Was brauchst du mit 67?</small></span></button>
+        <button type="button" class="hebel-tab" data-panel="tab-zins" role="tab" aria-selected="false"><span class="tab-ico" aria-hidden="true">📈</span><span class="tab-txt">Zinseszins<small>Was wird aus deinem Bonus?</small></span></button>
+        <button type="button" class="hebel-tab" data-panel="tab-avd" role="tab" aria-selected="false"><span class="tab-ico" aria-hidden="true">🏛️</span><span class="tab-txt">Förderung<small>Zulagen fürs Vorsorgedepot</small></span></button>
       </div>
 
       <!-- HTML für Tab 1: Rentenlücken-Rechner (Komplettmodul: Info-Reiter 1 & 2 -> Selbständiger Rechner ab 16 J. & Renteneintritt mit 67) -->
@@ -1160,7 +1313,7 @@
             <div>
               <div class="slider-group">
                 <div class="slider-label">
-                  <span>Dein aktuelles Alter (ab 16 J. bis zum Rentenbeginn mit 67)</span>
+                  <span>Dein aktuelles Alter<small class="slider-hint" id="rl-years-hint">noch 39 Jahre bis zur Rente mit 67</small></span>
                   <span style="color:var(--gold);" id="rl-age-lbl">28 Jahre</span>
                 </div>
                 <input type="range" id="rl-age" min="16" max="66" step="1" value="28" />
@@ -1173,14 +1326,14 @@
 
               <div class="slider-group">
                 <div class="slider-label">
-                  <span>Renteneintrittsalter</span>
-                  <span style="color:var(--gold);">67 Jahre (Regelaltersgrenze)</span>
+                  <span>Renteneintrittsalter<small class="slider-hint">gesetzliche Regelaltersgrenze</small></span>
+                  <span style="color:var(--gold);">67 Jahre</span>
                 </div>
               </div>
 
               <div class="slider-group">
                 <div class="slider-label">
-                  <span>Wunsch-Nettoeinkommen in der Rente (heutige Kaufkraft)</span>
+                  <span>Wunsch-Netto in der Rente<small class="slider-hint">in heutiger Kaufkraft</small></span>
                   <span style="color:var(--gold);" id="rl-netto-lbl">2.500 € / Monat</span>
                 </div>
                 <input type="range" id="rl-netto" min="800" max="6500" step="100" value="2500" />
@@ -1288,7 +1441,8 @@
 
           const yearsToRetire = Math.max(1, retireAge - age);
 
-          document.getElementById('rl-age-lbl').textContent = `${age} Jahre (noch ${yearsToRetire} J. bis Rente)`;
+          document.getElementById('rl-age-lbl').textContent = `${age} Jahre`;
+          document.getElementById('rl-years-hint').textContent = `noch ${yearsToRetire} ${yearsToRetire === 1 ? 'Jahr' : 'Jahre'} bis zur Rente mit 67`;
           document.getElementById('rl-netto-lbl').textContent = `${targetNetToday.toLocaleString('de-DE')} € / Monat`;
 
           const inflationFactor = Math.pow(1.02, yearsToRetire);
@@ -1302,9 +1456,9 @@
             ? Math.round(capitalNeed / ((Math.pow(1 + rMonth, months) - 1) / rMonth))
             : 0;
 
-          document.getElementById('rl-target-future').textContent = `${targetNetFuture.toLocaleString('de-DE')} € / Monat`;
-          document.getElementById('rl-capital-need').textContent = `ca. ${capitalNeed.toLocaleString('de-DE')} €`;
-          document.getElementById('rl-monthly-save').textContent = `ca. ${requiredMonthlySave.toLocaleString('de-DE')} € / Monat`;
+          setNum(document.getElementById('rl-target-future'), targetNetFuture, { unit: '/ Monat' });
+          setNum(document.getElementById('rl-capital-need'), capitalNeed, { pre: 'ca.' });
+          setNum(document.getElementById('rl-monthly-save'), requiredMonthlySave, { pre: 'ca.', unit: '/ Monat' });
 
           // Ergebnis erst zeigen, wenn die Inflation eingerechnet ist
           document.getElementById('rl-result-locked').hidden = withInflation;
@@ -1340,7 +1494,7 @@
           <div>
             <div class="slider-group">
               <div class="slider-label">
-                <span>Jährlicher Kassen-Bonus &amp; Ersparnis</span>
+                <span>Kassen-Bonus &amp; Ersparnis<small class="slider-hint">pro Jahr investiert</small></span>
                 <span style="color:var(--gold);" id="lbl-bonus">300 € / Jahr</span>
               </div>
               <input type="range" id="rng-bonus" min="100" max="800" step="50" value="300" />
@@ -1348,7 +1502,7 @@
 
             <div class="slider-group">
               <div class="slider-label">
-                <span>Anlagedauer bis zur Rente</span>
+                <span>Anlagedauer<small class="slider-hint">bis zur Rente</small></span>
                 <span style="color:var(--gold);" id="lbl-years">30 Jahre</span>
               </div>
               <input type="range" id="rng-years" min="10" max="40" step="1" value="30" />
@@ -1374,7 +1528,7 @@
           <div>
             <div class="slider-group">
               <div class="slider-label">
-                <span>Dein Eigenbeitrag ins Altersvorsorgedepot</span>
+                <span>Dein Eigenbeitrag<small class="slider-hint">ins Altersvorsorgedepot</small></span>
                 <span style="color:var(--gold);" id="lbl-avd-beitrag">30 € / Monat</span>
               </div>
               <input type="range" id="rng-avd-beitrag" min="10" max="150" step="5" value="30" />
@@ -1443,7 +1597,7 @@
 
             document.getElementById('lbl-avd-beitrag').textContent = `${monthly} € / Monat`;
             document.getElementById('lbl-avd-age').textContent = `${age} Jahre`;
-            document.getElementById('avd-zulage').textContent = eur(total);
+            setNum(document.getElementById('avd-zulage'), total, { unit: '/ Jahr' });
             document.getElementById('avd-quote').textContent = `= ${Math.round(total / (monthly * 12) * 100)} % auf deinen Eigenbeitrag`;
             document.getElementById('avd-eigen').textContent = eur(monthly * 12);
             document.getElementById('avd-grund').textContent = eur(z.grund);
@@ -1460,7 +1614,7 @@
                 depot += z.grund + (y <= 18 ? z.kind : 0);
               }
             }
-            document.getElementById('avd-depot').textContent = 'ca. ' + eur(Math.round(depot / 100) * 100);
+            setNum(document.getElementById('avd-depot'), Math.round(depot / 100) * 100, { pre: 'ca.' });
             document.getElementById('avd-eingezahlt').textContent = eur(monthly * 12 * years);
 
             const hint = document.getElementById('avd-calc-hint');
@@ -1484,6 +1638,9 @@
         })();
       </script>
 
+      <script>
+        document.querySelectorAll('#rechner input[type="range"]').forEach(r => window.paintRange(r));
+      </script>
       <script>
         // Link aus der Altersvorsorgedepot-Sparte öffnet direkt den Förder-Rechner
         document.addEventListener('DOMContentLoaded', () => {
@@ -2155,7 +2312,7 @@
       const futureVal = totalAnnual * ((Math.pow(1 + rate, years) - 1) / rate);
       const plainVal = totalAnnual * years;
 
-      document.getElementById('calc-result').textContent = `${Math.round(futureVal).toLocaleString('de-DE')} €`;
+      setNum(document.getElementById('calc-result'), Math.round(futureVal));
       document.getElementById('calc-compare').textContent = `Auf dem Girokonto (0 %): ${plainVal.toLocaleString('de-DE')} €`;
     }
     rngBonus.addEventListener('input', updateCalc);
