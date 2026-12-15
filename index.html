@@ -566,6 +566,25 @@
     }
     .calc-detail-list strong { color: var(--white); white-space: nowrap; }
 
+    /* Rentenlücken-Rechner: Ergebnis erst nach Inflations-Häkchen */
+    .rl-locked { padding: 8px 4px 4px; }
+    .rl-locked-icon { font-size: 2rem; margin-bottom: 6px; }
+    .rl-locked p { font-size: 0.9rem; color: #CBD5E1; margin: 10px 0 16px; }
+    .rl-locked p strong { color: var(--white); }
+    #rl-result:not([hidden]) { animation: rlReveal 0.45s ease both; }
+    @keyframes rlReveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .rl-save-highlight {
+      margin-top: 14px;
+      padding: 16px 14px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(227, 193, 76, 0.22) 0%, rgba(212, 175, 55, 0.12) 100%);
+      border: 1.5px solid #D4AF37;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.18);
+    }
+    .rl-save-label { font-size: 0.82rem; font-weight: 700; color: #F8FAFC; text-transform: uppercase; letter-spacing: 0.03em; }
+    .rl-save-amount { font-size: 1.9rem; font-weight: 800; color: #E3C14C; margin: 4px 0 2px; }
+    .rl-save-note { font-size: 0.8rem; color: #CBD5E1; }
+
 
     /* Kassenkompass Banner */
     .kk-banner {
@@ -924,7 +943,7 @@
             <button type="button" id="btn-back-rl-intro" style="background:none;border:none;color:#E3C14C;font-weight:600;cursor:pointer;font-size:0.9rem;">
               ← Zurück zum Hintergrundwissen (Beitragszahler &amp; Rentenniveau)
             </button>
-            <span style="font-size:0.82rem;color:#CBD5E1;">Inkl. exponentieller 2 % Inflation p. a.</span>
+            <span style="font-size:0.82rem;color:#CBD5E1;">Ergebnis inkl. exponentieller 2 % Inflation p. a.</span>
           </div>
 
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px;align-items:start;">
@@ -967,32 +986,49 @@
               </div>
 
               <label class="toggle-row">
-                <input type="checkbox" id="rl-inflation" checked />
+                <input type="checkbox" id="rl-inflation" />
                 <span><strong>Exponentielle Inflation (2,0 % p. a.) einrechnen:</strong> Zeigt den tatsächlichen Geldbedarf bei Renteneintritt.</span>
               </label>
             </div>
 
             <!-- Rechte Spalte: Ergebnis-Dashboard -->
             <div class="calc-output">
-              <div class="calc-kicker">Deine monatliche Rentenlücke ab Rentenbeginn</div>
-              <div class="calc-big" id="rl-gap">- 3.245 € / Monat</div>
-              <p style="font-size:0.84rem;color:#CBD5E1;margin-bottom:12px;" id="rl-inflation-explain">
-                Durch <strong>2 % exponentielle Inflation p. a.</strong> brauchst du mit 67 Jahren <strong>5.412 €</strong>, um die heutige Kaufkraft von 2.500 € zu halten.
-              </p>
-
-              <ul class="calc-detail-list">
-                <li><span>Wunsch-Netto bei Rentenbeginn (inkl. Inflation):</span><strong id="rl-target-future">5.412 € / Monat</strong></li>
-                <li><span>Voraussichtliche Netto-Rente (nach Abzügen):</span><strong id="rl-net-pension">ca. 1.161 € / Monat</strong></li>
-                <li><span>Heutige Kaufkraft dieser Netto-Rente:</span><strong id="rl-real-power" style="color:var(--gold);">ca. 536 € / Monat</strong></li>
-                <li><span>Benötigtes Kapital zum Schließen der Lücke:</span><strong id="rl-capital-need" style="color:var(--gold);">ca. 724.000 €</strong></li>
-                <li><span>Nötige Sparrate (bei Ø 7 % p. a. bis Rente):</span><strong id="rl-monthly-save">ca. 305 € / Monat</strong></li>
-              </ul>
-
-              <div style="background:rgba(212,175,55,0.12);border:1px solid rgba(212,175,55,0.35);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:0.82rem;color:#F8FAFC;">
-                💡 <strong>Geldhebel-Effekt:</strong> Mit bis zu 300 € Kassen-Bonus + 40 € Arbeitgeber-VL deckst du bereits <strong>65 € / Monat</strong> ohne eigenen Netto-Verzicht ab!
+              <!-- Gesperrt, bis die Inflation eingerechnet ist (Überraschungs-Effekt) -->
+              <div id="rl-result-locked" class="rl-locked">
+                <div class="rl-locked-icon" aria-hidden="true">🔒</div>
+                <div class="calc-kicker">Dein Ergebnis ist berechnet</div>
+                <p>Die meisten unterschätzen, was sie mit 67 wirklich brauchen. Setze das Häkchen bei der <strong>Inflation (2 % p. a.)</strong>, um deine echte Rentenlücke und deine nötige Sparrate zu sehen.</p>
+                <button type="button" class="btn-gold" id="rl-reveal-btn" style="width:100%;">Inflation einrechnen &amp; Ergebnis zeigen →</button>
               </div>
 
-              <a href="danke.html#termin" class="btn-gold" style="width:100%;margin-top:14px;">Persönlichen Lücken-Plan im 15-Min.-Check erstellen →</a>
+              <div id="rl-result" hidden>
+                <div class="calc-kicker">Deine monatliche Rentenlücke ab Rentenbeginn</div>
+                <div class="calc-big" id="rl-gap">- 4.251 € / Monat</div>
+                <p style="font-size:0.84rem;color:#CBD5E1;margin-bottom:12px;" id="rl-inflation-explain">
+                  Durch <strong>2 % exponentielle Inflation p. a.</strong> brauchst du mit 67 Jahren <strong>5.412 €</strong>, um die heutige Kaufkraft von 2.500 € zu halten.
+                </p>
+
+                <ul class="calc-detail-list">
+                  <li><span>Wunsch-Netto bei Rentenbeginn (inkl. Inflation):</span><strong id="rl-target-future">5.412 € / Monat</strong></li>
+                  <li><span>Voraussichtliche Netto-Rente (nach Abzügen):</span><strong id="rl-net-pension">ca. 1.161 € / Monat</strong></li>
+                  <li><span>Heutige Kaufkraft dieser Netto-Rente:</span><strong id="rl-real-power" style="color:var(--gold);">ca. 536 € / Monat</strong></li>
+                  <li><span>Benötigtes Kapital zum Schließen der Lücke:</span><strong id="rl-capital-need" style="color:var(--gold);">ca. 892.710 €</strong></li>
+                </ul>
+
+                <!-- Anreiz: nötige Sparrate deutlich hervorgehoben -->
+                <div class="rl-save-highlight">
+                  <div class="rl-save-label">So viel solltest du ab heute monatlich zurücklegen</div>
+                  <div class="rl-save-amount" id="rl-monthly-save">ca. 388 € / Monat</div>
+                  <div class="rl-save-note">um deine Rentenlücke bis 67 zu schließen (bei Ø 7 % p. a.)</div>
+                </div>
+
+                <div style="background:rgba(212,175,55,0.12);border:1px solid rgba(212,175,55,0.35);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:0.82rem;color:#F8FAFC;">
+                  💡 <strong>Geldhebel-Effekt:</strong> Mit bis zu 300 € Kassen-Bonus + 40 € Arbeitgeber-VL deckst du bereits <strong>65 € / Monat</strong> ohne eigenen Netto-Verzicht ab!
+                </div>
+
+                <a href="danke.html#termin" class="btn-gold" style="width:100%;margin-top:14px;">Persönlichen Lücken-Plan im 15-Min.-Check erstellen →</a>
+              </div>
+
             </div>
           </div>
         </div>
@@ -1082,6 +1118,10 @@
           document.getElementById('rl-capital-need').textContent = `ca. ${capitalNeed.toLocaleString('de-DE')} €`;
           document.getElementById('rl-monthly-save').textContent = `ca. ${requiredMonthlySave.toLocaleString('de-DE')} € / Monat`;
 
+          // Ergebnis erst zeigen, wenn die Inflation eingerechnet ist
+          document.getElementById('rl-result-locked').hidden = withInflation;
+          document.getElementById('rl-result').hidden = !withInflation;
+
           const explainEl = document.getElementById('rl-inflation-explain');
           if (withInflation) {
             explainEl.style.display = 'block';
@@ -1095,6 +1135,13 @@
           document.getElementById(id).addEventListener('input', updateRentenCalc);
         });
         document.getElementById('rl-inflation').addEventListener('change', updateRentenCalc);
+
+        // Button im gesperrten Ergebnis: Häkchen setzen und Ergebnis aufdecken
+        document.getElementById('rl-reveal-btn').addEventListener('click', () => {
+          document.getElementById('rl-inflation').checked = true;
+          updateRentenCalc();
+          document.getElementById('rl-result').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
 
         updateRentenCalc();
       </script>
