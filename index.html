@@ -974,6 +974,40 @@
       #rechner .calc-detail-list li { flex-direction: row; }
     }
 
+    /* Zinseszins-Rechner (Sparplan) mit Kapitalberg-Grafik */
+    #rechner .zins-box { align-items: start; }
+    .zins-scale { display: flex; justify-content: space-between; font-size: 0.78rem; color: #94A3B8; margin-top: 8px; }
+    .zins-month {
+      width: 100%; padding: 12px 14px; border-radius: 12px; font-size: 1rem; font-weight: 700;
+      background: rgba(255,255,255,0.06); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.18); color-scheme: dark;
+    }
+    .zins-month:focus { outline: 2px solid rgba(232,181,35,0.6); outline-offset: 2px; }
+    .zins-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; vertical-align: middle; }
+    .zins-dot--paid { background: #4F8FE0; }
+    .zins-dot--gain { background: #C98F12; }
+    .zins-chart-wrap { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 28px; }
+    .zins-chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; color: #FFFFFF; }
+    .zins-legend { display: flex; gap: 18px; font-size: 0.85rem; color: #CBD5E1; }
+    .zins-chart { position: relative; width: 100%; }
+    .zins-chart svg { display: block; width: 100%; height: auto; font-family: inherit; }
+    .zins-tip {
+      position: absolute; top: 6px; transform: translateX(-50%); pointer-events: none; min-width: 170px;
+      background: #FFFFFF; color: #0B1626; border-radius: 10px; padding: 10px 12px; font-size: 0.8rem;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35); display: flex; flex-direction: column; gap: 3px;
+    }
+    .zins-tip[hidden] { display: none; }
+    .zins-tip b { font-size: 0.78rem; color: #3F4E63; margin-bottom: 2px; }
+    .zins-tip span { display: flex; align-items: center; }
+    .zins-tip strong { margin-left: auto; padding-left: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .zins-table { margin-top: 14px; background: none; border: none; padding: 0; color: #CBD5E1; }
+    .zins-table summary { color: #F8CF4A; font-size: 0.85rem; font-weight: 600; }
+    .zins-table table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+    .zins-table th, .zins-table td { text-align: right; padding: 7px 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .zins-table th:first-child, .zins-table td:first-child { text-align: left; }
+    .zins-table th { color: #94A3B8; font-weight: 600; }
+    details.zins-table, details.zins-table:hover, details.zins-table[open] { border: none; box-shadow: none; transform: none; }
+    .zins-note { font-size: 0.78rem; color: #94A3B8; margin-top: 12px; }
+
   </style>
 </head>
 <body>
@@ -1173,12 +1207,12 @@
       <div class="section-head">
         <div class="section-eyebrow">Geldhebel-Rechner</div>
         <h2>Rentenlücke berechnen &amp; Bonus hebeln</h2>
-        <p>Erst verstehen, warum eine Rentenlücke entsteht – dann deine eigene berechnen und sehen, was der Zinseszins aus deinem Bonus macht.</p>
+        <p>Erst verstehen, warum eine Rentenlücke entsteht – dann deine eigene berechnen und sehen, was der Zinseszins aus deiner Sparrate macht.</p>
       </div>
 
       <div class="hebel-tabs" role="tablist" aria-label="Rechner auswählen">
         <button type="button" class="hebel-tab active" data-panel="tab-rente" role="tab" aria-selected="true"><span class="tab-ico" aria-hidden="true">📉</span><span class="tab-txt">Rentenlücke<small>Was brauchst du mit 67?</small></span></button>
-        <button type="button" class="hebel-tab" data-panel="tab-zins" role="tab" aria-selected="false"><span class="tab-ico" aria-hidden="true">📈</span><span class="tab-txt">Zinseszins<small>Was wird aus deinem Bonus?</small></span></button>
+        <button type="button" class="hebel-tab" data-panel="tab-zins" role="tab" aria-selected="false"><span class="tab-ico" aria-hidden="true">📈</span><span class="tab-txt">Zinseszins<small>Was wird aus deiner Sparrate?</small></span></button>
         <button type="button" class="hebel-tab" data-panel="tab-avd" role="tab" aria-selected="false"><span class="tab-ico" aria-hidden="true">🏛️</span><span class="tab-txt">Förderung<small>Zulagen fürs Vorsorgedepot</small></span></button>
       </div>
 
@@ -1488,39 +1522,197 @@
         updateRentenCalc();
       </script>
 
-      <!-- Tab 2: Zinseszins-Rechner -->
+      <!-- Tab 2: Zinseszins-Rechner (Sparplan) -->
       <div class="hebel-panel hebel-panel--plain" id="tab-zins" style="display:none;">
-        <div class="calc-box">
+        <div class="calc-box zins-box">
           <div>
             <div class="slider-group">
               <div class="slider-label">
-                <span>Kassen-Bonus &amp; Ersparnis<small class="slider-hint">pro Jahr investiert</small></span>
-                <span style="color:var(--gold);" id="lbl-bonus">300 € / Jahr</span>
+                <span>Deine monatliche Sparrate<small class="slider-hint">frei einstellbar von 25 bis 1.000 €</small></span>
+                <span id="zins-rate-lbl">150 € / Monat</span>
               </div>
-              <input type="range" id="rng-bonus" min="100" max="800" step="50" value="300" />
+              <input type="range" id="zins-rate" min="25" max="1000" step="25" value="150" aria-label="Monatliche Sparrate in Euro" />
+              <div class="zins-scale"><span>25 €</span><span>500 €</span><span>1.000 €</span></div>
             </div>
 
             <div class="slider-group">
               <div class="slider-label">
-                <span>Anlagedauer<small class="slider-hint">bis zur Rente</small></span>
-                <span style="color:var(--gold);" id="lbl-years">30 Jahre</span>
+                <span>Anlagedauer<small class="slider-hint" id="zins-end-hint">bis Dezember 2056</small></span>
+                <span id="zins-years-lbl">30 Jahre</span>
               </div>
-              <input type="range" id="rng-years" min="10" max="40" step="1" value="30" />
+              <input type="range" id="zins-years" min="1" max="45" step="1" value="30" aria-label="Anlagedauer in Jahren" />
+              <div class="zins-scale"><span>1 J.</span><span>23 J.</span><span>45 J.</span></div>
             </div>
 
-            <label class="toggle-row">
-              <input type="checkbox" id="chk-vl" />
-              <span><strong>+ 40 € / Monat Vermögenswirksame Leistungen (VL)</strong> vom Arbeitgeber einrechnen</span>
-            </label>
+            <div class="slider-group zins-start-row">
+              <div class="slider-label">
+                <span>Start der Sparrate<small class="slider-hint">ab wann legst du monatlich zurück?</small></span>
+                <span>Ø 7 % p. a.</span>
+              </div>
+              <input type="month" id="zins-start" class="zins-month" aria-label="Startmonat" />
+            </div>
           </div>
 
           <div class="calc-output">
-            <div class="calc-sub">Mögliches Kapital (bei Ø 7 % p. a. vor Steuern)</div>
-            <div class="calc-big" id="calc-result">28.338 €</div>
-            <div class="calc-sub" id="calc-compare">Auf dem Girokonto (0 %): 9.000 €</div>
+            <div class="calc-kicker" id="zins-kicker">Dein Kapitalberg im Dezember 2056</div>
+            <div class="calc-big" id="zins-total">182.000 €</div>
+            <div class="calc-sub" id="zins-factor">Aus 54.000 € eingezahlt werden rund 3,4-mal so viel.</div>
+            <ul class="calc-detail-list" style="margin-top:16px;">
+              <li><span><i class="zins-dot zins-dot--paid"></i>Selbst eingezahlt</span><strong id="zins-paid">54.000 €</strong></li>
+              <li><span><i class="zins-dot zins-dot--gain"></i>Zinsen &amp; Zinseszins</span><strong id="zins-gain" style="color:#F8CF4A;">128.000 €</strong></li>
+            </ul>
+          </div>
+
+          <!-- Kapitalberg-Grafik -->
+          <div class="zins-chart-wrap">
+            <div class="zins-chart-head">
+              <strong>So wächst dein Kapitalberg</strong>
+              <div class="zins-legend" aria-hidden="true">
+                <span><i class="zins-dot zins-dot--paid"></i>Eingezahlt</span>
+                <span><i class="zins-dot zins-dot--gain"></i>Zinsen &amp; Zinseszins</span>
+              </div>
+            </div>
+            <div class="zins-chart" id="zins-chart">
+              <svg id="zins-svg" role="img" aria-label="Wachstum des Kapitals über die Anlagedauer"></svg>
+              <div class="zins-tip" id="zins-tip" hidden></div>
+            </div>
+            <details class="zins-table">
+              <summary>Werte als Tabelle anzeigen</summary>
+              <div id="zins-table-body"></div>
+            </details>
+            <p class="zins-note">Beispielrechnung bei durchschnittlich 7 % Rendite pro Jahr, monatliche Verzinsung, vor Kosten und Steuern. Keine Garantie – Kurse schwanken.</p>
           </div>
         </div>
       </div>
+
+      <script>
+        (function () {
+          const rateEl = document.getElementById('zins-rate');
+          const yearsEl = document.getElementById('zins-years');
+          const startEl = document.getElementById('zins-start');
+          const svg = document.getElementById('zins-svg');
+          const tip = document.getElementById('zins-tip');
+          const chartBox = document.getElementById('zins-chart');
+          const NS = 'http://www.w3.org/2000/svg';
+          const C_PAID = '#4F8FE0', C_GAIN = '#C98F12';
+          const MONTHS = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+          const eur = n => Math.round(n).toLocaleString('de-DE') + ' €';
+          const short = n => n >= 1e6 ? (n / 1e6).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' Mio. €'
+                            : n >= 1e3 ? Math.round(n / 1e3).toLocaleString('de-DE') + ' Tsd. €' : Math.round(n) + ' €';
+
+          // Startmonat: aktueller Monat
+          const now = new Date();
+          startEl.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+
+          let series = [];
+
+          function compute() {
+            const rate = Number(rateEl.value), years = Number(yearsEl.value);
+            const r = Math.pow(1.07, 1 / 12) - 1;
+            const [sy, sm] = (startEl.value || startEl.min || '').split('-').map(Number);
+            const startY = sy || now.getFullYear(), startM = (sm || now.getMonth() + 1) - 1;
+            let bal = 0; const pts = [{ y: 0, paid: 0, total: 0 }];
+            for (let m = 1; m <= years * 12; m++) {
+              bal = bal * (1 + r) + rate;
+              if (m % 12 === 0) pts.push({ y: m / 12, paid: rate * m, total: bal });
+            }
+            const endIdx = startM + years * 12 - 1;
+            const endY = startY + Math.floor(endIdx / 12), endM = endIdx % 12;
+            return { rate, years, pts, startY, endLabel: `${MONTHS[endM]} ${endY}` };
+          }
+
+          function draw(d) {
+            const W = chartBox.clientWidth || 600, H = W < 520 ? 220 : 280;
+            const pad = { l: 76, r: 12, t: 12, b: 28 };
+            svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+            svg.setAttribute('width', W); svg.setAttribute('height', H);
+            svg.innerHTML = '';
+            const max = d.pts[d.pts.length - 1].total || 1;
+            const step = Math.pow(10, Math.floor(Math.log10(max)));
+            const nice = [1, 2, 2.5, 5, 10].map(f => f * step).find(v => max / v <= 5) || step * 10;
+            const yMax = Math.ceil(max / nice) * nice;
+            const x = i => pad.l + (W - pad.l - pad.r) * (i / d.years);
+            const y = v => pad.t + (H - pad.t - pad.b) * (1 - v / yMax);
+            const el = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; };
+
+            // Raster & y-Achse (zurückhaltend)
+            for (let v = 0; v <= yMax + 1; v += nice) {
+              el('line', { x1: pad.l, x2: W - pad.r, y1: y(v), y2: y(v), stroke: 'rgba(255,255,255,0.08)', 'stroke-width': 1 });
+              const t = el('text', { x: pad.l - 10, y: y(v) + 4, 'text-anchor': 'end', fill: '#94A3B8', 'font-size': 11 });
+              t.textContent = v === 0 ? '0 €' : short(v);
+            }
+            // x-Achse: Start, Mitte, Ende
+            const ticks = [...new Set([0, Math.round(d.years / 2), d.years])];
+            ticks.forEach(i => {
+              const t = el('text', { x: x(i), y: H - 8, 'text-anchor': i === 0 ? 'start' : i === d.years ? 'end' : 'middle', fill: '#94A3B8', 'font-size': 11 });
+              t.textContent = String(d.startY + i);
+            });
+
+            // Flächen: Eingezahlt unten, Zinsen darauf (2px Abstand über die Linie)
+            const pts = d.pts;
+            const line = key => pts.map((p, i) => `${x(i)},${y(p[key])}`).join(' L ');
+            const base = `${x(pts.length - 1)},${y(0)} L ${x(0)},${y(0)}`;
+            el('path', { d: `M ${line('total')} L ${[...pts].reverse().map((p, k) => `${x(pts.length - 1 - k)},${y(p.paid)}`).join(' L ')} Z`, fill: C_GAIN, 'fill-opacity': 0.9 });
+            el('path', { d: `M ${line('paid')} L ${base} Z`, fill: C_PAID, 'fill-opacity': 0.9 });
+            el('path', { d: `M ${line('paid')}`, fill: 'none', stroke: '#0B1B33', 'stroke-width': 2 });
+            el('path', { d: `M ${line('total')}`, fill: 'none', stroke: '#F8CF4A', 'stroke-width': 2 });
+
+            // Hover: Fadenkreuz + Tooltip
+            const cross = el('line', { y1: pad.t, y2: H - pad.b, stroke: 'rgba(255,255,255,0.5)', 'stroke-width': 1, visibility: 'hidden' });
+            const dot = el('circle', { r: 5, fill: '#F8CF4A', stroke: '#0B1B33', 'stroke-width': 2, visibility: 'hidden' });
+            const hit = el('rect', { x: pad.l, y: pad.t, width: W - pad.l - pad.r, height: H - pad.t - pad.b, fill: 'transparent' });
+            const show = clientX => {
+              const rect = svg.getBoundingClientRect();
+              const px = (clientX - rect.left) * (W / rect.width);
+              const i = Math.max(0, Math.min(d.years, Math.round((px - pad.l) / (W - pad.l - pad.r) * d.years)));
+              const p = pts[i];
+              cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
+              dot.setAttribute('cx', x(i)); dot.setAttribute('cy', y(p.total)); dot.setAttribute('visibility', 'visible');
+              tip.innerHTML = `<b>${d.startY + i} · nach ${i} ${i === 1 ? 'Jahr' : 'Jahren'}</b>
+                <span><i class="zins-dot zins-dot--paid"></i>Eingezahlt <strong>${eur(p.paid)}</strong></span>
+                <span><i class="zins-dot zins-dot--gain"></i>Zinsen <strong>${eur(p.total - p.paid)}</strong></span>
+                <span style="border-top:1px solid #E1E7EF;padding-top:4px;margin-top:2px;"><i class="zins-dot" style="background:transparent"></i>Gesamt <strong>${eur(p.total)}</strong></span>`;
+              tip.hidden = false;
+              const left = x(i) / W * rect.width;
+              tip.style.left = Math.min(Math.max(left, 90), rect.width - 90) + 'px';
+            };
+            const hide = () => { cross.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); tip.hidden = true; };
+            hit.addEventListener('mousemove', e => show(e.clientX));
+            hit.addEventListener('mouseleave', hide);
+            hit.addEventListener('touchstart', e => show(e.touches[0].clientX), { passive: true });
+            hit.addEventListener('touchmove', e => show(e.touches[0].clientX), { passive: true });
+            hit.addEventListener('touchend', hide);
+          }
+
+          function update() {
+            const d = compute();
+            series = d;
+            const last = d.pts[d.pts.length - 1];
+            document.getElementById('zins-rate-lbl').textContent = `${d.rate.toLocaleString('de-DE')} € / Monat`;
+            document.getElementById('zins-years-lbl').textContent = `${d.years} ${d.years === 1 ? 'Jahr' : 'Jahre'}`;
+            document.getElementById('zins-end-hint').textContent = `bis ${d.endLabel}`;
+            document.getElementById('zins-kicker').textContent = `Dein Kapitalberg im ${d.endLabel}`;
+            setNum(document.getElementById('zins-total'), Math.round(last.total));
+            setNum(document.getElementById('zins-paid'), last.paid);
+            setNum(document.getElementById('zins-gain'), Math.round(last.total - last.paid));
+            const f = last.total / last.paid;
+            document.getElementById('zins-factor').textContent = `Aus ${eur(last.paid)} Einzahlungen werden rund ${f.toLocaleString('de-DE', { maximumFractionDigits: 1 })}-mal so viel.`;
+            const rows = d.pts.filter((p, i) => i > 0 && (i % 5 === 0 || i === d.years));
+            document.getElementById('zins-table-body').innerHTML =
+              '<table><thead><tr><th>Jahr</th><th>Eingezahlt</th><th>Zinsen</th><th>Gesamt</th></tr></thead><tbody>' +
+              rows.map(p => `<tr><td>${d.startY + p.y}</td><td>${eur(p.paid)}</td><td>${eur(p.total - p.paid)}</td><td>${eur(p.total)}</td></tr>`).join('') +
+              '</tbody></table>';
+            if (chartBox.offsetParent !== null) draw(d);
+          }
+
+          [rateEl, yearsEl].forEach(e => e.addEventListener('input', update));
+          startEl.addEventListener('change', update);
+          window.addEventListener('resize', () => { if (chartBox.offsetParent !== null) draw(series); });
+          // Grafik zeichnen, sobald der Tab sichtbar wird
+          document.querySelector('.hebel-tab[data-panel="tab-zins"]').addEventListener('click', () => requestAnimationFrame(() => draw(series)));
+          update();
+        })();
+      </script>
 
       <!-- Tab 3: Förder-Rechner Altersvorsorgedepot -->
       <div class="hebel-panel hebel-panel--plain" id="tab-avd" style="display:none;">
@@ -2294,33 +2486,8 @@
       renderQuestion();
     };
 
-    // Zinseszins-Rechner Logik
-    const rngBonus = document.getElementById('rng-bonus');
-    const rngYears = document.getElementById('rng-years');
-    const chkVl = document.getElementById('chk-vl');
-
-    function updateCalc() {
-      const annualBonus = Number(rngBonus.value);
-      const years = Number(rngYears.value);
-      const addVl = chkVl.checked ? 480 : 0; // 40 € * 12
-      const totalAnnual = annualBonus + addVl;
-      const rate = 0.07;
-
-      document.getElementById('lbl-bonus').textContent = `${annualBonus} € / Jahr`;
-      document.getElementById('lbl-years').textContent = `${years} Jahre`;
-
-      const futureVal = totalAnnual * ((Math.pow(1 + rate, years) - 1) / rate);
-      const plainVal = totalAnnual * years;
-
-      setNum(document.getElementById('calc-result'), Math.round(futureVal));
-      document.getElementById('calc-compare').textContent = `Auf dem Girokonto (0 %): ${plainVal.toLocaleString('de-DE')} €`;
-    }
-    rngBonus.addEventListener('input', updateCalc);
-    rngYears.addEventListener('input', updateCalc);
-    chkVl.addEventListener('change', updateCalc);
 
     renderQuestion();
-    updateCalc();
   </script>
   <script src="assets/js/form-config.js"></script>
   <script src="assets/js/forms.js"></script>
