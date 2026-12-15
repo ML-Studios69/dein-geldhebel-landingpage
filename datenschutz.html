@@ -12,8 +12,8 @@
 </head>
 <body>
   <header class="site-header">
-    <div class="container">
-      <a class="logo" href="index.html" aria-label="Dein Geldhebel – Startseite">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="Dein Geldhebel – zur Startseite">
         <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
           <rect x="7" y="29" width="7" height="12" rx="1.5" fill="#FFFFFF"/>
           <rect x="18" y="22" width="7" height="19" rx="1.5" fill="#FFFFFF"/>
@@ -22,8 +22,16 @@
           <path d="M30.5 8.2 L40.5 7.5 L37 16.9 Z" fill="#D4AF37"/>
           <path d="M11 44 L15 37.5 L19 44 Z" fill="#D4AF37"/>
         </svg>
-        <span class="logo__text">Dein Geld<span>hebel</span></span>
+        <span class="logo__text">Dein Geldhebel</span>
       </a>
+      <nav class="main-nav" aria-label="Hauptnavigation">
+        <ul class="main-nav__links">
+          <li><a href="index.html#so-laeufts">So läuft’s</a></li>
+          <li><a href="index.html#aha">Aha-Momente</a></li>
+          <li><a href="index.html#transparenz">Transparenz</a></li>
+        </ul>
+        <a class="btn btn--gold btn--pill" href="index.html#check">Check starten</a>
+      </nav>
     </div>
   </header>
   <main id="inhalt" class="legal">
@@ -48,8 +56,9 @@
         <h2>2. Überblick: Welche Daten wir verarbeiten</h2>
         <ul>
           <li><strong>Server-Logdaten</strong> beim Aufruf der Website (Hosting über GitHub Pages)</li>
+          <li><strong>Keine Antworten aus dem Geldhebel-Check</strong> – der Check läuft ausschließlich lokal in deinem Browser (siehe Ziffer 4)</li>
           <li><strong>Vorname und E-Mail-Adresse</strong>, wenn du die kostenlose Checkliste anforderst</li>
-          <li><strong>Ziel, Berufsstatus, Telefonnummer und Erreichbarkeit</strong>, wenn du freiwillig den kostenlosen 15-Minuten-Check anfragst</li>
+          <li><strong>Ziel, Berufsstatus, Telefonnummer, Erreichbarkeit und – nur falls du es auswählst – dein Ampel-Ergebnis</strong>, wenn du freiwillig den kostenlosen 15-Minuten-Check anfragst</li>
           <li><strong>Kommunikationsdaten</strong>, wenn du uns per E-Mail kontaktierst</li>
         </ul>
         <p>Diese Website setzt <strong>keine Tracking- oder Marketing-Cookies</strong>, verwendet <strong>keine Analyse-Tools</strong> und bindet <strong>keine externen Schriftarten</strong> (z. B. Google Fonts) ein.</p>
@@ -60,8 +69,10 @@
         <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt in einer sicheren, zuverlässigen und effizienten Bereitstellung unseres Online-Angebots.</p>
         <p>Dabei kann es zu einer Übermittlung personenbezogener Daten in die USA kommen. GitHub Inc. ist nach dem EU-US Data Privacy Framework zertifiziert; für die USA besteht insoweit ein Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Ergänzend stützt GitHub die Übermittlung auf EU-Standardvertragsklauseln. Weitere Informationen findest du in der Datenschutzerklärung von GitHub: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub General Privacy Statement</a>.</p>
 
-        <h2>4. Lokale Speicherung im Browser (sessionStorage)</h2>
-        <p>Damit wir dich auf der Danke-Seite mit deinem Vornamen begrüßen können, wird dein Vorname nach dem Absenden des Formulars kurzzeitig im sogenannten sessionStorage deines Browsers abgelegt. Diese Information verbleibt ausschließlich auf deinem Endgerät, wird nicht an uns übertragen und beim Schließen des Browser-Tabs automatisch gelöscht. Die Speicherung erfolgt auf Grundlage von § 25 Abs. 2 Nr. 2 TDDDG, da sie für den von dir ausdrücklich gewünschten Dienst erforderlich ist.</p>
+        <h2>4. Geldhebel-Check &amp; lokale Speicherung im Browser (sessionStorage)</h2>
+        <p>Der interaktive 5-Fragen-Check auf unserer Startseite wird <strong>vollständig in deinem Browser</strong> per JavaScript ausgewertet. Deine Antworten und die daraus berechnete Ampel-Auswertung werden <strong>nicht an uns oder Dritte übertragen</strong>.</p>
+        <p>Damit du dein Ergebnis auf der Danke-Seite wiedersiehst und es – nur wenn du es ausdrücklich auswählst – dem 15-Minuten-Check beifügen kannst, wird die Ampel-Auswertung (nicht deine einzelnen Antworten) im sogenannten sessionStorage deines Browsers abgelegt. Ebenso wird nach dem Absenden des Checklisten-Formulars dein Vorname dort abgelegt, damit wir dich auf der Danke-Seite persönlich begrüßen können.</p>
+        <p>Diese Informationen verbleiben ausschließlich auf deinem Endgerät, werden nicht an uns übertragen und beim Schließen des Browser-Tabs automatisch gelöscht. Die Speicherung erfolgt auf Grundlage von § 25 Abs. 2 Nr. 2 TDDDG, da sie für den von dir ausdrücklich gewünschten Dienst erforderlich ist.</p>
 
         <h2>5. Anforderung der Checkliste &amp; E-Mail-Versand (Double-Opt-In)</h2>
         <h3>Welche Daten und wofür?</h3>
@@ -82,12 +93,15 @@
 
         <h2 id="kooperationspartner">6. Freiwilliger 15-Minuten-Check &amp; Weitergabe an Kooperationspartner</h2>
         <h3>Welche Daten und wofür?</h3>
-        <p>Auf unserer Danke-Seite kannst du <strong>freiwillig</strong> einen kostenlosen persönlichen 15-Minuten-Check anfragen. Dabei verarbeiten wir folgende Angaben: dein wichtigstes Ziel, deinen Berufsstatus, deine Telefonnummer bzw. WhatsApp-Nummer, deine bevorzugte Erreichbarkeit sowie – sofern zuvor angegeben – deinen Vornamen und deine E-Mail-Adresse.</p>
+        <p>Auf unserer Danke-Seite kannst du <strong>freiwillig</strong> einen kostenlosen persönlichen 15-Minuten-Check anfragen. Dabei verarbeiten wir folgende Angaben: dein wichtigstes Ziel, deinen Berufsstatus, deine Telefonnummer bzw. WhatsApp-Nummer, deine bevorzugte Erreichbarkeit sowie – sofern zuvor angegeben – deinen Vornamen und deine E-Mail-Adresse. Nur wenn du die freiwillige Checkbox „Mein Ampel-Ergebnis aus dem Check zur Vorbereitung mitsenden“ anhakst, übermitteln wir zusätzlich deine Ampel-Auswertung (z.&nbsp;B. „🟡 Krankenkassen-Hebel: Genauer hinschauen“), damit sich der Partner auf das Gespräch vorbereiten kann.</p>
         <p>Da wir als reine Bildungsmarke selbst keine individuelle Beratung durchführen, geben wir diese Daten ausschließlich zur Durchführung des 15-Minuten-Checks an einen <strong>zugelassenen Finanz- und Versicherungspartner</strong> weiter. Unsere Kooperationspartner verfügen über eine Erlaubnis als Versicherungsvermittler nach <strong>§ 34d GewO</strong> und/oder als Finanzanlagenvermittler nach <strong>§ 34f GewO</strong> und sind im Vermittlerregister (<a href="https://www.vermittlerregister.info" target="_blank" rel="noopener">www.vermittlerregister.info</a>) eingetragen.</p>
 
         <h3>Empfänger</h3>
         <p><span class="placeholder">[Name / Firma des Kooperationspartners, Anschrift, Registrierungsnummer im Vermittlerregister]</span></p>
         <p>Der Kooperationspartner verarbeitet deine Daten nach der Übermittlung in eigener datenschutzrechtlicher Verantwortung und informiert dich bei der ersten Kontaktaufnahme gesondert über seine Datenverarbeitung (Art. 14 DSGVO). Er kontaktiert dich telefonisch oder per WhatsApp zu deiner angegebenen Wunschzeit.</p>
+
+        <h3>Tippgeber-Vergütung</h3>
+        <p>Wir sind dabei ausschließlich als Tippgeber tätig. Kommt zwischen dir und dem Partner eine Zusammenarbeit zustande, erhalten wir von diesem eine Tippgeber-Vergütung; für dich entstehen dadurch keine Mehrkosten. Details findest du in unseren <a href="nutzungshinweise.html">Nutzungshinweisen</a>.</p>
 
         <h3>Rechtsgrundlage</h3>
         <p>Die Weitergabe erfolgt ausschließlich auf Grundlage deiner ausdrücklichen Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO, die du über die Checkbox im Formular erteilst. Ohne diese Einwilligung findet keine Weitergabe statt. Die Nutzung des 15-Minuten-Checks ist vollständig freiwillig und keine Voraussetzung für den Erhalt der Checkliste.</p>
@@ -133,8 +147,9 @@
   </main>
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <a class="logo" href="index.html" aria-label="Dein Geldhebel – Startseite">
-        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <div class="footer-brand">
+        <a class="logo" href="index.html" aria-label="Dein Geldhebel – zur Startseite">
+          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
           <rect x="7" y="29" width="7" height="12" rx="1.5" fill="#FFFFFF"/>
           <rect x="18" y="22" width="7" height="19" rx="1.5" fill="#FFFFFF"/>
           <rect x="29" y="14" width="7" height="27" rx="1.5" fill="#FFFFFF"/>
@@ -142,13 +157,19 @@
           <path d="M30.5 8.2 L40.5 7.5 L37 16.9 Z" fill="#D4AF37"/>
           <path d="M11 44 L15 37.5 L19 44 Z" fill="#D4AF37"/>
         </svg>
-        <span class="logo__text">Dein Geld<span>hebel</span></span>
-      </a>
-      <ul class="footer-links">
+          <span class="logo__text">Dein Geldhebel</span>
+        </a>
+        <span class="footer-brand__by">· ML Studios</span>
+      </div>
+      <ul class="footer-meta">
+        <li><span class="no-cookies">✓ keine Tracking-Cookies</span></li>
         <li><a href="impressum.html">Impressum</a></li>
         <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li><a href="nutzungshinweise.html">Nutzungshinweise</a></li>
       </ul>
-      <small>© <span data-year>2026</span> Dein Geldhebel | Mehr Netto &amp; Rente · Unabhängige Finanzbildung</small>
+    </div>
+    <div class="container">
+      <small class="footer-copy">© <span data-year>2026</span> Dein Geldhebel | Mehr Netto &amp; Rente · Unabhängige Finanzbildung. Keine Anlage-, Steuer- oder Versicherungsberatung.</small>
     </div>
   </footer>
   <script src="assets/js/main.js" defer></script>

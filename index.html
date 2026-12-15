@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Dein Geldhebel | Mehr Netto &amp; Rente – Kostenlose Checkliste</title>
-  <meta name="description" content="Kostenlose 2-Seiten-Checkliste für Arbeitnehmer &amp; Azubis: Wie du dir bis zu 300 € Krankenkassen-Bonus sicherst und damit deine Altersvorsorge hebelst.">
+  <title>Dein Geldhebel | Mehr Netto &amp; Rente – 60-Sekunden-Check</title>
+  <meta name="description" content="In 60 Sekunden sehen, wie viel Netto, Krankenkassen-Bonus &amp; staatliche Förderung du liegen lässt. Anonym, ohne Anmeldung – für Arbeitnehmer, Azubis &amp; junge Sparer.">
   <meta name="theme-color" content="#0D1B2A">
-  <meta property="og:title" content="Bis zu 300 € Krankenkassen-Bonus sichern – und die Altersvorsorge hebeln">
-  <meta property="og:description" content="Kostenlose 2-Seiten-Checkliste für Arbeitnehmer &amp; Azubis von Dein Geldhebel.">
+  <meta property="og:title" content="Dein Geldhebel: Wie viel Netto, Kassen-Bonus &amp; Förderung lässt du liegen?">
+  <meta property="og:description" content="Anonymer 60-Sekunden-Check mit persönlicher Ampel-Auswertung – direkt im Browser.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-  <a class="skip-link" href="#optin">Direkt zum Formular</a>
+<body id="top">
+  <a class="skip-link" href="#check">Direkt zum Geldhebel-Check</a>
 
   <header class="site-header">
-    <div class="container">
-      <a class="logo" href="index.html" aria-label="Dein Geldhebel – Startseite">
+    <div class="container site-header__inner">
+      <a class="logo" href="#top" aria-label="Dein Geldhebel – zur Startseite">
         <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
           <rect x="7" y="29" width="7" height="12" rx="1.5" fill="#FFFFFF"/>
           <rect x="18" y="22" width="7" height="19" rx="1.5" fill="#FFFFFF"/>
@@ -27,43 +27,304 @@
           <path d="M30.5 8.2 L40.5 7.5 L37 16.9 Z" fill="#D4AF37"/>
           <path d="M11 44 L15 37.5 L19 44 Z" fill="#D4AF37"/>
         </svg>
-        <span class="logo__text">Dein Geld<span>hebel</span></span>
+        <span class="logo__text">Dein Geldhebel</span>
       </a>
+      <nav class="main-nav" aria-label="Hauptnavigation">
+        <ul class="main-nav__links">
+          <li><a href="#so-laeufts">So läuft’s</a></li>
+          <li><a href="#aha">Aha-Momente</a></li>
+          <li><a href="#transparenz">Transparenz</a></li>
+        </ul>
+        <a class="btn btn--gold btn--pill" href="#check">Check starten</a>
+      </nav>
     </div>
   </header>
 
   <main id="inhalt">
-    <!-- ================= HERO ================= -->
+
+    <!-- =============== 2. HERO + INTERAKTIVER CHECK =============== -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero__grid">
         <div class="hero__copy">
-          <span class="eyebrow">Kostenlose 2-Seiten-Checkliste für Arbeitnehmer &amp; Azubis</span>
-          <h1 id="hero-title">Wie du dir bis zu <span class="highlight">300&nbsp;€ Krankenkassen-Bonus</span> sicherst – und damit deine Altersvorsorge hebelst</h1>
-          <p class="hero__lead">Nutze den staatlichen Hebel, um deine Altersvorsorge smart zu optimieren und ungenutzte Zuschüsse freizuschalten.</p>
+          <h1 id="hero-title"><span class="highlight">Dein Geldhebel:</span> In 60&nbsp;Sekunden sehen, wie viel Netto, Kassen-Bonus &amp; Förderung du liegen lässt.</h1>
+          <p class="hero__lead">Anonym, ohne Anmeldung, direkt in deinem Browser.</p>
 
-          <ul class="trust-list">
-            <li>
-              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#D4AF37"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#0D1B2A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span>100&nbsp;% kostenlos &amp; unverbindlich</span>
+          <ul class="badges" aria-label="Das erwartet dich">
+            <li class="badge">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="#D4AF37" stroke-width="2"/><path d="M10 5.5V10l3 2" stroke="#D4AF37" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+              60 Sek. Dauer
             </li>
-            <li>
-              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#D4AF37"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#0D1B2A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span>Kompakt auf 2 Seiten – in 5 Minuten gelesen</span>
+            <li class="badge">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 10h12M4 15h8" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/></svg>
+              5 kurze Fragen
             </li>
-            <li>
-              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#D4AF37"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#0D1B2A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span>Unabhängige Finanzbildung, verständlich erklärt</span>
+            <li class="badge">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2" fill="none" stroke="#D4AF37" stroke-width="2"/><path d="M7 9V6.5a3 3 0 016 0V9" stroke="#D4AF37" stroke-width="2" fill="none"/></svg>
+              100&nbsp;% anonym
             </li>
-            <li>
-              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#D4AF37"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#0D1B2A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span>Abmeldung jederzeit mit einem Klick</span>
+            <li class="badge">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h7l3.5 3.5v11.5H5z" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linejoin="round"/><path d="M8 11h5M8 14h3" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round"/></svg>
+              inkl. 2-Seiten-PDF
             </li>
           </ul>
+
+          <p class="hero__note">Deine Antworten verlassen deinen Browser nicht. Erst wenn du möchtest, schicken wir dir die Checkliste per E-Mail.</p>
         </div>
 
-        <!-- ================= FORMULAR-KARTE ================= -->
-        <div class="card form-card" id="optin">
-          <h2>Jetzt kostenlose Checkliste sichern</h2>
+        <!-- ---------- Check-Karte ---------- -->
+        <div class="quiz" id="check" data-quiz aria-labelledby="quiz-title">
+          <h2 class="visually-hidden" id="quiz-title">Geldhebel-Check in 5 Fragen</h2>
+          <div class="quiz__top" aria-live="polite">
+            <span data-step-text>Frage <strong>1</strong> von 5</span>
+            <span>⏱ ca. 60 Sek.</span>
+          </div>
+          <div class="progress" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
+            <div class="progress__bar"></div>
+          </div>
+
+          <form data-quiz-form onsubmit="return false" novalidate>
+            <fieldset class="quiz__step is-active" data-step="1">
+              <legend class="quiz__question">Wie bist du aktuell beruflich aufgestellt?</legend>
+              <div class="options options--2col">
+                <label class="option"><input type="radio" name="q1" value="angestellt"><span>Angestellt</span></label>
+                <label class="option"><input type="radio" name="q1" value="azubi"><span>Azubi oder Student</span></label>
+                <label class="option"><input type="radio" name="q1" value="beamter"><span>Beamter</span></label>
+                <label class="option"><input type="radio" name="q1" value="selbststaendig"><span>Selbstständig</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="quiz__step" data-step="2" hidden>
+              <legend class="quiz__question">Hast du in den letzten 12 Monaten einen Krankenkassen-Bonus (bis zu 300&nbsp;€) ausgezahlt bekommen?</legend>
+              <div class="options">
+                <label class="option"><input type="radio" name="q2" value="voll"><span>Ja, voll ausgeschöpft</span></label>
+                <label class="option"><input type="radio" name="q2" value="teilweise"><span>Teilweise</span></label>
+                <label class="option"><input type="radio" name="q2" value="nie"><span>Nein, noch nie beantragt</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="quiz__step" data-step="3" hidden>
+              <legend class="quiz__question">Wann hast du zuletzt den Zusatzbeitrag deiner Krankenkasse verglichen?</legend>
+              <div class="options">
+                <label class="option"><input type="radio" name="q3" value="jahr"><span>Dieses Jahr</span></label>
+                <label class="option"><input type="radio" name="q3" value="alt"><span>Vor über 2 Jahren</span></label>
+                <label class="option"><input type="radio" name="q3" value="nie"><span>Noch nie</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="quiz__step" data-step="4" hidden>
+              <legend class="quiz__question">Nutzt du bereits Vermögenswirksame Leistungen (bis zu 40&nbsp;€/Monat) vom Arbeitgeber?</legend>
+              <div class="options">
+                <label class="option"><input type="radio" name="q4" value="ja"><span>Ja</span></label>
+                <label class="option"><input type="radio" name="q4" value="nein"><span>Nein</span></label>
+                <label class="option"><input type="radio" name="q4" value="weissnicht"><span>Weiß ich nicht</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="quiz__step" data-step="5" hidden>
+              <legend class="quiz__question">Wie zufrieden bist du mit deiner aktuellen Altersvorsorge &amp; staatlichen Zulagen?</legend>
+              <div class="options">
+                <label class="option"><input type="radio" name="q5" value="optimiert"><span>Alles optimiert</span></label>
+                <label class="option"><input type="radio" name="q5" value="unsicher"><span>Bin unsicher, ob ich Förderungen verschenke</span></label>
+                <label class="option"><input type="radio" name="q5" value="nichts"><span>Habe noch nichts gestartet</span></label>
+              </div>
+            </fieldset>
+
+            <div class="quiz__nav">
+              <button type="button" class="btn btn--ghost" data-quiz-back hidden>← Zurück</button>
+              <button type="button" class="btn btn--gold" data-quiz-next disabled>Weiter&nbsp;→</button>
+            </div>
+          </form>
+
+          <p class="quiz__privacy">🔒 Keine Anmeldung · Antworten bleiben in deinem Browser</p>
+
+          <!-- ---------- Ampel-Auswertung ---------- -->
+          <div class="result" hidden aria-live="polite">
+            <h3 class="result__title">Deine persönliche Geldhebel-Ampel</h3>
+            <p class="result__intro" data-result-intro></p>
+            <ul class="ampel" data-ampel></ul>
+
+            <div class="result__actions">
+              <a href="#checkliste" class="btn btn--gold btn--block" data-to-optin>Kostenloses 2-Seiten-PDF + Checkliste sichern</a>
+              <a href="danke.html#termin" class="btn btn--outline btn--block">Direkt 15-Minuten-Check mit Experten anfragen</a>
+            </div>
+            <button type="button" class="result__restart" data-quiz-restart>Check neu starten</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============== 3. KENNST DU DAS? =============== -->
+    <section class="section section--light" id="kennst-du-das" aria-labelledby="pain-title">
+      <div class="container">
+        <div class="section__head">
+          <span class="kicker">Ganz ehrlich</span>
+          <h2 id="pain-title">Kennst du das?</h2>
+          <p>Damit bist du nicht allein – den meisten Arbeitnehmern und Azubis geht es genauso.</p>
+        </div>
+
+        <ul class="pain-list">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#D4AF37"/><path d="M7 12.4l3.4 3.4L17 9" stroke="#0D1B2A" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>„Ich zahle jeden Monat Kassenbeiträge, habe aber noch nie 300&nbsp;€ Bonus abgeholt.“</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#D4AF37"/><path d="M7 12.4l3.4 3.4L17 9" stroke="#0D1B2A" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>„Keine Ahnung, ob mein Chef mir bis zu 480&nbsp;€ Vermögenswirksame Leistungen zahlt.“</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#D4AF37"/><path d="M7 12.4l3.4 3.4L17 9" stroke="#0D1B2A" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>„Altersvorsorge und staatliche Zulagen schiebe ich seit Monaten vor mir her.“</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#D4AF37"/><path d="M7 12.4l3.4 3.4L17 9" stroke="#0D1B2A" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>„Ich will erst verstehen, wie die Hebel funktionieren – nicht sofort etwas verkauft bekommen.“</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#D4AF37"/><path d="M7 12.4l3.4 3.4L17 9" stroke="#0D1B2A" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>„Beim Wort ‚Zusatzbeitrag‘ schalte ich ab – dabei zahle ich ihn jeden Monat mit.“</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#D4AF37"/><path d="M7 12.4l3.4 3.4L17 9" stroke="#0D1B2A" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>„Ich habe das Gefühl, irgendwo Geld liegen zu lassen – weiß aber nicht, wo ich anfangen soll.“</span></li>
+        </ul>
+
+        <p class="pain-outro">Genau dafür gibt es den <strong>Geldhebel-Check</strong>: erst verstehen, dann entscheiden – in deinem Tempo.</p>
+      </div>
+    </section>
+
+    <!-- =============== 4. SO LÄUFT'S =============== -->
+    <section class="section" id="so-laeufts" aria-labelledby="steps-title">
+      <div class="container">
+        <div class="section__head">
+          <span class="kicker">So läuft’s</span>
+          <h2 id="steps-title">In 3 Schritten zu mehr Netto &amp; Rente</h2>
+          <p>Ohne Verpflichtung. Du entscheidest bei jedem Schritt selbst, ob du weitergehst.</p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <div class="step-card__num" aria-hidden="true">1</div>
+            <h3>60-Sekunden-Check machen</h3>
+            <p>Fünf kurze Fragen – anonym und direkt in deinem Browser. Keine Anmeldung, keine Datenübertragung.</p>
+            <span class="step-card__tag">anonym im Browser</span>
+          </li>
+          <li class="step-card">
+            <div class="step-card__num" aria-hidden="true">2</div>
+            <h3>Ampel-Ergebnis &amp; 2-Seiten-Checkliste mitnehmen</h3>
+            <p>Du siehst sofort, wo deine Hebel liegen – und bekommst die kompakte Checkliste inkl. neutralem Kassenkompass-Vergleich.</p>
+            <span class="step-card__tag">kostenlos per E-Mail</span>
+          </li>
+          <li class="step-card">
+            <div class="step-card__num" aria-hidden="true">3</div>
+            <h3>Optional gemeinsam draufschauen</h3>
+            <p>Wenn du magst: kostenloser &amp; unverbindlicher 15-Minuten-Check mit zugelassenen Experten.</p>
+            <span class="step-card__tag">freiwillig &amp; unverbindlich</span>
+          </li>
+        </ol>
+
+        <div class="center-cta">
+          <a href="#check" class="btn btn--gold">Jetzt 60-Sekunden-Check starten&nbsp;→</a>
+          <p>Dauert wirklich nur eine Minute.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============== 5. AHA-MOMENTE =============== -->
+    <section class="section section--light" id="aha" aria-labelledby="aha-title">
+      <div class="container">
+        <div class="section__head">
+          <span class="kicker">Finanz-Aha-Momente</span>
+          <h2 id="aha-title">Was man leicht übersieht</h2>
+          <p>Vier Stellen, an denen bei vielen Arbeitnehmern und Azubis jedes Jahr Geld liegen bleibt.</p>
+        </div>
+
+        <div class="aha-grid">
+          <article class="aha-card">
+            <div class="aha-card__figure">300&nbsp;<span>€</span></div>
+            <h3>300&nbsp;€ Krankenkassen-Bonus – Das Geld, das auf deinem Konto fehlt</h3>
+            <p>Viele gesetzliche Kassen belohnen Vorsorge-Untersuchungen, Impfungen oder Sport mit Bonuszahlungen. Wer nichts einreicht, bekommt nichts – obwohl die Leistungen oft ohnehin genutzt werden.</p>
+            <p class="aha-card__foot">Höhe abhängig von Kasse &amp; Bonusprogramm.</p>
+          </article>
+
+          <article class="aha-card">
+            <div class="aha-card__figure">±&nbsp;<span>%</span></div>
+            <h3>Zusatzbeitrags-Falle – Warum zwei Kassen bei gleicher Pflichtleistung Hunderte Euro kosten</h3>
+            <p>Die gesetzlichen Pflichtleistungen sind bei allen Kassen nahezu gleich. Der Zusatzbeitrag aber nicht – und der Unterschied summiert sich über das Jahr schnell auf einen dreistelligen Betrag.</p>
+            <p class="aha-card__foot">Abhängig von Einkommen &amp; gewählter Kasse.</p>
+          </article>
+
+          <article class="aha-card">
+            <div class="aha-card__figure">480&nbsp;<span>€</span></div>
+            <h3>Geschenkte 480&nbsp;€ vom Arbeitgeber – Vermögenswirksame Leistungen richtig abrufen</h3>
+            <p>Viele Arbeitgeber zahlen bis zu 40&nbsp;€ im Monat zusätzlich – oft per Tarif- oder Arbeitsvertrag. Ausgezahlt wird aber nur, wenn du aktiv einen passenden Vertrag hinterlegst.</p>
+            <p class="aha-card__foot">Anspruch &amp; Höhe je nach Arbeitgeber/Tarifvertrag.</p>
+          </article>
+
+          <article class="aha-card">
+            <div class="aha-card__figure">28.300&nbsp;<span>€</span></div>
+            <h3>Der Zinseszins-Hebel – Wie aus 300&nbsp;€ Bonus im Jahr über 30 Jahre ca. 28.300&nbsp;€ werden</h3>
+            <p>Statt den Bonus auf dem Girokonto versickern zu lassen, kann er jedes Jahr investiert werden. Aus 9.000&nbsp;€ Einzahlungen kann so durch den Zinseszins ein Vielfaches werden.</p>
+            <p class="aha-card__foot">Beispielrechnung: 300&nbsp;€ jährlich, 30 Jahre, angenommene Rendite 7&nbsp;% p.&nbsp;a. (z.&nbsp;B. breit gestreute Aktienanlage; historisch, nicht garantiert). Ohne Kosten &amp; Steuern.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============== 6. TRANSPARENZ =============== -->
+    <section class="section section--navy" id="transparenz" aria-labelledby="trust-title">
+      <div class="container">
+        <div class="section__head">
+          <span class="kicker">Fair &amp; transparent</span>
+          <h2 id="trust-title">Wie finanzieren wir uns?</h2>
+          <p>Kostenlos heißt bei uns nicht „versteckt bezahlt“. Hier steht offen, wie Dein Geldhebel funktioniert.</p>
+        </div>
+
+        <div class="trust-grid">
+          <div class="trust-tile">
+            <div class="trust-tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><text x="12" y="17" text-anchor="middle" font-size="14" font-weight="800" fill="#D4AF37" font-family="system-ui, sans-serif">0€</text></svg></div>
+            <h3>0&nbsp;€ Kosten für den Check</h3>
+            <p>Check, Ampel &amp; Checkliste sind komplett kostenlos.</p>
+          </div>
+          <div class="trust-tile">
+            <div class="trust-tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3L3 8l9 5 9-5-9-5z" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linejoin="round"/><path d="M6.5 10.5V15c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.5" fill="none" stroke="#D4AF37" stroke-width="2"/></svg></div>
+            <h3>Unabhängige Bildungsmarke</h3>
+            <p>Wir erklären Hebel – wir verkaufen keine Produkte.</p>
+          </div>
+          <div class="trust-tile">
+            <div class="trust-tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M5 8h14M5 8l-2.5 6a3 3 0 005 0L5 8zM19 8l-2.5 6a3 3 0 005 0L19 8z" fill="none" stroke="#D4AF37" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 20h8" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/></svg></div>
+            <h3>Gleiche Konditionen</h3>
+            <p>Durch unsere Empfehlung entstehen dir keinerlei Mehrkosten.</p>
+          </div>
+          <div class="trust-tile">
+            <div class="trust-tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 8.1a4.3 4.3 0 017.5 2.7C19.5 16.4 12 21 12 21z" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linejoin="round"/></svg></div>
+            <h3>Kein Verkaufsdruck</h3>
+            <p>Der 15-Minuten-Check ist freiwillig – ein „Nein danke“ reicht.</p>
+          </div>
+        </div>
+
+        <div class="transparency-box">
+          <h3><span aria-hidden="true">🤝</span> Ehrlich gesagt: So verdienen wir Geld</h3>
+          <p><strong>Dein Geldhebel</strong> (ein Angebot von <strong>ML Studios</strong>) ist eine unabhängige Bildungs- und Tippgeber-Plattform. Wir erklären, wo Arbeitnehmer, Azubis und junge Sparer Geld liegen lassen – und stellen Check, Ampel-Auswertung und Checkliste kostenlos bereit.</p>
+          <p>Wir beraten selbst nicht und vermitteln selbst keine Verträge. Wenn du dir eine <strong>persönliche Umsetzung</strong> wünschst, stellen wir – nur mit deiner ausdrücklichen Einwilligung – den Kontakt zu einem <strong>zugelassenen Finanz- und Versicherungspartner (§&nbsp;34d / §&nbsp;34f GewO)</strong> her.</p>
+          <p>Kommt dadurch eine Zusammenarbeit zustande, erhalten wir von diesem Partner eine <strong>reguläre Tippgeber-Vergütung</strong>. <strong>Für dich entstehen dadurch keinerlei Mehrkosten</strong> – die Konditionen sind dieselben wie ohne unsere Empfehlung.</p>
+          <p class="small">Mehr dazu in unseren <a href="nutzungshinweise.html">Nutzungshinweisen</a> und der <a href="datenschutz.html#kooperationspartner">Datenschutzerklärung</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============== 7. CHECKLISTE SICHERN =============== -->
+    <section class="section section--light" id="checkliste" aria-labelledby="optin-title">
+      <div class="container optin">
+        <div class="optin__copy">
+          <span class="kicker">Checkliste sichern</span>
+          <h2 id="optin-title">Dein 2-Seiten-PDF: Alle Hebel auf einen Blick</h2>
+          <p>Die kompakte Checkliste führt dich Schritt für Schritt durch Kassen-Bonus, Zusatzbeitrag, VL und staatliche Zulagen – zum Abhaken in 5 Minuten.</p>
+
+          <div class="pdf-mock">
+            <div class="pdf-mock__icon" aria-hidden="true">PDF</div>
+            <div>
+              <strong>checkliste-dein-geldhebel.pdf</strong>
+              <small>2 Seiten · kostenlos · sofort per E-Mail</small>
+            </div>
+          </div>
+
+          <ul class="check-list">
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#D4AF37"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#0D1B2A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>So holst du dir bis zu 300&nbsp;€ Kassen-Bonus</span></li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#D4AF37"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#0D1B2A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>VL &amp; staatliche Zulagen in 3 Schritten prüfen</span></li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#D4AF37"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#0D1B2A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Typische Denkfehler bei Fristen &amp; Förderanträgen</span></li>
+          </ul>
+
+          <div class="info-note">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="#B8942A" stroke-width="2"/><path d="M10 9v5" stroke="#B8942A" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="6.2" r="1.2" fill="#B8942A"/></svg>
+            <p><strong>Inklusive Kassenkompass-Hinweis:</strong> Wie du Zusatzbeiträge und Bonusprogramme der Krankenkassen neutral vergleichst – ohne Vertriebsinteresse.</p>
+          </div>
+        </div>
+
+        <div class="card form-card">
+          <h3 class="form-card__title">Jetzt kostenlose Checkliste sichern</h3>
           <p class="form-card__sub">Trag dich ein – die Checkliste kommt sofort per E-Mail zu dir.</p>
 
           <!--
@@ -72,8 +333,6 @@
             Brevo:      action="https://XXXX.sibforms.com/serve/XXXXXXXX"   + data-submit-mode="native"
                         (Weiterleitung auf danke.html im Brevo-Formular einstellen)
             Solange action leer ist, läuft der TESTMODUS → Weiterleitung auf danke.html.
-            Feldnamen FIRSTNAME / EMAIL entsprechen den Brevo-Standardattributen
-            und funktionieren ebenso mit Formspree.
           -->
           <form action="" method="POST" data-form="optin" data-submit-mode="ajax" data-redirect="danke.html" novalidate>
             <div class="form-field">
@@ -88,79 +347,38 @@
               <p class="field-error" id="email-error">Bitte gib eine gültige E-Mail-Adresse ein.</p>
             </div>
 
-            <!-- Honeypot gegen Spam-Bots (für Menschen unsichtbar) -->
             <div class="hp-field" aria-hidden="true">
               <label for="website">Website</label>
               <input id="website" class="hp-input" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
             </div>
-            <input type="hidden" name="quelle" value="checkliste-krankenkassen-bonus">
+            <input type="hidden" name="quelle" value="geldhebel-check-checkliste">
 
             <div class="checkbox">
               <input id="datenschutz" name="OPT_IN" type="checkbox" value="1" required aria-describedby="datenschutz-error">
               <div>
-                <label for="datenschutz">Ich stimme den <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzbestimmungen</a> zu.</label>
+                <label for="datenschutz">Ich stimme den <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzbestimmungen</a> zu und möchte die Checkliste sowie gelegentliche Finanz-Tipps per E-Mail erhalten (jederzeit abbestellbar).</label>
                 <p class="field-error" id="datenschutz-error">Bitte bestätige die Datenschutzbestimmungen.</p>
               </div>
             </div>
 
-            <button type="submit" class="btn btn--gold btn--block">Jetzt kostenlose Checkliste anfordern&nbsp;→</button>
-
+            <button type="submit" class="btn btn--gold btn--block">Checkliste kostenlos anfordern&nbsp;→</button>
             <p class="form-error-msg" role="alert">Ups – das hat nicht geklappt. Bitte versuche es in einem Moment erneut.</p>
-            <p class="form-note">🔒 Kein Spam. Du erhältst eine Bestätigungs-E-Mail (Double-Opt-In) und kannst dich jederzeit abmelden.</p>
+            <p class="form-note">🔒 Kein Spam. Bestätigungs-E-Mail (Double-Opt-In), Abmeldung jederzeit mit einem Klick.</p>
           </form>
         </div>
       </div>
-    </section>
 
-    <!-- ================= VORTEILE ================= -->
-    <section class="section section--light" aria-labelledby="benefits-title">
       <div class="container">
-        <div class="section__head">
-          <span class="kicker">Das steckt in der Checkliste</span>
-          <h2 id="benefits-title">Drei Hebel für mehr Netto &amp; Rente</h2>
-          <p>Kein Fachchinesisch – nur die Punkte, die für Arbeitnehmer und Azubis wirklich zählen.</p>
-        </div>
-
-        <div class="benefits">
-          <article class="benefit">
-            <div class="benefit__icon" aria-hidden="true">
-              <svg viewBox="0 0 28 28"><path d="M14 3l9 4v6.5c0 5.4-3.8 10-9 11.5C8.8 23.5 5 18.9 5 13.5V7z" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linejoin="round"/><path d="M14 9v9M10 13.5h8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/></svg>
-            </div>
-            <h3>1. 300&nbsp;€ Kassen-Hebel</h3>
-            <p>Wie gesetzlich Versicherte hohe Bonus-Auszahlungen für Vorsorge &amp; Sport mitnehmen und unkompliziert wechseln.</p>
-          </article>
-
-          <article class="benefit">
-            <div class="benefit__icon" aria-hidden="true">
-              <svg viewBox="0 0 28 28"><path d="M4 22h20" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><path d="M6 18l5-5 4 3 7-8" stroke="#D4AF37" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 8H22v4.5" stroke="#D4AF37" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <h3>2. Staatliche Zulagen &amp; Depot</h3>
-            <p>Wie Bonus-Geld statt auf dem Girokonto direkt in geförderte Bausteine für die Rente fließt.</p>
-          </article>
-
-          <article class="benefit">
-            <div class="benefit__icon" aria-hidden="true">
-              <svg viewBox="0 0 28 28"><path d="M14 4L3 23h22z" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linejoin="round"/><path d="M14 11v5.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/><circle cx="14" cy="19.6" r="1.3" fill="#FFFFFF"/></svg>
-            </div>
-            <h3>3. Denkfehler vermeiden</h3>
-            <p>Worauf du bei Zusatzbeiträgen, Fristen und Förderanträgen achten musst.</p>
-          </article>
-        </div>
-
-        <div class="cta-band">
-          <a href="#optin" class="btn btn--gold">Jetzt kostenlose Checkliste anfordern&nbsp;→</a>
-          <p>Kostenlos · 2 Seiten · sofort per E-Mail</p>
-        </div>
-
-        <p class="disclaimer">Hinweis: Dein Geldhebel ist ein unabhängiges Finanzbildungsangebot. Die Inhalte dienen ausschließlich der allgemeinen Information und stellen keine Anlage-, Steuer- oder Versicherungsberatung dar. Bonushöhen und Förderbedingungen unterscheiden sich je nach Krankenkasse, Tarif und persönlicher Situation.</p>
+        <p class="disclaimer">Lieber direkt eine Nachricht schicken? Schreib uns an <a href="mailto:impressum@ml-studios.net">impressum@ml-studios.net</a>.<br>Hinweis: Dein Geldhebel ist ein unabhängiges Finanzbildungsangebot. Die Inhalte dienen der allgemeinen Information und stellen keine Anlage-, Steuer- oder Versicherungsberatung dar.</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <a class="logo" href="index.html" aria-label="Dein Geldhebel – Startseite">
-        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <div class="footer-brand">
+        <a class="logo" href="index.html" aria-label="Dein Geldhebel – zur Startseite">
+          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
           <rect x="7" y="29" width="7" height="12" rx="1.5" fill="#FFFFFF"/>
           <rect x="18" y="22" width="7" height="19" rx="1.5" fill="#FFFFFF"/>
           <rect x="29" y="14" width="7" height="27" rx="1.5" fill="#FFFFFF"/>
@@ -168,13 +386,19 @@
           <path d="M30.5 8.2 L40.5 7.5 L37 16.9 Z" fill="#D4AF37"/>
           <path d="M11 44 L15 37.5 L19 44 Z" fill="#D4AF37"/>
         </svg>
-        <span class="logo__text">Dein Geld<span>hebel</span></span>
-      </a>
-      <ul class="footer-links">
+          <span class="logo__text">Dein Geldhebel</span>
+        </a>
+        <span class="footer-brand__by">· ML Studios</span>
+      </div>
+      <ul class="footer-meta">
+        <li><span class="no-cookies">✓ keine Tracking-Cookies</span></li>
         <li><a href="impressum.html">Impressum</a></li>
         <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li><a href="nutzungshinweise.html">Nutzungshinweise</a></li>
       </ul>
-      <small>© <span data-year>2026</span> Dein Geldhebel | Mehr Netto &amp; Rente · Unabhängige Finanzbildung</small>
+    </div>
+    <div class="container">
+      <small class="footer-copy">© <span data-year>2026</span> Dein Geldhebel | Mehr Netto &amp; Rente · Unabhängige Finanzbildung. Keine Anlage-, Steuer- oder Versicherungsberatung.</small>
     </div>
   </footer>
 

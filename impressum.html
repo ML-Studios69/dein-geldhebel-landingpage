@@ -12,8 +12,8 @@
 </head>
 <body>
   <header class="site-header">
-    <div class="container">
-      <a class="logo" href="index.html" aria-label="Dein Geldhebel – Startseite">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="Dein Geldhebel – zur Startseite">
         <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
           <rect x="7" y="29" width="7" height="12" rx="1.5" fill="#FFFFFF"/>
           <rect x="18" y="22" width="7" height="19" rx="1.5" fill="#FFFFFF"/>
@@ -22,8 +22,16 @@
           <path d="M30.5 8.2 L40.5 7.5 L37 16.9 Z" fill="#D4AF37"/>
           <path d="M11 44 L15 37.5 L19 44 Z" fill="#D4AF37"/>
         </svg>
-        <span class="logo__text">Dein Geld<span>hebel</span></span>
+        <span class="logo__text">Dein Geldhebel</span>
       </a>
+      <nav class="main-nav" aria-label="Hauptnavigation">
+        <ul class="main-nav__links">
+          <li><a href="index.html#so-laeufts">So läuft’s</a></li>
+          <li><a href="index.html#aha">Aha-Momente</a></li>
+          <li><a href="index.html#transparenz">Transparenz</a></li>
+        </ul>
+        <a class="btn btn--gold btn--pill" href="index.html#check">Check starten</a>
+      </nav>
     </div>
   </header>
   <main id="inhalt" class="legal">
@@ -59,6 +67,7 @@
 
         <h2>Hinweis zum Angebot</h2>
         <p>„Dein Geldhebel“ ist ein unabhängiges Finanzbildungsangebot. Die Inhalte dieser Website und der Checkliste dienen ausschließlich der allgemeinen Information und stellen keine Anlage-, Steuer-, Rechts- oder Versicherungsberatung dar. Der Betreiber dieser Website vermittelt selbst keine Finanzanlagen oder Versicherungen. Für eine individuelle Beratung wende dich bitte an entsprechend zugelassene Fachleute.</p>
+        <p>Auf ausdrücklichen Wunsch der Nutzer stellt Dein Geldhebel als Tippgeber den Kontakt zu zugelassenen Finanz- und Versicherungsvermittlern (§&nbsp;34d / §&nbsp;34f GewO) her und erhält im Erfolgsfall eine Tippgeber-Vergütung. Weitere Informationen in den <a href="nutzungshinweise.html">Nutzungshinweisen</a>.</p>
 
         <h2>Verbraucherstreitbeilegung / Universalschlichtungsstelle</h2>
         <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
@@ -79,8 +88,9 @@
   </main>
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <a class="logo" href="index.html" aria-label="Dein Geldhebel – Startseite">
-        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <div class="footer-brand">
+        <a class="logo" href="index.html" aria-label="Dein Geldhebel – zur Startseite">
+          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
           <rect x="7" y="29" width="7" height="12" rx="1.5" fill="#FFFFFF"/>
           <rect x="18" y="22" width="7" height="19" rx="1.5" fill="#FFFFFF"/>
           <rect x="29" y="14" width="7" height="27" rx="1.5" fill="#FFFFFF"/>
@@ -88,13 +98,19 @@
           <path d="M30.5 8.2 L40.5 7.5 L37 16.9 Z" fill="#D4AF37"/>
           <path d="M11 44 L15 37.5 L19 44 Z" fill="#D4AF37"/>
         </svg>
-        <span class="logo__text">Dein Geld<span>hebel</span></span>
-      </a>
-      <ul class="footer-links">
+          <span class="logo__text">Dein Geldhebel</span>
+        </a>
+        <span class="footer-brand__by">· ML Studios</span>
+      </div>
+      <ul class="footer-meta">
+        <li><span class="no-cookies">✓ keine Tracking-Cookies</span></li>
         <li><a href="impressum.html">Impressum</a></li>
         <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li><a href="nutzungshinweise.html">Nutzungshinweise</a></li>
       </ul>
-      <small>© <span data-year>2026</span> Dein Geldhebel | Mehr Netto &amp; Rente · Unabhängige Finanzbildung</small>
+    </div>
+    <div class="container">
+      <small class="footer-copy">© <span data-year>2026</span> Dein Geldhebel | Mehr Netto &amp; Rente · Unabhängige Finanzbildung. Keine Anlage-, Steuer- oder Versicherungsberatung.</small>
     </div>
   </footer>
   <script src="assets/js/main.js" defer></script>
