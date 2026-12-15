@@ -229,7 +229,7 @@
     if (y + 30 > H - 22) { doc.addPage(); header('Deine Checkliste'); }
     fill(C.navy); doc.roundedRect(M, y, CW, 27, 3, 3, 'F');
     doc.setFont('helvetica', 'bold'); doc.setFontSize(12); setColor(C.gold);
-    doc.text('Kostenloser 15-Minuten-Check', M + 7, y + 9);
+    doc.text('Kostenloser 30-Minuten-Check', M + 7, y + 9);
     doc.setFont('helvetica', 'normal'); doc.setFontSize(9.2); doc.setTextColor(255, 255, 255);
     doc.text(doc.splitTextToSize('Wir rechnen deine Zahlen gemeinsam durch: Kassen-Bonus, Zulagen und deine Rentenlücke – unverbindlich und ohne Verkaufsdruck.', CW - 14), M + 7, y + 15);
     doc.setFont('helvetica', 'bold'); setColor(C.gold);

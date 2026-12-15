@@ -5,7 +5,7 @@
    2) Interaktiver 5-Schritte-Geldhebel-Check mit Ampel-Auswertung
       → läuft komplett im Browser, es werden KEINE Antworten an einen Server gesendet.
         Das Ergebnis liegt nur im sessionStorage (wird beim Schließen des Tabs gelöscht).
-   3) Formulare (Opt-in + 15-Minuten-Check)
+   3) Formulare (Opt-in + 30-Minuten-Check)
       - Ohne action-Attribut (oder action="#") → TESTMODUS (keine Datenübertragung)
       - Mit action:
           data-submit-mode="ajax"   → fetch() im Hintergrund (ideal für Formspree)
@@ -380,7 +380,7 @@
       if (eyebrow) eyebrow.textContent = 'Dein nächster Schritt';
       h1.textContent = 'Deine Checkliste ist bereit.';
       var lead = thanks.querySelector('[data-thanks-lead]');
-      if (lead) lead.textContent = 'Lade dir die 2-Seiten-Checkliste direkt herunter – und frag weiter unten deinen kostenlosen 15-Minuten-Check an.';
+      if (lead) lead.textContent = 'Lade dir die 2-Seiten-Checkliste direkt herunter – und frag weiter unten deinen kostenlosen 30-Minuten-Check an.';
     }
   }
 
@@ -417,7 +417,7 @@
     }
   }
 
-  /* 15-Minuten-Check (danke.html) */
+  /* 30-Minuten-Check (danke.html) */
   var check = document.querySelector('form[data-form="check"]');
   if (check) {
     bindLiveValidation(check);

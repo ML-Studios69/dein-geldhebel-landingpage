@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deine Checkliste &amp; 15-Minuten-Check | Dein Geldhebel</title>
+  <title>Deine Checkliste &amp; 30-Minuten-Check | Dein Geldhebel</title>
   <style>
     :root {
       --navy: #0D1B2A;
@@ -161,16 +161,16 @@
       <p id="pdf-status" style="display:none;margin-top:10px;font-size:0.85rem;"></p>
     </div>
 
-    <!-- Schritt 2: 15-Minuten-Check Anfrage -->
+    <!-- Schritt 2: 30-Minuten-Check Anfrage -->
     <div class="card" id="termin">
       <span style="font-size:0.8rem;font-weight:700;color:#B8941F;text-transform:uppercase;">Schritt 2 · Optional &amp; 100 % unverbindlich</span>
-      <h2>Kostenlosen 15-Minuten-Check mit Experten anfragen</h2>
+      <h2>Kostenlosen 30-Minuten-Check mit Experten anfragen</h2>
       <p>Du möchtest wissen, wie viel Krankenkassen-Bonus, Vermögenswirksame Leistungen und staatliche Zulagen in deiner genauen Situation möglich sind? Hinterlass deine Kontaktdaten für einen kurzen, unverbindlichen Orientierungs-Call.</p>
 
       <!-- Terminbuchung über Google Kalender: lädt erst nach Klick (Datenschutz) -->
       <div class="booking-box" id="booking-box" hidden>
         <h3>📅 Wunschtermin direkt im Kalender wählen</h3>
-        <p>Such dir einen freien 15-Minuten-Slot aus – du bekommst sofort eine Bestätigung per E-Mail.</p>
+        <p>Such dir einen freien 30-Minuten-Slot aus – du bekommst sofort eine Bestätigung per E-Mail.</p>
         <div id="booking-placeholder">
           <p class="booking-consent">Der Kalender wird von Google bereitgestellt. Erst wenn du auf „Kalender laden“ klickst, wird eine Verbindung zu Google hergestellt und deine IP-Adresse an Google übertragen (auch in die USA möglich). Mehr dazu in der <a href="datenschutz.html#terminbuchung">Datenschutzerklärung</a>.</p>
           <button type="button" class="btn-gold" id="booking-load">Kalender laden &amp; Termin wählen →</button>
@@ -219,14 +219,14 @@
 
         <div class="checkbox-row">
           <input type="checkbox" id="t-dsgvo" required style="margin-top:3px;" />
-          <label for="t-dsgvo">Ich bin einverstanden, dass <strong>Dein Geldhebel (ML Studios)</strong> meine Angaben zur Kontaktaufnahme und Vermittlung eines unverbindlichen 15-Minuten-Orientierungsgesprächs an einen zugelassenen Finanz- und Versicherungspartner (§ 34d / § 34f GewO) weitergibt. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</label>
+          <label for="t-dsgvo">Ich bin einverstanden, dass <strong>Dein Geldhebel (ML Studios)</strong> meine Angaben zur Kontaktaufnahme und Vermittlung eines unverbindlichen 30-Minuten-Orientierungsgesprächs an einen zugelassenen Finanz- und Versicherungspartner (§ 34d / § 34f GewO) weitergibt. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</label>
         </div>
 
-        <button type="submit" class="btn-gold" style="width:100%;justify-content:center;padding:14px;">Kostenlosen 15-Minuten-Check anfragen →</button>
+        <button type="submit" class="btn-gold" style="width:100%;justify-content:center;padding:14px;">Kostenlosen 30-Minuten-Check anfragen →</button>
         <p id="termin-error" style="display:none;color:#DC2626;font-size:0.86rem;margin-top:10px;"></p>
       </form>
       <div id="termin-success" style="display:none;background:#DCFCE7;color:#16A34A;padding:16px;border-radius:12px;font-weight:600;margin-top:16px;">
-        ✓ Vielen Dank! Deine Anfrage ist eingegangen. Unser Beratungspartner meldet sich in Kürze bei dir für den 15-Minuten-Check.
+        ✓ Vielen Dank! Deine Anfrage ist eingegangen. Unser Beratungspartner meldet sich in Kürze bei dir für den 30-Minuten-Check.
       </div>
     </div>
   </div>
@@ -273,7 +273,7 @@
         const frame = document.createElement('iframe');
         frame.src = src;
         frame.className = 'booking-frame';
-        frame.title = 'Termin für den 15-Minuten-Check buchen';
+        frame.title = 'Termin für den 30-Minuten-Check buchen';
         frame.loading = 'lazy';
         document.getElementById('booking-placeholder').remove();
         document.getElementById('booking-container').appendChild(frame);

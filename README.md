@@ -7,7 +7,7 @@ Mobile-First-Landingpage (reines HTML5, CSS3 und Vanilla JS, ohne Frameworks und
 | Datei | Zweck |
 |---|---|
 | `index.html` | Startseite mit anonymem 5-Fragen-Geldhebel-Check, Ampel-Auswertung, Inhalts-Sektionen und Opt-in |
-| `danke.html` | Danke-Seite mit PDF-Download, Kassenkompass-Hinweis, Ampel-Ergebnis und 15-Minuten-Check (`#termin`) |
+| `danke.html` | Danke-Seite mit PDF-Download, Kassenkompass-Hinweis, Ampel-Ergebnis und 30-Minuten-Check (`#termin`) |
 | `nutzungshinweise.html` | Nutzungshinweise, Grenzen der Auswertung, Tippgeber-Transparenz |
 | `impressum.html` | Impressum nach § 5 DDG |
 | `datenschutz.html` | Datenschutzerklärung (DSGVO) |
@@ -31,7 +31,7 @@ Punktelogik (0 = gut, höher = mehr Potenzial):
      - Formspree: `action="https://formspree.io/f/DEINE_ID"` mit `data-submit-mode="ajax"`
      - Brevo: Action-URL des Brevo-Formulars eintragen, `data-submit-mode="native"` setzen und in Brevo die Weiterleitung auf `danke.html` einstellen. Die Feldnamen `FIRSTNAME` und `EMAIL` sind bereits Brevo-kompatibel.
    - `danke.html` → `<form action="" … data-form="check">` (z. B. ein zweites Formspree-Formular)
-   - Solange `action` leer ist, läuft der **Testmodus**: Das Opt-in leitet auf `danke.html` weiter, der 15-Minuten-Check zeigt die Bestätigungsmeldung an. Dabei werden keine Daten gesendet.
+   - Solange `action` leer ist, läuft der **Testmodus**: Das Opt-in leitet auf `danke.html` weiter, der 30-Minuten-Check zeigt die Bestätigungsmeldung an. Dabei werden keine Daten gesendet.
 2. **PDF hochladen**: `checkliste-dein-geldhebel.pdf` ins Hauptverzeichnis legen. Bis dahin blendet die Danke-Seite automatisch einen Hinweis ein.
 3. **Platzhalter ersetzen**: alle gelb markierten `[…]`-Platzhalter in `impressum.html` und `datenschutz.html` (Name, Adresse, E-Mail-Dienstleister, Kooperationspartner, Aufsichtsbehörde, Stand).
 4. **GitHub Pages aktivieren**: Settings → Pages → Branch `main` / root.
