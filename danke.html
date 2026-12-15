@@ -106,6 +106,16 @@
       font-size: 0.98rem;
       font-family: inherit;
     }
+    /* Terminbuchung über Google Kalender (Zwei-Klick-Lösung) */
+    .booking-box { border: 1.5px solid #D4AF37; background: #FFFBEF; border-radius: 14px; padding: 20px; margin: 18px 0 8px; }
+    .booking-box h3 { color: #0D1B2A; font-size: 1.1rem; margin-bottom: 6px; }
+    .booking-box p { font-size: 0.9rem; }
+    .booking-consent { font-size: 0.8rem !important; color: #5A6778; margin: 10px 0 14px; }
+    .booking-frame { width: 100%; height: 640px; border: 0; border-radius: 10px; background: #fff; margin-top: 12px; }
+    .booking-or { display: flex; align-items: center; gap: 12px; color: #5A6778; font-size: 0.85rem; font-weight: 600; margin: 22px 0 6px; }
+    .booking-or::before, .booking-or::after { content: ""; flex: 1; height: 1px; background: #E1E7EF; }
+    @media (max-width: 600px) { .booking-frame { height: 720px; } }
+
     .check-preview {
       background: var(--gold-soft);
       border: 1px solid var(--gold);
@@ -156,6 +166,18 @@
       <span style="font-size:0.8rem;font-weight:700;color:#B8941F;text-transform:uppercase;">Schritt 2 · Optional &amp; 100 % unverbindlich</span>
       <h2>Kostenlosen 15-Minuten-Check mit Experten anfragen</h2>
       <p>Du möchtest wissen, wie viel Krankenkassen-Bonus, Vermögenswirksame Leistungen und staatliche Zulagen in deiner genauen Situation möglich sind? Hinterlass deine Kontaktdaten für einen kurzen, unverbindlichen Orientierungs-Call.</p>
+
+      <!-- Terminbuchung über Google Kalender: lädt erst nach Klick (Datenschutz) -->
+      <div class="booking-box" id="booking-box" hidden>
+        <h3>📅 Wunschtermin direkt im Kalender wählen</h3>
+        <p>Such dir einen freien 15-Minuten-Slot aus – du bekommst sofort eine Bestätigung per E-Mail.</p>
+        <div id="booking-placeholder">
+          <p class="booking-consent">Der Kalender wird von Google bereitgestellt. Erst wenn du auf „Kalender laden“ klickst, wird eine Verbindung zu Google hergestellt und deine IP-Adresse an Google übertragen (auch in die USA möglich). Mehr dazu in der <a href="datenschutz.html#terminbuchung">Datenschutzerklärung</a>.</p>
+          <button type="button" class="btn-gold" id="booking-load">Kalender laden &amp; Termin wählen →</button>
+        </div>
+        <div id="booking-container"></div>
+      </div>
+      <div class="booking-or" id="booking-or" hidden>oder lieber zurückrufen lassen</div>
 
       <div class="check-preview" id="check-preview">
         <strong>✓ Dein persönliches Finanzcheck-Ergebnis liegt im Browser bereit</strong> und kann auf Wunsch direkt zur Vorbereitung mitgesendet werden.
@@ -239,6 +261,24 @@
         document.getElementById('t-checkdata').value = JSON.stringify(storedCheck);
       }
     } catch (e) {}
+
+    // Google-Kalender-Terminbuchung (nur wenn eine Adresse eingetragen ist, Laden erst nach Klick)
+    (function () {
+      const url = (window.GELDHEBEL_FORMS || {}).googleCalendarUrl;
+      if (!url) return;
+      document.getElementById('booking-box').hidden = false;
+      document.getElementById('booking-or').hidden = false;
+      document.getElementById('booking-load').addEventListener('click', function () {
+        const src = url + (url.includes('gv=true') ? '' : (url.includes('?') ? '&' : '?') + 'gv=true');
+        const frame = document.createElement('iframe');
+        frame.src = src;
+        frame.className = 'booking-frame';
+        frame.title = 'Termin für den 15-Minuten-Check buchen';
+        frame.loading = 'lazy';
+        document.getElementById('booking-placeholder').remove();
+        document.getElementById('booking-container').appendChild(frame);
+      });
+    })();
 
     // Persönliche Ergebnis-PDF (wird lokal im Browser erzeugt)
     if (storedCheck && storedCheck.ampel) {

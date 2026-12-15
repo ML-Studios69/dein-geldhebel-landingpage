@@ -15,6 +15,12 @@ window.GELDHEBEL_FORMS = {
   // Formular „15-Minuten-Check“, Danke-Seite
   terminFormUrl: '',
 
+  // Google Kalender – Terminplan (Buchungsseite) für den 15-Minuten-Check.
+  // Google Kalender → Terminplan öffnen → „Teilen“ → „Website-Einbettung“ → „Inline-Terminplan“
+  // → aus dem iframe-Code den Wert von src="…" hier eintragen.
+  // Leer = Kalender wird auf der Danke-Seite nicht angezeigt.
+  googleCalendarUrl: '',
+
   fields: {
     email: 'EMAIL',
     firstName: 'VORNAME',      // in englischen Brevo-Konten: FIRSTNAME
