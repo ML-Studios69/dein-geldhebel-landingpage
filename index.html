@@ -1050,13 +1050,13 @@
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
-  <!-- Hero & 16-Schritte-Finanzcheck -->
+  <!-- Hero & 8-Fragen-Finanzcheck -->
   <section class="hero" id="finanzcheck">
     <div class="container">
       <div class="hero-header">
         <span class="hero-badge">Kostenlos · Anonym · Direkt in deinem Browser</span>
         <h1>In 60 Sekunden sehen, wie viel Netto, Kassen-Bonus &amp; Förderung du liegen lässt.</h1>
-        <p class="lead">Beantworte 16 kurze Fragen zu deiner Lebens- und Finanzsituation – ohne Anmeldung und ohne Tracking-Cookies. Du erhältst sofort deine persönliche Ampel-Auswertung.</p>
+        <p class="lead">Beantworte 8 kurze Fragen zu deiner Lebens- und Finanzsituation – ohne Anmeldung und ohne Tracking-Cookies. Du erhältst sofort deine persönliche Ampel-Auswertung.</p>
         <div class="trust-pills">
           <span class="trust-pill">✓ 100 % anonym im Browser</span>
           <span class="trust-pill">✓ Individuelle Ampel-Auswertung</span>
@@ -1070,7 +1070,7 @@
           <div class="check-intro-icon" aria-hidden="true">🚦</div>
           <span class="check-intro-kicker">Dein persönlicher Finanzcheck</span>
           <h2 class="check-intro-title">Wie viel Geld lässt du gerade liegen?</h2>
-          <p class="check-intro-text">16 kurze Fragen in 4 Etappen – danach siehst du sofort deine persönliche Ampel-Auswertung.</p>
+          <p class="check-intro-text">8 kurze Fragen in 4 Etappen – danach siehst du sofort deine persönliche Ampel-Auswertung.</p>
           <ul class="check-intro-list">
             <li>⏱ ca. 60 Sekunden</li>
             <li>🔒 anonym, ohne Anmeldung</li>
@@ -1089,7 +1089,7 @@
           </div>
 
           <div class="progress-meta">
-            <span id="step-label">Schritt 1 von 16</span>
+            <span id="step-label">Schritt 1 von 8</span>
             <span id="stage-label">Etappe 1: Lebenssituation</span>
           </div>
           <div class="progress-track">
@@ -1147,7 +1147,7 @@
         <div class="card">
           <div class="step-num">1</div>
           <h3>Finanzcheck durchführen</h3>
-          <p>Beantworte oben die 16 kurzen Fragen anonym in deinem Browser und erkenne sofort auf deiner Ampel, wo Geld liegen bleibt.</p>
+          <p>Beantworte oben die 8 kurzen Fragen anonym in deinem Browser und erkenne sofort auf deiner Ampel, wo Geld liegen bleibt.</p>
         </div>
         <div class="card">
           <div class="step-num">2</div>
@@ -1998,7 +1998,7 @@
         <h2>Kurz &amp; ehrlich beantwortet</h2>
       </div>
       <details>
-        <summary>Werden meine Antworten aus dem 16-Schritte-Check irgendwo gespeichert?</summary>
+        <summary>Werden meine Antworten aus dem 8-Fragen-Check irgendwo gespeichert?</summary>
         <p>Nein. Deine Angaben bleiben während des Checks ausschließlich lokal in deinem eigenen Browser. Nur wenn du auf der nächsten Seite aktiv die Checkbox setzt, dass deine Übersicht zur Vorbereitung auf deinen 30-Minuten-Check mitgesendet werden soll, werden deine Antworten an unser Beratungsteam übermittelt.</p>
       </details>
       <details>
@@ -2032,7 +2032,7 @@
   </footer>
 
   <script>
-    // 16-Schritte Finanzcheck Konfiguration
+    // 8-Fragen Finanzcheck Konfiguration
     const questions = [
       {
         id: 'age',
@@ -2044,15 +2044,6 @@
         options: ['Unter 30', '30 bis 39', '40 bis 59', '60 oder älter']
       },
       {
-        id: 'living',
-        stage: 1,
-        stageName: 'Etappe 1: Lebenssituation',
-        title: 'Wie lebst du aktuell?',
-        hint: 'Relevant für Freibeträge, Absicherung und Vorsorgeregelungen.',
-        type: 'single',
-        options: ['Allein', 'Alleinerziehend', 'Mit Partner (nicht verheiratet)', 'Verheiratet / eingetragene Partnerschaft']
-      },
-      {
         id: 'children',
         stage: 1,
         stageName: 'Etappe 1: Lebenssituation',
@@ -2060,24 +2051,6 @@
         hint: 'Kinder erhöhen deinen Anspruch auf staatliche Zulagen (z. B. bis zu 300 € pro Kind/Jahr).',
         type: 'single',
         options: ['Keine', '1', '2', '3 oder mehr']
-      },
-      {
-        id: 'childrenWish',
-        stage: 1,
-        stageName: 'Etappe 1: Lebenssituation',
-        title: 'Wünschst du dir weitere Kinder?',
-        hint: 'Hilft bei der Einschätzung flexibler Sparraten während einer möglichen Elternzeit.',
-        type: 'single',
-        options: ['Ja, in den nächsten Jahren', 'Vielleicht', 'Nein']
-      },
-      {
-        id: 'pets',
-        stage: 1,
-        stageName: 'Etappe 1: Lebenssituation',
-        title: 'Gehören Haustiere zu der Familie?',
-        hint: 'Wichtig für Rücklagen und den passenden Haftpflicht-/Gesundheitsschutz.',
-        type: 'single',
-        options: ['Ja', 'Nein']
       },
       {
         id: 'job',
@@ -2091,16 +2064,6 @@
           'In Elternzeit', 'In Ausbildung', 'Im Studium',
           'In Rente / Pension', 'Aktuell nicht berufstätig', 'Anderes'
         ]
-      },
-      {
-        id: 'workHours',
-        stage: 2,
-        stageName: 'Etappe 2: Beruf & Cashflow',
-        title: 'In welchem Umfang arbeitest du aktuell?',
-        hint: 'Teilzeit und Minijob haben direkte Auswirkungen auf Rentenpunkte und VL-Ansprüche.',
-        type: 'single',
-        skipIf: (ans) => ['In Rente / Pension', 'Aktuell nicht berufstätig'].includes(ans.job),
-        options: ['Vollzeit', 'Teilzeit (25 Std. oder mehr)', 'Teilzeit (unter 25 Stunden)', 'Minijob', 'Anderes']
       },
       {
         id: 'netIncome',
@@ -2125,37 +2088,6 @@
         allowSkip: true
       },
       {
-        id: 'savingsRate',
-        stage: 2,
-        stageName: 'Etappe 2: Beruf & Cashflow',
-        dynamicTitle: (ans) => ['Mit Partner (nicht verheiratet)', 'Verheiratet / eingetragene Partnerschaft'].includes(ans.living)
-          ? 'Wie viel spart oder investiert ihr zusätzlich pro Monat gemeinsam?'
-          : 'Wie viel sparst oder investierst du zusätzlich pro Monat allein?',
-        hint: 'Falls aktuell 0 €, trag einfach 0 ein.',
-        type: 'number',
-        suffix: '€ / Monat',
-        placeholder: 'z. B. 200',
-        allowZero: true
-      },
-      {
-        id: 'tracking',
-        stage: 2,
-        stageName: 'Etappe 2: Beruf & Cashflow',
-        title: 'Wie gut hast du deine Ausgaben aktuell im Blick?',
-        hint: 'Ehrliche Selbsteinschätzung hilft bei der Optimierung.',
-        type: 'single',
-        options: ['Sehr genau, ich tracke sie', 'So ungefähr', 'Ehrlich gesagt kaum']
-      },
-      {
-        id: 'housing',
-        stage: 2,
-        stageName: 'Etappe 2: Beruf & Cashflow',
-        title: 'Wie wohnst du aktuell?',
-        hint: 'Relevant für Zinsbindung, Fixkosten im Alter und Wohngebäude-/Hausratschutz.',
-        type: 'single',
-        options: ['Zur Miete', 'Eigentum mit laufendem Kredit', 'Eigentum abbezahlt', 'Andere']
-      },
-      {
         id: 'emergencyFund',
         stage: 3,
         stageName: 'Etappe 3: Rücklagen & Vermögen',
@@ -2165,28 +2097,6 @@
         suffix: '€ verfügbar',
         placeholder: 'z. B. 4500',
         allowZero: true
-      },
-      {
-        id: 'assets',
-        stage: 3,
-        stageName: 'Etappe 3: Rücklagen & Vermögen',
-        title: 'Wo liegt dein Vermögen sonst noch?',
-        hint: 'Mehrfachauswahl möglich – wähle alles aus, was aktuell auf dich zutrifft.',
-        type: 'multi',
-        exclusiveOption: 'Bisher nichts davon',
-        options: [
-          'Festgeld',
-          'Depot (Aktien, ETFs und Fonds)',
-          'Staatsanleihen',
-          'Vermögensverwaltung',
-          'Immobilie als Kapitalanlage',
-          'Anteile an Unternehmen (nicht börsennotiert)',
-          'Rente oder Lebensversicherung',
-          'Bausparvertrag',
-          'Gold, Silber oder andere Edelmetalle',
-          'Krypto',
-          'Bisher nichts davon'
-        ]
       },
       {
         id: 'retirement',
@@ -2389,10 +2299,10 @@
       // 1. Ampel: Cashflow & Notgroschen
       let cashStatus = 'yellow', cashLabel = 'Genauer hinschauen';
       let cashText = `Dein Notgroschen liegt bei ${emergency.toLocaleString('de-DE')} €. Richtwert für deine Ausgaben sind ca. ${targetEmergency.toLocaleString('de-DE')} € (3 Monatsausgaben).`;
-      if (emergency >= targetEmergency && answers.tracking === 'Sehr genau, ich tracke sie') {
+      if (emergency >= targetEmergency) {
         cashStatus = 'green'; cashLabel = 'Gut aufgestellt';
         cashText = `Starke Basis: Mit ${emergency.toLocaleString('de-DE')} € Puffer bist du liquide abgesichert und kannst Überschüsse gezielt investieren.`;
-      } else if (emergency < expenses * 1.5 || answers.tracking === 'Ehrlich gesagt kaum') {
+      } else if (emergency < expenses * 1.5) {
         cashStatus = 'red'; cashLabel = 'Handlungsbedarf';
         cashText = `Dein sofort verfügbarer Puffer (${emergency.toLocaleString('de-DE')} €) ist knapp. Ein separates Tagesgeldkonto & Fixkosten-Check schaffen sofort Luft.`;
       }

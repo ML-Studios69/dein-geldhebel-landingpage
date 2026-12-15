@@ -162,7 +162,7 @@
       doc.setFont('helvetica', 'bold'); doc.setFontSize(20); setColor(C.navy);
       doc.text(name ? `${name}, dein Geldhebel-Ergebnis` : 'Dein Geldhebel-Ergebnis', M, y);
       y += 7;
-      paragraph('Auswertung deines 16-Fragen-Finanzchecks in drei Bereichen. Die Ampel zeigt, wo du gut aufgestellt bist und wo sich ein genauer Blick lohnt.', 10, C.muted, { after: 5 });
+      paragraph('Auswertung deines 8-Fragen-Finanzchecks in drei Bereichen. Die Ampel zeigt, wo du gut aufgestellt bist und wo sich ein genauer Blick lohnt.', 10, C.muted, { after: 5 });
 
       // Potenzial-Box
       const pot = (check.summary && check.summary.maxPot) || '';
@@ -218,7 +218,7 @@
     y += 7;
     paragraph(hasCheck
       ? 'Passend zu deinen Antworten: Hak die Punkte nacheinander ab. Die Sofort-Hebel bringen schnell Geld, die Vorsorge-Punkte wirken langfristig.'
-      : 'Hak die Punkte nacheinander ab. Für deine persönliche Ampel-Auswertung mach den kostenlosen 16-Fragen-Check auf ' + SITE.replace('https://', '') + '.',
+      : 'Hak die Punkte nacheinander ab. Für deine persönliche Ampel-Auswertung mach den kostenlosen 8-Fragen-Check auf ' + SITE.replace('https://', '') + '.',
       10, C.muted, { after: 6 });
 
     const list = buildChecklist(check);
