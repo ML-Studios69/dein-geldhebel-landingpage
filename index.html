@@ -1008,6 +1008,28 @@
     details.zins-table, details.zins-table:hover, details.zins-table[open] { border: none; box-shadow: none; transform: none; }
     .zins-note { font-size: 0.78rem; color: #94A3B8; margin-top: 12px; }
 
+    /* Finanzcheck: breitere Ansicht, zwei Fragen je Schritt */
+    .hero .check-card { max-width: 1040px; padding: 32px 36px; }
+    .q-page { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; align-items: start; }
+    .q-page.q-page--wide { grid-template-columns: 1fr; }
+    .q-page .q-block { min-width: 0; }
+    .q-page.q-page--wide .q-block + .q-block { border-top: 1px solid var(--border); padding-top: 24px; }
+    .q-num { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold-hover); margin-bottom: 4px; }
+    .q-block .question-title { font-size: 1.15rem; line-height: 1.3; }
+    .q-block .question-hint { font-size: 0.86rem; margin-bottom: 14px; }
+    .q-block .options-grid { grid-template-columns: 1fr; gap: 10px; margin-bottom: 4px; }
+    .q-page--wide .q-block .options-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+    .q-block .num-wrap { max-width: none; margin-bottom: 4px; }
+    .q-block .error-msg { display: none; margin-bottom: 10px; }
+    .q-block.has-error .error-msg { display: block; }
+    .q-block.has-error .options-grid .opt-btn, .q-block.has-error .num-input-box { border-color: var(--red); }
+    .skip-link.is-active { color: var(--green); text-decoration: none; font-weight: 600; }
+    @media (max-width: 820px) {
+      .q-page { grid-template-columns: 1fr; gap: 26px; }
+      .q-page .q-block + .q-block { border-top: 1px solid var(--border); padding-top: 22px; }
+      .hero .check-card { padding: 22px 16px; }
+    }
+
   </style>
 </head>
 <body>
@@ -1070,7 +1092,7 @@
           <div class="check-intro-icon" aria-hidden="true">🚦</div>
           <span class="check-intro-kicker">Dein persönlicher Finanzcheck</span>
           <h2 class="check-intro-title">Wie viel Geld lässt du gerade liegen?</h2>
-          <p class="check-intro-text">16 kurze Fragen in 4 Etappen – danach siehst du sofort deine persönliche Ampel-Auswertung.</p>
+          <p class="check-intro-text">16 kurze Fragen in nur 8 Schritten – danach siehst du sofort deine persönliche Ampel-Auswertung.</p>
           <ul class="check-intro-list">
             <li>⏱ ca. 60 Sekunden</li>
             <li>🔒 anonym, ohne Anmeldung</li>
@@ -1089,18 +1111,15 @@
           </div>
 
           <div class="progress-meta">
-            <span id="step-label">Schritt 1 von 16</span>
+            <span id="step-label">Schritt 1 von 8</span>
             <span id="stage-label">Etappe 1: Lebenssituation</span>
           </div>
           <div class="progress-track">
             <div class="progress-fill" id="progress-fill"></div>
           </div>
 
-          <h2 class="question-title" id="q-title">Wie alt bist du aktuell?</h2>
-          <p class="question-hint" id="q-hint">Wähle deine Altersgruppe für die Berechnung deines Zeithorizonts.</p>
 
-          <div class="error-msg" id="error-msg">Bitte wähle eine Option aus oder gib eine gültige Zahl ein.</div>
-          <div id="input-area"></div>
+          <div id="input-area" class="q-page"></div>
 
           <div class="check-nav">
             <button type="button" class="btn-back" id="btn-back" disabled>← Zurück</button>
@@ -1998,7 +2017,7 @@
         <h2>Kurz &amp; ehrlich beantwortet</h2>
       </div>
       <details>
-        <summary>Werden meine Antworten aus dem 16-Schritte-Check irgendwo gespeichert?</summary>
+        <summary>Werden meine Antworten aus dem 16-Fragen-Check irgendwo gespeichert?</summary>
         <p>Nein. Deine Angaben bleiben während des Checks ausschließlich lokal in deinem eigenen Browser. Nur wenn du auf der nächsten Seite aktiv die Checkbox setzt, dass deine Übersicht zur Vorbereitung auf deinen 30-Minuten-Check mitgesendet werden soll, werden deine Antworten an unser Beratungsteam übermittelt.</p>
       </details>
       <details>
@@ -2223,156 +2242,173 @@
     let currentIndex = 0;
     const answers = {};
 
-    const qTitle = document.getElementById('q-title');
-    const qHint = document.getElementById('q-hint');
     const inputArea = document.getElementById('input-area');
     const stepLabel = document.getElementById('step-label');
     const stageLabel = document.getElementById('stage-label');
     const progressFill = document.getElementById('progress-fill');
     const btnBack = document.getElementById('btn-back');
     const btnNext = document.getElementById('btn-next');
-    const errorMsg = document.getElementById('error-msg');
+
+    // Je Schritt werden zwei thematisch passende Fragen gemeinsam angezeigt (16 Fragen in 8 Schritten)
+    const PAGES = [
+      ['age', 'living'],
+      ['children', 'childrenWish'],
+      ['pets', 'housing'],
+      ['job', 'workHours'],
+      ['netIncome', 'expenses'],
+      ['savingsRate', 'tracking'],
+      ['emergencyFund', 'assets'],
+      ['retirement', 'pensionInfo']
+    ];
+    const qById = Object.fromEntries(questions.map(q => [q.id, q]));
 
     function getActiveQuestions() {
       return questions.filter(q => !q.skipIf || !q.skipIf(answers));
     }
+    function pageQuestions(p) {
+      return PAGES[p].map(id => qById[id]).filter(q => q && (!q.skipIf || !q.skipIf(answers)));
+    }
+    function activePages() {
+      return PAGES.map((_, i) => i).filter(i => pageQuestions(i).length > 0);
+    }
+    function isAnswered(q) {
+      const v = answers[q.id];
+      if (q.type === 'single') return !!v;
+      if (q.type === 'multi') return Array.isArray(v) && v.length > 0;
+      if (q.type === 'number') {
+        if (v === 'Keine Angabe') return true;
+        if (v === undefined || v === '' || Number.isNaN(Number(v)) || Number(v) < 0) return false;
+        return q.allowZero || Number(v) > 0;
+      }
+      return false;
+    }
 
     function renderQuestion() {
-      errorMsg.style.display = 'none';
-      const active = getActiveQuestions();
-      if (currentIndex >= active.length) {
+      const pages = activePages();
+      if (currentIndex >= pages.length) {
         showResults();
         return;
       }
-      const q = active[currentIndex];
-      const total = active.length;
+      const pIdx = pages[currentIndex];
+      const qs = pageQuestions(pIdx);
+      const total = pages.length;
 
       stepLabel.textContent = `Schritt ${currentIndex + 1} von ${total}`;
-      stageLabel.textContent = q.stageName;
+      stageLabel.textContent = qs[0].stageName;
       progressFill.style.width = `${Math.round(((currentIndex + 1) / total) * 100)}%`;
-
-      // Stage pills
       for (let s = 1; s <= 4; s++) {
         const pill = document.getElementById(`stage-${s}`);
         pill.classList.remove('active', 'done');
-        if (s < q.stage) pill.classList.add('done');
-        if (s === q.stage) pill.classList.add('active');
+        if (s < qs[0].stage) pill.classList.add('done');
+        if (s === qs[0].stage) pill.classList.add('active');
       }
-
-      qTitle.textContent = q.dynamicTitle ? q.dynamicTitle(answers) : q.title;
-      qHint.textContent = q.hint;
       btnBack.disabled = currentIndex === 0;
       btnNext.textContent = currentIndex === total - 1 ? 'Mein Ergebnis anzeigen ✓' : 'Weiter →';
 
       inputArea.innerHTML = '';
+      inputArea.classList.toggle('q-page--wide', qs.some(q => q.type === 'multi' && q.options.length > 6));
 
-      if (q.type === 'single') {
-        const grid = document.createElement('div');
-        grid.className = 'options-grid';
-        q.options.forEach(opt => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'opt-btn' + (answers[q.id] === opt ? ' selected' : '');
-          btn.innerHTML = `<span>${opt}</span><span class="opt-check">${answers[q.id] === opt ? '✓' : ''}</span>`;
-          btn.onclick = () => {
-            answers[q.id] = opt;
-            renderQuestion();
-            setTimeout(() => {
-              currentIndex++;
-              renderQuestion();
-            }, 180);
-          };
-          grid.appendChild(btn);
-        });
-        inputArea.appendChild(grid);
-      } else if (q.type === 'multi') {
-        const currentArr = Array.isArray(answers[q.id]) ? answers[q.id] : [];
-        const grid = document.createElement('div');
-        grid.className = 'options-grid';
-        q.options.forEach(opt => {
-          const isSel = currentArr.includes(opt);
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'opt-btn multi' + (isSel ? ' selected' : '');
-          btn.innerHTML = `<span>${opt}</span><span class="opt-check">${isSel ? '✓' : ''}</span>`;
-          btn.onclick = () => {
-            let nextArr = [...currentArr];
-            if (opt === q.exclusiveOption) {
-              nextArr = isSel ? [] : [opt];
-            } else {
-              nextArr = nextArr.filter(item => item !== q.exclusiveOption);
-              if (isSel) {
-                nextArr = nextArr.filter(item => item !== opt);
+      qs.forEach((q, qi) => {
+        const block = document.createElement('div');
+        block.className = 'q-block';
+        block.dataset.qid = q.id;
+        block.innerHTML = `
+          <div class="q-num">Frage ${questions.indexOf(q) + 1} von ${questions.length}</div>
+          <h2 class="question-title">${q.dynamicTitle ? q.dynamicTitle(answers) : q.title}</h2>
+          <p class="question-hint">${q.hint}</p>
+          <div class="error-msg">Bitte beantworte diese Frage.</div>`;
+
+        if (q.type === 'single' || q.type === 'multi') {
+          const currentArr = Array.isArray(answers[q.id]) ? answers[q.id] : [];
+          const grid = document.createElement('div');
+          grid.className = 'options-grid';
+          q.options.forEach(opt => {
+            const isSel = q.type === 'single' ? answers[q.id] === opt : currentArr.includes(opt);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'opt-btn' + (q.type === 'multi' ? ' multi' : '') + (isSel ? ' selected' : '');
+            btn.innerHTML = `<span>${opt}</span><span class="opt-check">${isSel ? '✓' : ''}</span>`;
+            btn.onclick = () => {
+              if (q.type === 'single') {
+                answers[q.id] = opt;
               } else {
-                nextArr.push(opt);
+                let next = [...currentArr];
+                if (opt === q.exclusiveOption) next = isSel ? [] : [opt];
+                else {
+                  next = next.filter(i => i !== q.exclusiveOption);
+                  next = isSel ? next.filter(i => i !== opt) : [...next, opt];
+                }
+                answers[q.id] = next;
               }
-            }
-            answers[q.id] = nextArr;
-            renderQuestion();
-          };
-          grid.appendChild(btn);
-        });
-        inputArea.appendChild(grid);
-      } else if (q.type === 'number') {
-        const wrap = document.createElement('div');
-        wrap.className = 'num-wrap';
-        const val = answers[q.id] !== undefined && answers[q.id] !== 'Keine Angabe' ? answers[q.id] : '';
-        wrap.innerHTML = `
-          <div class="num-input-box">
-            <input type="number" id="num-field" inputmode="numeric" min="0" step="10" placeholder="${q.placeholder}" value="${val}" />
-            <span class="num-suffix">${q.suffix}</span>
-          </div>
-        `;
-        if (q.allowSkip) {
-          const skip = document.createElement('button');
-          skip.type = 'button';
-          skip.className = 'skip-link';
-          skip.textContent = 'Möchte ich lieber nicht angeben (überspringen)';
-          skip.onclick = () => {
-            answers[q.id] = 'Keine Angabe';
-            currentIndex++;
-            renderQuestion();
-          };
-          wrap.appendChild(skip);
+              const y = window.scrollY;
+              renderQuestion();
+              window.scrollTo(0, y);
+              // Alle Fragen dieses Schritts beantwortet (nur Auswahlfragen)? Dann automatisch weiter.
+              const now = pageQuestions(pIdx);
+              if (q.type === 'single' && now.every(x => x.type === 'single') && now.every(isAnswered)) {
+                setTimeout(() => { currentIndex++; renderQuestion(); scrollToCheck(); }, 260);
+              }
+            };
+            grid.appendChild(btn);
+          });
+          block.appendChild(grid);
+        } else if (q.type === 'number') {
+          const val = answers[q.id] !== undefined && answers[q.id] !== 'Keine Angabe' ? answers[q.id] : '';
+          const wrap = document.createElement('div');
+          wrap.className = 'num-wrap';
+          wrap.innerHTML = `
+            <div class="num-input-box">
+              <input type="number" class="num-field" id="num-${q.id}" inputmode="numeric" min="0" step="10" placeholder="${q.placeholder}" value="${val}" />
+              <span class="num-suffix">${q.suffix}</span>
+            </div>`;
+          const input = wrap.querySelector('input');
+          input.addEventListener('input', () => {
+            answers[q.id] = input.value.trim() === '' ? undefined : Number(input.value);
+            block.classList.remove('has-error');
+          });
+          input.addEventListener('keydown', e => { if (e.key === 'Enter') btnNext.click(); });
+          if (q.allowSkip) {
+            const skip = document.createElement('button');
+            skip.type = 'button';
+            skip.className = 'skip-link' + (answers[q.id] === 'Keine Angabe' ? ' is-active' : '');
+            skip.textContent = answers[q.id] === 'Keine Angabe' ? '✓ Keine Angabe (wieder eintragen? Einfach Zahl eingeben)' : 'Möchte ich lieber nicht angeben';
+            skip.onclick = () => { answers[q.id] = 'Keine Angabe'; input.value = ''; renderQuestion(); };
+            wrap.appendChild(skip);
+          }
+          block.appendChild(wrap);
         }
-        inputArea.appendChild(wrap);
-        setTimeout(() => {
-          const nf = document.getElementById('num-field');
-          if (nf) nf.focus();
-        }, 50);
-      }
+        inputArea.appendChild(block);
+      });
+    }
+
+    function scrollToCheck() {
+      const card = document.querySelector('.check-card');
+      if (!card) return;
+      const top = card.getBoundingClientRect().top + window.scrollY - 90;
+      if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' });
     }
 
     btnNext.onclick = () => {
-      const active = getActiveQuestions();
-      const q = active[currentIndex];
-      if (q.type === 'single') {
-        if (!answers[q.id]) {
-          errorMsg.style.display = 'block';
-          return;
-        }
-      } else if (q.type === 'multi') {
-        if (!Array.isArray(answers[q.id]) || answers[q.id].length === 0) {
-          errorMsg.style.display = 'block';
-          return;
-        }
-      } else if (q.type === 'number') {
-        const nf = document.getElementById('num-field');
-        const raw = nf ? nf.value.trim() : '';
-        if (raw === '' || Number(raw) < 0 || (!q.allowZero && Number(raw) === 0)) {
-          errorMsg.style.display = 'block';
-          return;
-        }
-        answers[q.id] = Number(raw);
-      }
+      const pages = activePages();
+      const qs = pageQuestions(pages[currentIndex]);
+      let ok = true;
+      qs.forEach(q => {
+        const block = inputArea.querySelector(`.q-block[data-qid="${q.id}"]`);
+        const good = isAnswered(q);
+        if (block) block.classList.toggle('has-error', !good);
+        if (!good) ok = false;
+      });
+      if (!ok) return;
       currentIndex++;
       renderQuestion();
+      scrollToCheck();
     };
 
     btnBack.onclick = () => {
       if (currentIndex > 0) {
         currentIndex--;
         renderQuestion();
+        scrollToCheck();
       }
     };
 
