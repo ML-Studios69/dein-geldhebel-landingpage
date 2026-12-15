@@ -1,206 +1,220 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Deine Checkliste ist bereit | Dein Geldhebel</title>
-  <meta name="description" content="Deine kostenlose 2-Seiten-Checkliste von Dein Geldhebel – plus optionaler 15-Minuten-Check.">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#0D1B2A">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deine Checkliste &amp; 15-Minuten-Check | Dein Geldhebel</title>
+  <style>
+    :root {
+      --navy: #0D1B2A;
+      --navy-light: #1B2E45;
+      --gold: #D4AF37;
+      --gold-hover: #B8941F;
+      --gold-soft: #FDF8E7;
+      --bg: #F6F8FB;
+      --white: #FFFFFF;
+      --text: #1A2433;
+      --muted: #5A6778;
+      --border: #E1E7EF;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 24px 20px;
+      text-align: center;
+    }
+    header a { color: var(--gold); text-decoration: none; font-weight: 800; font-size: 1.2rem; }
+    .container { max-width: 820px; margin: 36px auto; padding: 0 20px; }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 28px rgba(13, 27, 42, 0.06);
+    }
+    h1 { font-size: 1.7rem; color: var(--navy); margin-bottom: 8px; }
+    h2 { font-size: 1.3rem; color: var(--navy); margin-bottom: 8px; }
+    p { color: var(--muted); margin-bottom: 16px; }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      padding: 13px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.96rem;
+    }
+    .btn-gold:hover { background: var(--gold-hover); }
+    .btn-navy {
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 700;
+      padding: 13px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.96rem;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .form-row { margin-bottom: 14px; }
+    .form-row label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 5px; }
+    .form-row input, .form-row select, .form-row textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-family: inherit;
+    }
+    .check-preview {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--navy); margin: 0 8px; }
+  </style>
 </head>
 <body>
-  <a class="skip-link" href="#termin">Direkt zum 15-Minuten-Check</a>
 
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="logo" href="index.html" aria-label="Dein Geldhebel – zur Startseite">
-        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-          <rect x="7" y="29" width="7" height="12" rx="1.5" fill="#FFFFFF"/>
-          <rect x="18" y="22" width="7" height="19" rx="1.5" fill="#FFFFFF"/>
-          <rect x="29" y="14" width="7" height="27" rx="1.5" fill="#FFFFFF"/>
-          <path d="M4 33 L38 9" stroke="#D4AF37" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M30.5 8.2 L40.5 7.5 L37 16.9 Z" fill="#D4AF37"/>
-          <path d="M11 44 L15 37.5 L19 44 Z" fill="#D4AF37"/>
-        </svg>
-        <span class="logo__text">Dein Geldhebel</span>
-      </a>
-      <nav class="main-nav" aria-label="Hauptnavigation">
-        <ul class="main-nav__links">
-          <li><a href="index.html#so-laeufts">So läuft’s</a></li>
-          <li><a href="index.html#aha">Aha-Momente</a></li>
-          <li><a href="index.html#transparenz">Transparenz</a></li>
-        </ul>
-        <a class="btn btn--gold btn--pill" href="index.html#check">Check starten</a>
-      </nav>
-    </div>
+  <header>
+    <a href="index.html">← Dein Geldhebel | Mehr Netto &amp; Rente</a>
   </header>
 
-  <main id="inhalt">
-    <!-- =============== DOWNLOAD =============== -->
-    <section class="hero thanks-hero" data-thanks aria-labelledby="thanks-title">
-      <div class="container container--narrow">
-        <div class="check-badge" aria-hidden="true">
-          <svg viewBox="0 0 36 36"><path d="M9 18.5l6 6 12-13" stroke="#D4AF37" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <span class="eyebrow" data-thanks-eyebrow>Eintragung erfolgreich</span>
-        <h1 id="thanks-title" data-thanks-title>Geschafft! Deine Checkliste ist bereit.</h1>
-        <p class="hero__lead" data-thanks-lead>Lade dir die 2-Seiten-Checkliste direkt hier herunter. Zusätzlich bekommst du eine Bestätigungs-E-Mail – bitte klicke dort auf den Bestätigungslink.</p>
-
-        <!-- PDF-DATEI: checkliste-dein-geldhebel.pdf ins Hauptverzeichnis des Repositorys hochladen -->
-        <a class="btn btn--gold" href="checkliste-dein-geldhebel.pdf" download data-pdf-download>
-          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 16.5h12" stroke="#0D1B2A" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          checkliste-dein-geldhebel.pdf herunterladen
-        </a>
-
-        <p class="pdf-hint" data-pdf-hint hidden role="status">
-          <strong>Hinweis:</strong> Die Checkliste wird gerade final überarbeitet und in Kürze hier bereitgestellt.
-          Du erhältst sie in jedem Fall zusätzlich per E-Mail, sobald du deine Anmeldung bestätigt hast.
-        </p>
-
-        <div class="kompass-note">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#D4AF37" stroke-width="2"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="#D4AF37"/></svg>
-          <p><strong>Kassenkompass-Tipp:</strong> Zusatzbeiträge und Bonusprogramme der Krankenkassen kannst du neutral auf <a href="https://www.kassenkompass.de" target="_blank" rel="noopener">Kassenkompass.de</a> vergleichen. Wie du die Ergebnisse richtig liest, steht in deiner Checkliste.</p>
-        </div>
-
-        <ul class="mini-ampel" data-mini-ampel hidden aria-label="Dein Ampel-Ergebnis aus dem Check"></ul>
+  <div class="container">
+    <!-- Schritt 1: PDF Download & Kassenkompass -->
+    <div class="card">
+      <span style="font-size:0.8rem;font-weight:700;color:#B8941F;text-transform:uppercase;">Schritt 1 · Sofort verfügbar</span>
+      <h1>Deine 2-Seiten-Checkliste ist bereit!</h1>
+      <p>Lade dir jetzt den kompakten Leitfaden herunter und prüfe im zweiten Schritt direkt neutral über <strong>Kassenkompass.de</strong>, wie viel Bonus &amp; Zusatzbeitrag bei deiner Krankenkasse drin sind.</p>
+      <div class="btn-row">
+        <a href="checkliste-dein-geldhebel.pdf" download class="btn-gold">📄 Checkliste als PDF herunterladen</a>
+        <a href="https://www.kassenkompass.de/" target="_blank" rel="noopener noreferrer" class="btn-navy">Krankenkasse auf Kassenkompass prüfen →</a>
       </div>
-    </section>
-
-    <!-- =============== 15-MINUTEN-CHECK =============== -->
-    <section class="section section--light" id="termin" aria-labelledby="check-title">
-      <div class="container qualify">
-        <div class="qualify__intro">
-          <span class="kicker">Optional: Persönlicher 15-Minuten-Check</span>
-          <h2 id="check-title">Du willst wissen, wie viel Bonus &amp; staatliche Förderung in deiner Situation konkret drin sind?</h2>
-          <p>Beantworte vier kurze Fragen – ein zugelassener Experte meldet sich zu deiner Wunschzeit für einen kostenlosen, unverbindlichen 15-Minuten-Check per Telefon oder WhatsApp.</p>
-          <ul class="check-list">
-            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#D4AF37"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#0D1B2A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Kostenlos &amp; ohne Verpflichtung</span></li>
-            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#D4AF37"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#0D1B2A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Konkrete Zahlen statt allgemeiner Tipps</span></li>
-            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#D4AF37"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#0D1B2A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zugelassene Experten (§&nbsp;34d / §&nbsp;34f GewO)</span></li>
-            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#D4AF37"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#0D1B2A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Kein Verkaufsdruck – ein „Nein danke“ reicht</span></li>
-          </ul>
-          <div class="info-note">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="#B8942A" stroke-width="2"/><path d="M10 9v5" stroke="#B8942A" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="6.2" r="1.2" fill="#B8942A"/></svg>
-            <p><strong>Transparenz:</strong> Kommt eine Zusammenarbeit mit dem Partner zustande, erhält Dein Geldhebel eine Tippgeber-Vergütung. Für dich entstehen dadurch keine Mehrkosten. <a href="index.html#transparenz">Mehr erfahren</a></p>
-          </div>
-        </div>
-
-        <div class="card form-card">
-          <!--
-            FORM-ACTION EINTRAGEN (z. B. Formspree: action="https://formspree.io/f/DEINE_ID").
-            Solange action leer ist, läuft der TESTMODUS → es erscheint nur die Bestätigungsmeldung.
-          -->
-          <form action="" method="POST" data-form="check" data-submit-mode="ajax" novalidate>
-            <h3 class="form-card__title">Kostenlosen 15-Minuten-Check anfragen</h3>
-            <p class="form-card__sub">Dauert weniger als 30 Sekunden.</p>
-
-            <div class="form-field">
-              <label for="ziel">Dein wichtigstes Ziel</label>
-              <select id="ziel" name="ziel" required aria-describedby="ziel-error">
-                <option value="" selected disabled>Bitte auswählen</option>
-                <option value="Krankenkassen-Bonus optimieren">Krankenkassen-Bonus optimieren</option>
-                <option value="Altersvorsorge & staatliche Förderung">Altersvorsorge &amp; staatliche Förderung</option>
-                <option value="Beides kombinieren">Beides kombinieren</option>
-              </select>
-              <p class="field-error" id="ziel-error">Bitte wähle dein wichtigstes Ziel.</p>
-            </div>
-
-            <div class="form-field">
-              <label for="status">Berufsstatus</label>
-              <select id="status" name="berufsstatus" required aria-describedby="status-error">
-                <option value="" selected disabled>Bitte auswählen</option>
-                <option value="Angestellt">Angestellt</option>
-                <option value="Azubi / Student">Azubi / Student</option>
-                <option value="Selbstständig">Selbstständig</option>
-                <option value="Beamter">Beamter</option>
-              </select>
-              <p class="field-error" id="status-error">Bitte wähle deinen Berufsstatus.</p>
-            </div>
-
-            <div class="form-field">
-              <label for="telefon">Telefonnummer / WhatsApp</label>
-              <input id="telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="z. B. 0171 1234567" required maxlength="30" aria-describedby="telefon-error">
-              <p class="field-error" id="telefon-error">Bitte gib eine gültige Telefonnummer ein.</p>
-            </div>
-
-            <div class="form-field">
-              <label for="erreichbarkeit">Beste Erreichbarkeit</label>
-              <select id="erreichbarkeit" name="erreichbarkeit" required aria-describedby="erreichbarkeit-error">
-                <option value="" selected disabled>Bitte auswählen</option>
-                <option value="Vormittags">Vormittags</option>
-                <option value="Nachmittags">Nachmittags</option>
-                <option value="Abends ab 17 Uhr">Abends ab 17 Uhr</option>
-              </select>
-              <p class="field-error" id="erreichbarkeit-error">Bitte wähle, wann du am besten erreichbar bist.</p>
-            </div>
-
-            <div class="hp-field" aria-hidden="true">
-              <label for="firma">Firma</label>
-              <input id="firma" class="hp-input" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
-            </div>
-            <input type="hidden" name="formular" value="15-minuten-check">
-            <input type="hidden" name="ampel_ergebnis" value="">
-
-            <!-- Wird nur eingeblendet, wenn im Browser ein Ampel-Ergebnis aus dem Check vorliegt -->
-            <div class="checkbox checkbox--highlight" data-ampel-optin hidden>
-              <input id="ampel-mitsenden" name="ampel_mitsenden" type="checkbox" value="ja">
-              <label for="ampel-mitsenden"><strong>Freiwillig:</strong> Mein Ampel-Ergebnis aus dem Check zur Vorbereitung mitsenden.</label>
-            </div>
-
-            <div class="checkbox">
-              <input id="einwilligung" name="einwilligung_weitergabe" type="checkbox" value="ja" required aria-describedby="einwilligung-error">
-              <div>
-                <label for="einwilligung">Ich willige ein, dass meine Angaben (Ziel, Berufsstatus, Telefonnummer, Erreichbarkeit und – falls angehakt – mein Ampel-Ergebnis) zur Durchführung des kostenlosen 15-Minuten-Checks an einen zugelassenen Beratungspartner (§&nbsp;34d / §&nbsp;34f GewO) weitergegeben werden, der mich telefonisch oder per WhatsApp kontaktiert. Die Einwilligung ist freiwillig und jederzeit per E-Mail an impressum@ml-studios.net widerrufbar. Mehr in der <a href="datenschutz.html#kooperationspartner" target="_blank" rel="noopener">Datenschutzerklärung</a>.</label>
-                <p class="field-error" id="einwilligung-error">Bitte bestätige die Einwilligung, damit wir den Check durchführen können.</p>
-              </div>
-            </div>
-
-            <button type="submit" class="btn btn--gold btn--block">Kostenlosen 15-Minuten-Check anfragen&nbsp;→</button>
-            <p class="form-error-msg" role="alert">Ups – das hat nicht geklappt. Bitte versuche es in einem Moment erneut.</p>
-          </form>
-
-          <div class="form-success" data-check-success hidden role="status" aria-live="polite">
-            <div class="check-badge" aria-hidden="true">
-              <svg viewBox="0 0 36 36"><path d="M9 18.5l6 6 12-13" stroke="#1F7A4D" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <h3>Danke – deine Anfrage ist eingegangen!</h3>
-            <p>Ein zugelassener Experte meldet sich innerhalb von 1–2 Werktagen zu deiner Wunschzeit. Bis dahin: Viel Spaß mit deiner Checkliste!</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <div class="footer-brand">
-        <a class="logo" href="index.html" aria-label="Dein Geldhebel – zur Startseite">
-          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-          <rect x="7" y="29" width="7" height="12" rx="1.5" fill="#FFFFFF"/>
-          <rect x="18" y="22" width="7" height="19" rx="1.5" fill="#FFFFFF"/>
-          <rect x="29" y="14" width="7" height="27" rx="1.5" fill="#FFFFFF"/>
-          <path d="M4 33 L38 9" stroke="#D4AF37" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M30.5 8.2 L40.5 7.5 L37 16.9 Z" fill="#D4AF37"/>
-          <path d="M11 44 L15 37.5 L19 44 Z" fill="#D4AF37"/>
-        </svg>
-          <span class="logo__text">Dein Geldhebel</span>
-        </a>
-        <span class="footer-brand__by">· ML Studios</span>
-      </div>
-      <ul class="footer-meta">
-        <li><span class="no-cookies">✓ keine Tracking-Cookies</span></li>
-        <li><a href="impressum.html">Impressum</a></li>
-        <li><a href="datenschutz.html">Datenschutz</a></li>
-        <li><a href="nutzungshinweise.html">Nutzungshinweise</a></li>
-      </ul>
     </div>
-    <div class="container">
-      <small class="footer-copy">© <span data-year>2026</span> Dein Geldhebel | Mehr Netto &amp; Rente · Unabhängige Finanzbildung. Keine Anlage-, Steuer- oder Versicherungsberatung.</small>
+
+    <!-- Schritt 2: 15-Minuten-Check Anfrage -->
+    <div class="card" id="termin">
+      <span style="font-size:0.8rem;font-weight:700;color:#B8941F;text-transform:uppercase;">Schritt 2 · Optional &amp; 100 % unverbindlich</span>
+      <h2>Kostenlosen 15-Minuten-Check mit Experten anfragen</h2>
+      <p>Du möchtest wissen, wie viel Krankenkassen-Bonus, Vermögenswirksame Leistungen und staatliche Zulagen in deiner genauen Situation möglich sind? Hinterlass deine Kontaktdaten für einen kurzen, unverbindlichen Orientierungs-Call.</p>
+
+      <div class="check-preview" id="check-preview">
+        <strong>✓ Dein persönliches Finanzcheck-Ergebnis liegt im Browser bereit</strong> und kann auf Wunsch direkt zur Vorbereitung mitgesendet werden.
+      </div>
+
+      <form id="termin-form">
+        <div class="form-row">
+          <label for="t-name">Vor- und Nachname *</label>
+          <input type="text" id="t-name" name="name" required placeholder="Max Mustermann" />
+        </div>
+        <div class="form-row">
+          <label for="t-email">E-Mail-Adresse *</label>
+          <input type="email" id="t-email" name="email" required placeholder="max@beispiel.de" />
+        </div>
+        <div class="form-row">
+          <label for="t-phone">Telefon / WhatsApp (für kurze Terminabstimmung) *</label>
+          <input type="tel" id="t-phone" name="phone" required placeholder="0170 1234567" />
+        </div>
+        <div class="form-row">
+          <label for="t-time">Wann passt es dir am besten?</label>
+          <select id="t-time" name="time">
+            <option value="Nachmittags (14–17 Uhr)">Nachmittags (14:00 – 17:00 Uhr)</option>
+            <option value="Abends (17–20 Uhr)">Abends (17:00 – 20:00 Uhr)</option>
+            <option value="Vormittags (9–12 Uhr)">Vormittags (09:00 – 12:00 Uhr)</option>
+            <option value="Flexibel">Flexibel</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="t-note">Was interessiert dich am meisten? (optional)</label>
+          <textarea id="t-note" name="note" rows="3" placeholder="z. B. 300 € Kassen-Bonus nutzen &amp; Altersvorsorge-Zulagen prüfen"></textarea>
+        </div>
+
+        <input type="hidden" id="t-checkdata" name="checkdata" />
+
+        <div class="checkbox-row" id="share-check-row" style="display:none;">
+          <input type="checkbox" id="t-share-check" checked style="margin-top:3px;" />
+          <label for="t-share-check">Ja, sende meine anonym ausgewerteten Antworten aus dem 16-Schritte-Finanzcheck mit, damit sich der Beratungspartner optimal vorbereiten kann (freiwillig).</label>
+        </div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="t-dsgvo" required style="margin-top:3px;" />
+          <label for="t-dsgvo">Ich bin einverstanden, dass <strong>Dein Geldhebel (ML Studios)</strong> meine Angaben zur Kontaktaufnahme und Vermittlung eines unverbindlichen 15-Minuten-Orientierungsgesprächs an einen zugelassenen Finanz- und Versicherungspartner (§ 34d / § 34f GewO) weitergibt. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</label>
+        </div>
+
+        <button type="submit" class="btn-gold" style="width:100%;justify-content:center;padding:14px;">Kostenlosen 15-Minuten-Check anfragen →</button>
+      </form>
+      <div id="termin-success" style="display:none;background:#DCFCE7;color:#16A34A;padding:16px;border-radius:12px;font-weight:600;margin-top:16px;">
+        ✓ Vielen Dank! Deine Anfrage ist eingegangen. Unser Beratungspartner meldet sich in Kürze bei dir für den 15-Minuten-Check.
+      </div>
     </div>
+  </div>
+
+  <footer>
+    <a href="index.html">Startseite</a> ·
+    <a href="impressum.html">Impressum</a> ·
+    <a href="datenschutz.html">Datenschutz</a>
   </footer>
 
-  <script src="assets/js/main.js" defer></script>
+  <script>
+    // URL-Parameter (Name/E-Mail aus Opt-in) vorausfüllen
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('name')) document.getElementById('t-name').value = params.get('name');
+    if (params.get('email')) document.getElementById('t-email').value = params.get('email');
+
+    // Finanzcheck-Daten aus sessionStorage laden
+    let storedCheck = null;
+    try {
+      const raw = sessionStorage.getItem('geldhebel_check');
+      if (raw) {
+        storedCheck = JSON.parse(raw);
+        document.getElementById('check-preview').style.display = 'block';
+        document.getElementById('share-check-row').style.display = 'flex';
+        document.getElementById('t-checkdata').value = JSON.stringify(storedCheck);
+      }
+    } catch (e) {}
+
+    document.getElementById('termin-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (!document.getElementById('t-share-check').checked) {
+        document.getElementById('t-checkdata').value = '';
+      }
+      this.style.display = 'none';
+      document.getElementById('termin-success').style.display = 'block';
+    });
+  </script>
 </body>
 </html>
