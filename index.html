@@ -566,11 +566,6 @@
     }
     .calc-detail-list strong { color: var(--white); white-space: nowrap; }
 
-    /* Renteneintrittsalter: Schnellwahl 63 / 67 */
-    .rl-retire-btn:hover {
-      border-color: #D4AF37 !important;
-      transform: translateY(-1px);
-    }
 
     /* Kassenkompass Banner */
     .kk-banner {
@@ -806,7 +801,7 @@
         <button type="button" class="hebel-tab" data-panel="tab-zins" role="tab" aria-selected="false">Zinseszins-Rechner</button>
       </div>
 
-      <!-- HTML für Tab 1: Rentenlücken-Rechner (Komplettmodul: Info-Reiter 1 & 2 -> Selbständiger Rechner ab 16 J. & Renteneintritt 63 vs. 67) -->
+      <!-- HTML für Tab 1: Rentenlücken-Rechner (Komplettmodul: Info-Reiter 1 & 2 -> Selbständiger Rechner ab 16 J. & Renteneintritt mit 67) -->
       <div class="hebel-panel active" id="tab-rente" style="display:block;">
         <!-- Stufe A: Hintergrundwissen (2 umschaltbare Info-Tabs) -->
         <div id="rl-intro-view">
@@ -923,7 +918,7 @@
           </div>
         </div>
 
-        <!-- Stufe B: Selbständiger Rentenlücken-Rechner (Anfangsalter ab 16 J., Renteneintritt 63 vs. 67, exponentielle 2-%-Inflation) -->
+        <!-- Stufe B: Selbständiger Rentenlücken-Rechner (Anfangsalter ab 16 J., Renteneintritt mit 67, exponentielle 2-%-Inflation) -->
         <div id="rl-calc-view" style="display:none;">
           <div style="margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
             <button type="button" id="btn-back-rl-intro" style="background:none;border:none;color:#E3C14C;font-weight:600;cursor:pointer;font-size:0.9rem;">
@@ -950,22 +945,8 @@
 
               <div class="slider-group">
                 <div class="slider-label">
-                  <span>Renteneintrittsalter (Regelgrenze 67 oder frühzeitig mit 63)</span>
-                  <span style="color:var(--gold);" id="rl-retire-age-lbl">67 Jahre (Regelaltersgrenze)</span>
-                </div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
-                  <button type="button" class="rl-retire-btn" data-rage="63" style="padding:10px 12px;border-radius:11px;border:1.5px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.06);color:#FFFFFF;font-weight:700;cursor:pointer;font-size:0.88rem;transition:all 0.15s ease;">
-                    63 Jahre (Frührente · -14,4 %)
-                  </button>
-                  <button type="button" class="rl-retire-btn active" data-rage="67" style="padding:10px 12px;border-radius:11px;border:1.5px solid #D4AF37;background:rgba(212,175,55,0.22);color:#E3C14C;font-weight:700;cursor:pointer;font-size:0.88rem;transition:all 0.15s ease;">
-                    67 Jahre (Regelrente · 0 %)
-                  </button>
-                </div>
-                <input type="range" id="rl-retire-age" min="63" max="67" step="1" value="67" />
-                <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#CBD5E1;margin-top:4px;">
-                  <span>63 J. (mit Abschlag)</span>
-                  <span>65 J.</span>
-                  <span>67 J. (aktuell regulär)</span>
+                  <span>Renteneintrittsalter</span>
+                  <span style="color:var(--gold);">67 Jahre (Regelaltersgrenze)</span>
                 </div>
               </div>
 
@@ -1001,7 +982,7 @@
 
               <ul class="calc-detail-list">
                 <li><span>Wunsch-Netto bei Rentenbeginn (inkl. Inflation):</span><strong id="rl-target-future">5.412 € / Monat</strong></li>
-                <li><span>Voraussichtliche Netto-Rente (nach Abschlag &amp; Abzügen):</span><strong id="rl-net-pension">ca. 1.161 € / Monat</strong></li>
+                <li><span>Voraussichtliche Netto-Rente (nach Abzügen):</span><strong id="rl-net-pension">ca. 1.161 € / Monat</strong></li>
                 <li><span>Heutige Kaufkraft dieser Netto-Rente:</span><strong id="rl-real-power" style="color:var(--gold);">ca. 536 € / Monat</strong></li>
                 <li><span>Benötigtes Kapital zum Schließen der Lücke:</span><strong id="rl-capital-need" style="color:var(--gold);">ca. 724.000 €</strong></li>
                 <li><span>Nötige Sparrate (bei Ø 7 % p. a. bis Rente):</span><strong id="rl-monthly-save">ca. 305 € / Monat</strong></li>
@@ -1064,46 +1045,26 @@
           document.getElementById('rl-intro-view').style.display = 'block';
         });
 
-        // Schnellwahl-Buttons für Renteneintrittsalter 63 vs. 67
-        document.querySelectorAll('.rl-retire-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            document.getElementById('rl-retire-age').value = btn.dataset.rage;
-            updateRentenCalc();
-          });
-        });
-
         // Live-Berechnung der Rentenlücke inkl. exponentieller 2-%-Inflation
         function updateRentenCalc() {
           const age = Number(document.getElementById('rl-age').value);
-          const retireAge = Number(document.getElementById('rl-retire-age').value);
+          const retireAge = 67; // Rentenlücke wird immer bis zur Regelaltersgrenze 67 berechnet
           const targetNetToday = Number(document.getElementById('rl-netto').value);
           const bruttoRente67 = Number(document.getElementById('rl-rente').value);
           const withInflation = document.getElementById('rl-inflation').checked;
 
           const yearsToRetire = Math.max(1, retireAge - age);
-          const missingYearsTo67 = Math.max(0, 67 - retireAge);
-          const penaltyRate = missingYearsTo67 * 0.036; // 3,6 % Abschlag pro Jahr vor 67 (14,4 % bei 63)
-
-          document.querySelectorAll('.rl-retire-btn').forEach(btn => {
-            const isMatch = Number(btn.dataset.rage) === retireAge;
-            btn.style.borderColor = isMatch ? '#D4AF37' : 'rgba(255,255,255,0.25)';
-            btn.style.background = isMatch ? 'rgba(212,175,55,0.22)' : 'rgba(255,255,255,0.06)';
-            btn.style.color = isMatch ? '#E3C14C' : '#FFFFFF';
-          });
 
           document.getElementById('rl-age-lbl').textContent = `${age} Jahre (noch ${yearsToRetire} J. bis Rente)`;
-          document.getElementById('rl-retire-age-lbl').textContent = penaltyRate > 0
-            ? `${retireAge} Jahre (-${(penaltyRate * 100).toFixed(1).replace('.', ',')} % Abschlag)`
-            : `${retireAge} Jahre (Regelaltersgrenze)`;
           document.getElementById('rl-netto-lbl').textContent = `${targetNetToday.toLocaleString('de-DE')} € / Monat`;
           document.getElementById('rl-rente-lbl').textContent = `${bruttoRente67.toLocaleString('de-DE')} € Brutto`;
 
-          const adjustedBrutto = bruttoRente67 * (1 - penaltyRate);
-          const nettoRente = Math.round(adjustedBrutto * 0.86);
+          const nettoRente = Math.round(bruttoRente67 * 0.86);
 
           const inflationFactor = Math.pow(1.02, yearsToRetire);
           const targetNetFuture = withInflation ? Math.round(targetNetToday * inflationFactor) : targetNetToday;
-          const realPowerToday = Math.round(nettoRente / inflationFactor);
+          // Heutige Kaufkraft: mit Häkchen um 2 % Inflation p. a. abgezinst, ohne Häkchen keine Inflation
+          const realPowerToday = withInflation ? Math.round(nettoRente / inflationFactor) : nettoRente;
 
           const monthlyGap = Math.max(0, targetNetFuture - nettoRente);
           const capitalNeed = Math.round(monthlyGap * 210);
@@ -1130,7 +1091,7 @@
           }
         }
 
-        ['rl-age', 'rl-retire-age', 'rl-netto', 'rl-rente'].forEach(id => {
+        ['rl-age', 'rl-netto', 'rl-rente'].forEach(id => {
           document.getElementById(id).addEventListener('input', updateRentenCalc);
         });
         document.getElementById('rl-inflation').addEventListener('change', updateRentenCalc);
