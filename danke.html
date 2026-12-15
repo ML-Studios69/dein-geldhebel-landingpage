@@ -142,12 +142,13 @@
     <!-- Schritt 1: PDF Download & Kassenkompass -->
     <div class="card">
       <span style="font-size:0.8rem;font-weight:700;color:#B8941F;text-transform:uppercase;">Schritt 1 · Sofort verfügbar</span>
-      <h1>Deine 2-Seiten-Checkliste ist bereit!</h1>
-      <p>Lade dir jetzt den kompakten Leitfaden herunter und prüfe im zweiten Schritt direkt neutral über <strong>Kassenkompass.de</strong>, wie viel Bonus &amp; Zusatzbeitrag bei deiner Krankenkasse drin sind.</p>
+      <h1 id="pdf-headline">Deine 2-Seiten-Checkliste ist bereit!</h1>
+      <p><span id="pdf-intro">Lade dir jetzt den kompakten Leitfaden herunter</span> und prüfe im zweiten Schritt direkt neutral über <strong>Kassenkompass.de</strong>, wie viel Bonus &amp; Zusatzbeitrag bei deiner Krankenkasse drin sind.</p>
       <div class="btn-row">
-        <a href="checkliste-dein-geldhebel.pdf" download class="btn-gold">📄 Checkliste als PDF herunterladen</a>
+        <button type="button" class="btn-gold" id="pdf-btn">📄 Checkliste als PDF herunterladen</button>
         <a href="https://kassenkompass.de/bonusrechner.php?fra=19&bdt=eyJ2IjoiNTRRMjdWIiwidmFyIjoiYmVpdHJhZ3NzaWVnZXIifQ.R3WG_GiYsTs25WnvW3S1ng" target="_blank" rel="noopener noreferrer" class="btn-navy">Krankenkasse auf Kassenkompass prüfen →</a>
       </div>
+      <p id="pdf-status" style="display:none;margin-top:10px;font-size:0.85rem;"></p>
     </div>
 
     <!-- Schritt 2: 15-Minuten-Check Anfrage -->
@@ -213,6 +214,7 @@
     <a href="datenschutz.html">Datenschutz</a>
   </footer>
 
+  <script src="assets/js/geldhebel-pdf.js"></script>
   <script>
     // URL-Parameter (Name/E-Mail aus Opt-in) vorausfüllen
     const params = new URLSearchParams(window.location.search);
@@ -230,6 +232,29 @@
         document.getElementById('t-checkdata').value = JSON.stringify(storedCheck);
       }
     } catch (e) {}
+
+    // Persönliche Ergebnis-PDF (wird lokal im Browser erzeugt)
+    if (storedCheck && storedCheck.ampel) {
+      document.getElementById('pdf-headline').textContent = 'Dein persönliches Ergebnis ist bereit!';
+      document.getElementById('pdf-intro').textContent = 'Lade dir jetzt deine Ampel-Auswertung mit passender Checkliste als PDF herunter';
+      document.getElementById('pdf-btn').textContent = '📄 Mein Ergebnis als PDF herunterladen';
+    }
+    document.getElementById('pdf-btn').addEventListener('click', async function () {
+      const btn = this, status = document.getElementById('pdf-status');
+      const label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'PDF wird erstellt …';
+      status.style.display = 'none';
+      try {
+        await window.GeldhebelPDF.download({ name: params.get('name') });
+        status.style.color = '#16A34A';
+        status.textContent = '✓ Deine PDF wurde heruntergeladen. Schau in deinen Download-Ordner.';
+      } catch (err) {
+        status.style.color = '#DC2626';
+        status.textContent = 'Die PDF konnte nicht erstellt werden. Bitte lade die Seite neu und versuche es noch einmal.';
+      }
+      status.style.display = 'block';
+      btn.disabled = false; btn.textContent = label;
+    });
 
     document.getElementById('termin-form').addEventListener('submit', function(e) {
       e.preventDefault();

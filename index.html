@@ -1959,7 +1959,15 @@
       try {
         sessionStorage.setItem('geldhebel_check', JSON.stringify({
           answers,
-          summary: { cashLabel, kassenLabel, retLabel, maxPot }
+          summary: { cashLabel, kassenLabel, retLabel, maxPot },
+          // Für die persönliche PDF auf danke.html
+          ampel: [
+            { title: 'Cashflow & Notgroschen', status: cashStatus, label: cashLabel, text: cashText },
+            { title: 'Kassen- & Netto-Hebel', status: kassenStatus, label: kassenLabel, text: kassenText },
+            { title: 'Altersvorsorge & Rente', status: retStatus, label: retLabel, text: retText }
+          ],
+          insights,
+          meta: { isEmployee, hasPrivate, targetEmergency, createdAt: new Date().toISOString() }
         }));
       } catch (e) {}
     }
