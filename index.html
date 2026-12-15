@@ -977,14 +977,6 @@
                 <input type="range" id="rl-netto" min="800" max="6500" step="100" value="2500" />
               </div>
 
-              <div class="slider-group">
-                <div class="slider-label">
-                  <span>Voraussichtliche gesetzliche Brutto-Rente (mit 67)</span>
-                  <span style="color:var(--gold);" id="rl-rente-lbl">1.350 € Brutto</span>
-                </div>
-                <input type="range" id="rl-rente" min="0" max="3500" step="50" value="1350" />
-              </div>
-
               <label class="toggle-row">
                 <input type="checkbox" id="rl-inflation" />
                 <span><strong>Exponentielle Inflation (2,0 % p. a.) einrechnen:</strong> Zeigt den tatsächlichen Geldbedarf bei Renteneintritt.</span>
@@ -1010,7 +1002,7 @@
 
                 <ul class="calc-detail-list">
                   <li><span>Wunsch-Netto bei Rentenbeginn (inkl. Inflation):</span><strong id="rl-target-future">5.412 € / Monat</strong></li>
-                  <li><span>Voraussichtliche Netto-Rente (nach Abzügen):</span><strong id="rl-net-pension">ca. 1.161 € / Monat</strong></li>
+                  <li><span>Angenommene gesetzliche Netto-Rente (1.350 € brutto, nach Abzügen):</span><strong id="rl-net-pension">ca. 1.161 € / Monat</strong></li>
                   <li><span>Heutige Kaufkraft dieser Netto-Rente:</span><strong id="rl-real-power" style="color:var(--gold);">ca. 536 € / Monat</strong></li>
                   <li><span>Benötigtes Kapital zum Schließen der Lücke:</span><strong id="rl-capital-need" style="color:var(--gold);">ca. 892.710 €</strong></li>
                 </ul>
@@ -1086,14 +1078,13 @@
           const age = Number(document.getElementById('rl-age').value);
           const retireAge = 67; // Rentenlücke wird immer bis zur Regelaltersgrenze 67 berechnet
           const targetNetToday = Number(document.getElementById('rl-netto').value);
-          const bruttoRente67 = Number(document.getElementById('rl-rente').value);
+          const bruttoRente67 = 1350; // feste Annahme: gesetzliche Brutto-Rente mit 67 (kein Regler mehr)
           const withInflation = document.getElementById('rl-inflation').checked;
 
           const yearsToRetire = Math.max(1, retireAge - age);
 
           document.getElementById('rl-age-lbl').textContent = `${age} Jahre (noch ${yearsToRetire} J. bis Rente)`;
           document.getElementById('rl-netto-lbl').textContent = `${targetNetToday.toLocaleString('de-DE')} € / Monat`;
-          document.getElementById('rl-rente-lbl').textContent = `${bruttoRente67.toLocaleString('de-DE')} € Brutto`;
 
           const nettoRente = Math.round(bruttoRente67 * 0.86);
 
@@ -1131,7 +1122,7 @@
           }
         }
 
-        ['rl-age', 'rl-netto', 'rl-rente'].forEach(id => {
+        ['rl-age', 'rl-netto'].forEach(id => {
           document.getElementById(id).addEventListener('input', updateRentenCalc);
         });
         document.getElementById('rl-inflation').addEventListener('change', updateRentenCalc);
