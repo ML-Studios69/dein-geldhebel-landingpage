@@ -1611,9 +1611,10 @@
           </div>
           <div class="checkbox-row">
             <input type="checkbox" id="lead-consent" required style="margin-top:3px;" />
-            <label for="lead-consent" style="font-weight:400;">Ich bin einverstanden, dass mir <strong>Dein Geldhebel (ML Studios)</strong> die kostenlose Checkliste sowie weiterführende Tipps per E-Mail zusendet. Abmeldung jederzeit mit einem Klick möglich. Hinweise in der <a href="datenschutz.html" style="color:var(--navy);">Datenschutzerklärung</a>.</label>
+            <label for="lead-consent" style="font-weight:400;">Ich bin einverstanden, dass mir <strong>Dein Geldhebel (ML Studios)</strong> die kostenlose Checkliste sowie weiterführende Tipps per E-Mail zusendet. Du erhältst zuerst eine E-Mail, in der du deine Anmeldung bestätigst. Abmeldung jederzeit mit einem Klick möglich. Hinweise in der <a href="datenschutz.html" style="color:var(--navy);">Datenschutzerklärung</a>.</label>
           </div>
           <button type="submit" class="btn-gold" style="width:100%;padding:14px;">Jetzt Checkliste sichern &amp; Ergebnis öffnen →</button>
+          <p id="lead-error" style="display:none;color:#DC2626;font-size:0.86rem;margin-top:10px;"></p>
         </form>
       </div>
     </div>
@@ -2163,6 +2164,34 @@
 
     renderQuestion();
     updateCalc();
+  </script>
+  <script src="assets/js/form-config.js"></script>
+  <script src="assets/js/forms.js"></script>
+  <script>
+    // Checklisten-Anmeldung: an Brevo (Double-Opt-in) senden, dann zur Danke-Seite
+    (function () {
+      const form = document.getElementById('lead-form');
+      if (!form || !window.GeldhebelForms) return;
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const F = window.GeldhebelForms, f = F.cfg.fields;
+        const name = document.getElementById('lead-name').value.trim();
+        const email = document.getElementById('lead-email').value.trim();
+        const btn = form.querySelector('button[type="submit"]');
+        const err = document.getElementById('lead-error');
+        const label = btn.textContent;
+        btn.disabled = true; btn.textContent = 'Wird gesendet …'; err.style.display = 'none';
+        try {
+          await F.sendToBrevo(F.cfg.pdfFormUrl, { [f.email]: email, [f.firstName]: name });
+          F.saveLead(name, email);
+          window.location.href = 'danke.html';
+        } catch (ex) {
+          err.textContent = 'Das hat leider nicht geklappt. Bitte prüfe deine E-Mail-Adresse und versuche es noch einmal.';
+          err.style.display = 'block';
+          btn.disabled = false; btn.textContent = label;
+        }
+      });
+    })();
   </script>
   <script>
     // Design-Update: Header beim Scrollen, Fortschrittsbalken, aktive Navigation, Einblend-Effekte, Zähler

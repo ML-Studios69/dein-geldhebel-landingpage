@@ -191,7 +191,7 @@
         <input type="hidden" id="t-checkdata" name="checkdata" />
 
         <div class="checkbox-row" id="share-check-row" style="display:none;">
-          <input type="checkbox" id="t-share-check" checked style="margin-top:3px;" />
+          <input type="checkbox" id="t-share-check" style="margin-top:3px;" />
           <label for="t-share-check">Ja, sende meine anonym ausgewerteten Antworten aus dem 16-Schritte-Finanzcheck mit, damit sich der Beratungspartner optimal vorbereiten kann (freiwillig).</label>
         </div>
 
@@ -201,6 +201,7 @@
         </div>
 
         <button type="submit" class="btn-gold" style="width:100%;justify-content:center;padding:14px;">Kostenlosen 15-Minuten-Check anfragen →</button>
+        <p id="termin-error" style="display:none;color:#DC2626;font-size:0.86rem;margin-top:10px;"></p>
       </form>
       <div id="termin-success" style="display:none;background:#DCFCE7;color:#16A34A;padding:16px;border-radius:12px;font-weight:600;margin-top:16px;">
         ✓ Vielen Dank! Deine Anfrage ist eingegangen. Unser Beratungspartner meldet sich in Kürze bei dir für den 15-Minuten-Check.
@@ -215,11 +216,17 @@
   </footer>
 
   <script src="assets/js/geldhebel-pdf.js"></script>
+  <script src="assets/js/form-config.js"></script>
+  <script src="assets/js/forms.js"></script>
   <script>
     // URL-Parameter (Name/E-Mail aus Opt-in) vorausfüllen
+    // Name/E-Mail aus der Checklisten-Anmeldung vorausfüllen (sessionStorage, ältere Links: URL-Parameter)
     const params = new URLSearchParams(window.location.search);
-    if (params.get('name')) document.getElementById('t-name').value = params.get('name');
-    if (params.get('email')) document.getElementById('t-email').value = params.get('email');
+    const lead = (window.GeldhebelForms && window.GeldhebelForms.readLead()) || {};
+    const leadName = lead.name || params.get('name') || '';
+    const leadEmail = lead.email || params.get('email') || '';
+    if (leadName) document.getElementById('t-name').value = leadName;
+    if (leadEmail) document.getElementById('t-email').value = leadEmail;
 
     // Finanzcheck-Daten aus sessionStorage laden
     let storedCheck = null;
@@ -245,7 +252,7 @@
       btn.disabled = true; btn.textContent = 'PDF wird erstellt …';
       status.style.display = 'none';
       try {
-        await window.GeldhebelPDF.download({ name: params.get('name') });
+        await window.GeldhebelPDF.download({ name: leadName.split(' ')[0] });
         status.style.color = '#16A34A';
         status.textContent = '✓ Deine PDF wurde heruntergeladen. Schau in deinen Download-Ordner.';
       } catch (err) {
@@ -256,13 +263,35 @@
       btn.disabled = false; btn.textContent = label;
     });
 
-    document.getElementById('termin-form').addEventListener('submit', function(e) {
+    document.getElementById('termin-form').addEventListener('submit', async function(e) {
       e.preventDefault();
-      if (!document.getElementById('t-share-check').checked) {
-        document.getElementById('t-checkdata').value = '';
+      const form = this;
+      const F = window.GeldhebelForms, f = F.cfg.fields;
+      const share = document.getElementById('t-share-check').checked;
+      if (!share) document.getElementById('t-checkdata').value = '';
+      const full = document.getElementById('t-name').value.trim().split(/\s+/);
+      const data = {
+        [f.email]: document.getElementById('t-email').value.trim(),
+        [f.firstName]: full[0] || '',
+        [f.lastName]: full.slice(1).join(' '),
+        [f.phone]: document.getElementById('t-phone').value.trim(),
+        [f.time]: document.getElementById('t-time').value,
+        [f.note]: document.getElementById('t-note').value.trim(),
+        [f.check]: share ? F.summarizeCheck(storedCheck) : ''
+      };
+      const btn = form.querySelector('button[type="submit"]');
+      const err = document.getElementById('termin-error');
+      const label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Wird gesendet …'; err.style.display = 'none';
+      try {
+        await F.sendToBrevo(F.cfg.terminFormUrl, data);
+        form.style.display = 'none';
+        document.getElementById('termin-success').style.display = 'block';
+      } catch (ex) {
+        err.textContent = 'Deine Anfrage konnte leider nicht gesendet werden. Bitte versuche es noch einmal oder schreib uns an impressum@ml-studios.net.';
+        err.style.display = 'block';
+        btn.disabled = false; btn.textContent = label;
       }
-      this.style.display = 'none';
-      document.getElementById('termin-success').style.display = 'block';
     });
   </script>
 </body>
