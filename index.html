@@ -217,6 +217,17 @@
     .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
 
     /* Hero + Interactive Check */
+    .check-intro { text-align: center; padding: 12px 4px; }
+    .check-intro-icon { font-size: 2.6rem; line-height: 1; margin-bottom: 12px; }
+    .check-intro-kicker { display: block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .check-intro-title { font-size: 1.5rem; color: var(--navy); margin: 0 0 10px; }
+    .check-intro-text { color: var(--muted); max-width: 440px; margin: 0 auto 18px; }
+    .check-intro-list { list-style: none; padding: 0; margin: 0 0 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .check-intro-list li { background: #F4F6F9; color: var(--navy); font-size: 0.85rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; }
+    .check-intro-btn { width: 100%; max-width: 320px; }
+    #quiz-container.fade-in { animation: checkFadeIn .35s ease; }
+    @keyframes checkFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
     .hero {
       background: linear-gradient(180deg, var(--navy) 0%, var(--navy-light) 100%);
       color: var(--white);
@@ -712,8 +723,22 @@
       </div>
 
       <div class="check-card">
+        <!-- Startseite des Checks (Fragen erst nach Klick sichtbar) -->
+        <div class="check-intro" id="check-intro">
+          <div class="check-intro-icon" aria-hidden="true">🚦</div>
+          <span class="check-intro-kicker">Dein persönlicher Finanzcheck</span>
+          <h2 class="check-intro-title">Wie viel Geld lässt du gerade liegen?</h2>
+          <p class="check-intro-text">16 kurze Fragen in 4 Etappen – danach siehst du sofort deine persönliche Ampel-Auswertung.</p>
+          <ul class="check-intro-list">
+            <li>⏱ ca. 60 Sekunden</li>
+            <li>🔒 anonym, ohne Anmeldung</li>
+            <li>📊 sofortiges Ergebnis</li>
+          </ul>
+          <button type="button" class="btn-gold check-intro-btn" id="btn-start-check">Check starten →</button>
+        </div>
+
         <!-- Quiz Container -->
-        <div id="quiz-container">
+        <div id="quiz-container" style="display:none;">
           <div class="stage-bar">
             <div class="stage-pill active" id="stage-1">1. Lebenssituation</div>
             <div class="stage-pill" id="stage-2">2. Beruf &amp; Cashflow</div>
@@ -1692,6 +1717,15 @@
         }));
       } catch (e) {}
     }
+
+    document.getElementById('btn-start-check').onclick = () => {
+      document.getElementById('check-intro').style.display = 'none';
+      const qc = document.getElementById('quiz-container');
+      qc.style.display = 'block';
+      qc.classList.add('fade-in');
+      currentIndex = 0;
+      renderQuestion();
+    };
 
     document.getElementById('btn-restart').onclick = () => {
       currentIndex = 0;
