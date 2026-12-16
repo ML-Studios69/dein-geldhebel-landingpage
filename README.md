@@ -6,13 +6,17 @@ Mobile-First-Landingpage (reines HTML5, CSS3 und Vanilla JS, ohne Frameworks und
 
 | Datei | Zweck |
 |---|---|
-| `index.html` | Startseite mit anonymem 5-Fragen-Geldhebel-Check, Ampel-Auswertung, Inhalts-Sektionen und Opt-in |
+| `index.html` | Kurze Landingpage: Einstieg, Kacheln zu allen Funktionen, Kassenkompass-Hinweis |
+| `finanzcheck.html` | 16-Fragen-Finanzcheck mit Ampel-Auswertung und Checklisten-Anmeldung (`#pdf-sichern`) |
+| `rechner.html` | Geldhebel-Rechner: Rentenlücke, Sparplan, Förder-Rechner (`#foerder` öffnet den Förder-Rechner) |
+| `altersvorsorgedepot.html` | Infos zum Altersvorsorgedepot |
+| `info.html` | So läuft’s, Fair &amp; Transparent (`#transparenz`), FAQ (`#faq`) |
 | `danke.html` | Danke-Seite mit PDF-Download, Kassenkompass-Hinweis, Ampel-Ergebnis und 30-Minuten-Check (`#termin`) |
 | `nutzungshinweise.html` | Nutzungshinweise, Grenzen der Auswertung, Tippgeber-Transparenz |
 | `impressum.html` | Impressum nach § 5 DDG |
 | `datenschutz.html` | Datenschutzerklärung (DSGVO) |
 
-Gemeinsame Dateien: `assets/css/style.css`, `assets/js/main.js` und `assets/img/favicon.svg`.
+Gemeinsame Dateien der Hauptseiten: `assets/css/app.css` (Design) und `assets/js/site.js` (Header, Menü, Einblend-Effekte). Die Rechtstexte nutzen `assets/css/style.css` und `assets/js/main.js`.
 
 ## Geldhebel-Check (Ampel)
 

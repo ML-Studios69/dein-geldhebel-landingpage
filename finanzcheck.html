@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finanzcheck – Dein Geldhebel | Mehr Netto &amp; Rente</title>
+  <meta name="description" content="Kostenloser, anonymer Finanzcheck: 16 kurze Fragen, sofortige Ampel-Auswertung zu Netto, Krankenkassen-Bonus und Altersvorsorge." />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="Dein Geldhebel – zur Startseite">
+        <svg class="brand-logo" width="48" height="48" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandBg" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#1B3A63"/>
+              <stop offset="1" stop-color="#07111F"/>
+            </linearGradient>
+            <linearGradient id="brandGold" x1="9" y1="24" x2="27" y2="12" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#F7D35C"/>
+              <stop offset="1" stop-color="#E0A91B"/>
+            </linearGradient>
+          </defs>
+          <rect width="36" height="36" rx="10" fill="url(#brandBg)"/>
+          <g class="brand-arrow">
+            <path d="M9 24L15 18L19 21L27 12" stroke="url(#brandGold)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 12H27V17" stroke="url(#brandGold)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+        <div>
+          <span class="brand-title">Dein <b>Geldhebel</b></span>
+          <span class="brand-sub">Mehr Netto &amp; Rente</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <a href="info.html">So läuft’s</a>
+        <a href="rechner.html">Geldhebel-Rechner</a>
+        <a href="altersvorsorgedepot.html">Altersvorsorgedepot</a>
+        <a href="info.html#faq">FAQ</a>
+        <a href="finanzcheck.html" class="btn-gold">Check starten</a>
+      </nav>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Seitennavigation" hidden>
+      <ul>
+        <li><a href="index.html"><span class="mm-ico" aria-hidden="true">🏠</span><span>Startseite<small>Alle Funktionen im Überblick</small></span></a></li>
+        <li><a href="finanzcheck.html" aria-current="page"><span class="mm-ico" aria-hidden="true">✅</span><span>Finanzcheck<small>16 Fragen, anonym im Browser</small></span></a></li>
+        <li><a href="rechner.html"><span class="mm-ico" aria-hidden="true">📈</span><span>Geldhebel-Rechner<small>Rentenlücke, Sparplan, Förderung</small></span></a></li>
+        <li><a href="altersvorsorgedepot.html"><span class="mm-ico" aria-hidden="true">🏦</span><span>Altersvorsorgedepot<small>Zulagen &amp; worauf du achten solltest</small></span></a></li>
+        <li><a href="finanzcheck.html#pdf-sichern"><span class="mm-ico" aria-hidden="true">📄</span><span>Checkliste sichern<small>Kostenloses PDF</small></span></a></li>
+        <li><a href="info.html"><span class="mm-ico" aria-hidden="true">🤝</span><span>So läuft’s &amp; Transparenz<small>Ablauf und wie wir arbeiten</small></span></a></li>
+        <li><a href="info.html#faq"><span class="mm-ico" aria-hidden="true">💬</span><span>Häufige Fragen</span></a></li>
+      </ul>
+      <a href="finanzcheck.html" class="btn-gold">Check starten →</a>
+    </nav>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main>
+  <!-- Hero & 16-Schritte-Finanzcheck -->
+  <section class="hero" id="finanzcheck">
+    <div class="container">
+      <div class="hero-header">
+        <a href="index.html" class="page-back">← Startseite</a><br />
+        <span class="hero-badge">Kostenlos · Anonym · Direkt in deinem Browser</span>
+        <h1>In 60 Sekunden sehen, wie viel Netto, Kassen-Bonus &amp; Förderung du liegen lässt.</h1>
+        <p class="lead">Beantworte 16 kurze Fragen zu deiner Lebens- und Finanzsituation – ohne Anmeldung und ohne Tracking-Cookies. Du erhältst sofort deine persönliche Ampel-Auswertung.</p>
+        <div class="trust-pills">
+          <span class="trust-pill">✓ 100 % anonym im Browser</span>
+          <span class="trust-pill">✓ Individuelle Ampel-Auswertung</span>
+          <span class="trust-pill">✓ Inkl. 2-Seiten-PDF-Checkliste</span>
+        </div>
+      </div>
+
+      <div class="check-card">
+        <!-- Startseite des Checks (Fragen erst nach Klick sichtbar) -->
+        <div class="check-intro" id="check-intro">
+          <div class="check-intro-icon" aria-hidden="true">🚦</div>
+          <span class="check-intro-kicker">Dein persönlicher Finanzcheck</span>
+          <h2 class="check-intro-title">Wie viel Geld lässt du gerade liegen?</h2>
+          <p class="check-intro-text">16 kurze Fragen in nur 8 Schritten – danach siehst du sofort deine persönliche Ampel-Auswertung.</p>
+          <ul class="check-intro-list">
+            <li>⏱ ca. 60 Sekunden</li>
+            <li>🔒 anonym, ohne Anmeldung</li>
+            <li>📊 sofortiges Ergebnis</li>
+          </ul>
+          <button type="button" class="btn-gold check-intro-btn" id="btn-start-check">Finanzcheck starten →</button>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quiz-container" style="display:none;">
+          <div class="stage-bar">
+            <div class="stage-pill active" id="stage-1">1. Lebenssituation</div>
+            <div class="stage-pill" id="stage-2">2. Beruf &amp; Cashflow</div>
+            <div class="stage-pill" id="stage-3">3. Rücklagen &amp; Vermögen</div>
+            <div class="stage-pill" id="stage-4">4. Altersvorsorge</div>
+          </div>
+
+          <div class="progress-meta">
+            <span id="step-label">Schritt 1 von 8</span>
+            <span id="stage-label">Etappe 1: Lebenssituation</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+
+
+          <div id="input-area" class="q-page"></div>
+
+          <div class="check-nav">
+            <button type="button" class="btn-back" id="btn-back" disabled>← Zurück</button>
+            <button type="button" class="btn-gold" id="btn-next">Weiter →</button>
+          </div>
+        </div>
+
+        <!-- Result Container -->
+        <div class="result-box" id="result-container">
+          <div class="result-header">
+            <span style="font-size:0.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;">Deine persönliche Auswertung</span>
+            <h2 style="font-size:1.6rem;color:var(--navy);margin-top:4px;">Dein individuelles Geldhebel-Ergebnis</h2>
+            <div class="potential-badge" id="potential-badge">Geschätzter ungenutzter Hebel: ca. 480 € – 960 € / Jahr</div>
+          </div>
+
+          <div class="ampel-grid" id="ampel-grid"></div>
+
+          <div class="result-insights">
+            <strong style="color:var(--navy);">Deine wichtigsten persönlichen Erkenntnisse aus deinen Angaben:</strong>
+            <ul id="insight-list"></ul>
+          </div>
+
+          <div class="result-actions">
+            <a href="#pdf-sichern" class="btn-gold">✓ 2-Seiten-PDF + Checkliste kostenlos sichern</a>
+            <a href="danke.html#termin" class="btn-navy" id="btn-to-termin">Kostenlosen 30-Minuten-Check anfragen →</a>
+          </div>
+          <div style="text-align:center;margin-top:14px;">
+            <button type="button" class="skip-link" id="btn-restart">Finanzcheck neu beginnen</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PDF Opt-in Sektion -->
+  <section class="block" id="pdf-sichern">
+    <div class="container">
+      <div class="optin-box">
+        <span class="section-eyebrow">Kostenloser Download</span>
+        <h2 style="color:var(--navy);margin-bottom:8px;">2-Seiten-Checkliste: Bis zu 300 € Kassen-Bonus sichern &amp; Rente hebeln</h2>
+        <p style="color:var(--muted);font-size:0.95rem;margin-bottom:20px;">Trag deine E-Mail-Adresse ein – du gelangst sofort zur Download-Seite mit dem PDF und kannst optional deinen 30-Minuten-Check anfragen.</p>
+
+        <form id="lead-form" action="danke.html" method="get">
+          <div class="form-row">
+            <label for="lead-name">Vorname</label>
+            <input type="text" id="lead-name" name="name" placeholder="z. B. Lukas" required />
+          </div>
+          <div class="form-row">
+            <label for="lead-email">E-Mail-Adresse</label>
+            <input type="email" id="lead-email" name="email" placeholder="deine@email.de" required />
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="lead-consent" required style="margin-top:3px;" />
+            <label for="lead-consent" style="font-weight:400;">Ich bin einverstanden, dass mir <strong>Dein Geldhebel (ML Studios)</strong> die kostenlose Checkliste sowie weiterführende Tipps per E-Mail zusendet. Du erhältst zuerst eine E-Mail, in der du deine Anmeldung bestätigst. Abmeldung jederzeit mit einem Klick möglich. Hinweise in der <a href="datenschutz.html" style="color:var(--navy);">Datenschutzerklärung</a>.</label>
+          </div>
+          <button type="submit" class="btn-gold" style="width:100%;padding:14px;">Jetzt Checkliste sichern &amp; Ergebnis öffnen →</button>
+          <p id="lead-error" style="display:none;color:#DC2626;font-size:0.86rem;margin-top:10px;"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <button type="button" class="to-top" id="to-top" aria-label="Nach oben">↑</button>
+  <div class="menu-backdrop" id="menu-backdrop" aria-hidden="true"></div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>Dein Geldhebel · ML Studios</strong><br />
+        <span>✓ Keine Tracking-Cookies · Allgemeine Finanzbildung (keine Anlageberatung)</span>
+      </div>
+      <div class="footer-links">
+        <a href="info.html#faq">FAQ</a>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="nutzungshinweise.html">Nutzungshinweise</a>
+        <a href="danke.html">30-Minuten-Check</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    // 16-Schritte Finanzcheck Konfiguration
+    const questions = [
+      {
+        id: 'age',
+        stage: 1,
+        stageName: 'Etappe 1: Lebenssituation',
+        title: 'Wie alt bist du aktuell?',
+        hint: 'Dein Alter bestimmt den Zinseszins-Horizont und mögliche Berufseinsteiger-Vorteile.',
+        type: 'single',
+        options: ['Unter 30', '30 bis 39', '40 bis 59', '60 oder älter']
+      },
+      {
+        id: 'living',
+        stage: 1,
+        stageName: 'Etappe 1: Lebenssituation',
+        title: 'Wie lebst du aktuell?',
+        hint: 'Relevant für Freibeträge, Absicherung und Vorsorgeregelungen.',
+        type: 'single',
+        options: ['Allein', 'Alleinerziehend', 'Mit Partner (nicht verheiratet)', 'Verheiratet / eingetragene Partnerschaft']
+      },
+      {
+        id: 'children',
+        stage: 1,
+        stageName: 'Etappe 1: Lebenssituation',
+        title: 'Wie viele Kinder leben bei dir?',
+        hint: 'Kinder erhöhen deinen Anspruch auf staatliche Zulagen (z. B. bis zu 300 € pro Kind/Jahr).',
+        type: 'single',
+        options: ['Keine', '1', '2', '3 oder mehr']
+      },
+      {
+        id: 'childrenWish',
+        stage: 1,
+        stageName: 'Etappe 1: Lebenssituation',
+        title: 'Wünschst du dir weitere Kinder?',
+        hint: 'Hilft bei der Einschätzung flexibler Sparraten während einer möglichen Elternzeit.',
+        type: 'single',
+        options: ['Ja, in den nächsten Jahren', 'Vielleicht', 'Nein']
+      },
+      {
+        id: 'pets',
+        stage: 1,
+        stageName: 'Etappe 1: Lebenssituation',
+        title: 'Gehören Haustiere zu der Familie?',
+        hint: 'Wichtig für Rücklagen und den passenden Haftpflicht-/Gesundheitsschutz.',
+        type: 'single',
+        options: ['Ja', 'Nein']
+      },
+      {
+        id: 'job',
+        stage: 2,
+        stageName: 'Etappe 2: Beruf & Cashflow',
+        title: 'Was machst du gerade beruflich?',
+        hint: 'Je nach Status greifen völlig unterschiedliche staatliche Förderungen & Arbeitgeber-Zuschüsse.',
+        type: 'single',
+        options: [
+          'Angestellt', 'Selbstständig', 'Verbeamtet',
+          'In Elternzeit', 'In Ausbildung', 'Im Studium',
+          'In Rente / Pension', 'Aktuell nicht berufstätig', 'Anderes'
+        ]
+      },
+      {
+        id: 'workHours',
+        stage: 2,
+        stageName: 'Etappe 2: Beruf & Cashflow',
+        title: 'In welchem Umfang arbeitest du aktuell?',
+        hint: 'Teilzeit und Minijob haben direkte Auswirkungen auf Rentenpunkte und VL-Ansprüche.',
+        type: 'single',
+        skipIf: (ans) => ['In Rente / Pension', 'Aktuell nicht berufstätig'].includes(ans.job),
+        options: ['Vollzeit', 'Teilzeit (25 Std. oder mehr)', 'Teilzeit (unter 25 Stunden)', 'Minijob', 'Anderes']
+      },
+      {
+        id: 'netIncome',
+        stage: 2,
+        stageName: 'Etappe 2: Beruf & Cashflow',
+        title: 'Wie hoch ist dein eigenes Nettoeinkommen pro Monat?',
+        hint: 'Gib deinen ungefähren monatlichen Netto-Betrag in Euro ein.',
+        type: 'number',
+        suffix: '€ / Monat',
+        placeholder: 'z. B. 2600',
+        allowSkip: true
+      },
+      {
+        id: 'expenses',
+        stage: 2,
+        stageName: 'Etappe 2: Beruf & Cashflow',
+        title: 'Wie hoch sind deine monatlichen Ausgaben insgesamt?',
+        hint: 'Inklusive Miete/Kredit, Fixkosten und Alltag.',
+        type: 'number',
+        suffix: '€ / Monat',
+        placeholder: 'z. B. 1850',
+        allowSkip: true
+      },
+      {
+        id: 'savingsRate',
+        stage: 2,
+        stageName: 'Etappe 2: Beruf & Cashflow',
+        dynamicTitle: (ans) => ['Mit Partner (nicht verheiratet)', 'Verheiratet / eingetragene Partnerschaft'].includes(ans.living)
+          ? 'Wie viel spart oder investiert ihr zusätzlich pro Monat gemeinsam?'
+          : 'Wie viel sparst oder investierst du zusätzlich pro Monat allein?',
+        hint: 'Falls aktuell 0 €, trag einfach 0 ein.',
+        type: 'number',
+        suffix: '€ / Monat',
+        placeholder: 'z. B. 200',
+        allowZero: true
+      },
+      {
+        id: 'tracking',
+        stage: 2,
+        stageName: 'Etappe 2: Beruf & Cashflow',
+        title: 'Wie gut hast du deine Ausgaben aktuell im Blick?',
+        hint: 'Ehrliche Selbsteinschätzung hilft bei der Optimierung.',
+        type: 'single',
+        options: ['Sehr genau, ich tracke sie', 'So ungefähr', 'Ehrlich gesagt kaum']
+      },
+      {
+        id: 'housing',
+        stage: 2,
+        stageName: 'Etappe 2: Beruf & Cashflow',
+        title: 'Wie wohnst du aktuell?',
+        hint: 'Relevant für Zinsbindung, Fixkosten im Alter und Wohngebäude-/Hausratschutz.',
+        type: 'single',
+        options: ['Zur Miete', 'Eigentum mit laufendem Kredit', 'Eigentum abbezahlt', 'Andere']
+      },
+      {
+        id: 'emergencyFund',
+        stage: 3,
+        stageName: 'Etappe 3: Rücklagen & Vermögen',
+        title: 'Wie viel Geld liegt sofort verfügbar als Notgroschen bereit?',
+        hint: 'Zähle hier nur Girokonto + Tagesgeld mit – nicht aber Geld, das schon für Urlaub, Steuern oder Anschaffungen verplant ist.',
+        type: 'number',
+        suffix: '€ verfügbar',
+        placeholder: 'z. B. 4500',
+        allowZero: true
+      },
+      {
+        id: 'assets',
+        stage: 3,
+        stageName: 'Etappe 3: Rücklagen & Vermögen',
+        title: 'Wo liegt dein Vermögen sonst noch?',
+        hint: 'Mehrfachauswahl möglich – wähle alles aus, was aktuell auf dich zutrifft.',
+        type: 'multi',
+        exclusiveOption: 'Bisher nichts davon',
+        options: [
+          'Festgeld',
+          'Depot (Aktien, ETFs und Fonds)',
+          'Staatsanleihen',
+          'Vermögensverwaltung',
+          'Immobilie als Kapitalanlage',
+          'Anteile an Unternehmen (nicht börsennotiert)',
+          'Rente oder Lebensversicherung',
+          'Bausparvertrag',
+          'Gold, Silber oder andere Edelmetalle',
+          'Krypto',
+          'Bisher nichts davon'
+        ]
+      },
+      {
+        id: 'retirement',
+        stage: 4,
+        stageName: 'Etappe 4: Altersvorsorge',
+        title: 'Wie sorgst du aktuell für das Alter vor?',
+        hint: 'Mehrfachauswahl möglich – wähle deine bestehenden Bausteine.',
+        type: 'multi',
+        exclusiveOption: 'Weiß ich nicht genau',
+        options: [
+          'Gesetzliche Rente',
+          'Pension',
+          'Riester, Rürup oder Altersvorsorgedepot',
+          'Betriebliche Altersvorsorge',
+          'Private Rentenversicherung',
+          'Eigenes Depot fürs Alter',
+          'Vermietete Immobilie',
+          'Selbstgenutzte Immobilie',
+          'Weiß ich nicht genau'
+        ]
+      },
+      {
+        id: 'pensionInfo',
+        stage: 4,
+        stageName: 'Etappe 4: Altersvorsorge',
+        title: 'Weißt du, wie hoch deine Rente heute voraussichtlich wäre?',
+        hint: 'Gemeint ist der Betrag aus deiner jährlichen Renteninformation.',
+        type: 'single',
+        skipIf: (ans) => ans.job === 'In Rente / Pension',
+        options: ['Ja, ich kenne meine Renteninformation', 'So grob', 'Nein']
+      }
+    ];
+
+    let currentIndex = 0;
+    const answers = {};
+
+    const inputArea = document.getElementById('input-area');
+    const stepLabel = document.getElementById('step-label');
+    const stageLabel = document.getElementById('stage-label');
+    const progressFill = document.getElementById('progress-fill');
+    const btnBack = document.getElementById('btn-back');
+    const btnNext = document.getElementById('btn-next');
+
+    // Professionelle Anzeigetexte der Antwort-Buttons (die gespeicherten Werte bleiben unverändert)
+    const OPTION_LABELS = {
+      age: { 'Unter 30': 'Unter 30 Jahre', '30 bis 39': '30 – 39 Jahre', '40 bis 59': '40 – 59 Jahre', '60 oder älter': '60 Jahre und älter' },
+      living: { 'Allein': 'Alleinstehend', 'Mit Partner (nicht verheiratet)': 'In Partnerschaft (unverheiratet)', 'Verheiratet / eingetragene Partnerschaft': 'Verheiratet / eingetragene Lebenspartnerschaft' },
+      children: { 'Keine': 'Keine Kinder', '1': '1 Kind', '2': '2 Kinder', '3 oder mehr': '3 oder mehr Kinder' },
+      childrenWish: { 'Ja, in den nächsten Jahren': 'Ja, in den kommenden Jahren', 'Vielleicht': 'Noch offen', 'Nein': 'Nein' },
+      pets: { 'Ja': 'Ja, im Haushalt leben Haustiere', 'Nein': 'Nein, keine Haustiere' },
+      job: { 'Angestellt': 'Angestellt', 'Selbstständig': 'Selbstständig', 'Verbeamtet': 'Verbeamtet', 'In Elternzeit': 'Elternzeit', 'In Ausbildung': 'Ausbildung', 'Im Studium': 'Studium', 'In Rente / Pension': 'Ruhestand (Rente / Pension)', 'Aktuell nicht berufstätig': 'Derzeit nicht erwerbstätig', 'Anderes': 'Sonstiges' },
+      workHours: { 'Teilzeit (25 Std. oder mehr)': 'Teilzeit (ab 25 Wochenstunden)', 'Teilzeit (unter 25 Stunden)': 'Teilzeit (unter 25 Wochenstunden)', 'Minijob': 'Minijob / geringfügige Beschäftigung', 'Anderes': 'Sonstiges' },
+      tracking: { 'Sehr genau, ich tracke sie': 'Sehr genau – ich führe ein Haushaltsbuch oder nutze eine App', 'So ungefähr': 'Ungefähr – ich habe einen groben Überblick', 'Ehrlich gesagt kaum': 'Eher wenig – hier gibt es noch Potenzial' },
+      housing: { 'Zur Miete': 'Zur Miete', 'Eigentum mit laufendem Kredit': 'Wohneigentum mit laufender Finanzierung', 'Eigentum abbezahlt': 'Wohneigentum (schuldenfrei)', 'Andere': 'Sonstige Wohnform' },
+      assets: { 'Depot (Aktien, ETFs und Fonds)': 'Wertpapierdepot (Aktien, ETFs, Fonds)', 'Anteile an Unternehmen (nicht börsennotiert)': 'Unternehmensbeteiligungen (nicht börsennotiert)', 'Rente oder Lebensversicherung': 'Renten- oder Lebensversicherung', 'Gold, Silber oder andere Edelmetalle': 'Edelmetalle (z. B. Gold, Silber)', 'Krypto': 'Kryptowerte', 'Bisher nichts davon': 'Keine der genannten Anlagen' },
+      retirement: { 'Gesetzliche Rente': 'Gesetzliche Rentenversicherung', 'Pension': 'Beamtenversorgung (Pension)', 'Riester, Rürup oder Altersvorsorgedepot': 'Riester-/Rürup-Rente oder Altersvorsorgedepot', 'Eigenes Depot fürs Alter': 'Eigenes Wertpapierdepot für den Ruhestand', 'Weiß ich nicht genau': 'Kann ich nicht genau sagen' },
+      pensionInfo: { 'Ja, ich kenne meine Renteninformation': 'Ja, meine Renteninformation liegt mir vor', 'So grob': 'Ungefähr', 'Nein': 'Nein, noch nicht' }
+    };
+    const optLabel = (qid, opt) => (OPTION_LABELS[qid] && OPTION_LABELS[qid][opt]) || opt;
+
+    // Je Schritt werden zwei thematisch passende Fragen gemeinsam angezeigt (16 Fragen in 8 Schritten)
+    const PAGES = [
+      ['age', 'living'],
+      ['children', 'childrenWish'],
+      ['pets', 'housing'],
+      ['job', 'workHours'],
+      ['netIncome', 'expenses'],
+      ['savingsRate', 'tracking'],
+      ['emergencyFund', 'assets'],
+      ['retirement', 'pensionInfo']
+    ];
+    const qById = Object.fromEntries(questions.map(q => [q.id, q]));
+
+    function getActiveQuestions() {
+      return questions.filter(q => !q.skipIf || !q.skipIf(answers));
+    }
+    function pageQuestions(p) {
+      return PAGES[p].map(id => qById[id]).filter(q => q && (!q.skipIf || !q.skipIf(answers)));
+    }
+    function activePages() {
+      return PAGES.map((_, i) => i).filter(i => pageQuestions(i).length > 0);
+    }
+    function isAnswered(q) {
+      const v = answers[q.id];
+      if (q.type === 'single') return !!v;
+      if (q.type === 'multi') return Array.isArray(v) && v.length > 0;
+      if (q.type === 'number') {
+        if (v === 'Keine Angabe') return true;
+        if (v === undefined || v === '' || Number.isNaN(Number(v)) || Number(v) < 0) return false;
+        return q.allowZero || Number(v) > 0;
+      }
+      return false;
+    }
+
+    function renderQuestion() {
+      const pages = activePages();
+      if (currentIndex >= pages.length) {
+        showResults();
+        return;
+      }
+      const pIdx = pages[currentIndex];
+      const qs = pageQuestions(pIdx);
+      const total = pages.length;
+
+      stepLabel.textContent = `Schritt ${currentIndex + 1} von ${total}`;
+      stageLabel.textContent = qs[0].stageName;
+      progressFill.style.width = `${Math.round(((currentIndex + 1) / total) * 100)}%`;
+      for (let s = 1; s <= 4; s++) {
+        const pill = document.getElementById(`stage-${s}`);
+        pill.classList.remove('active', 'done');
+        if (s < qs[0].stage) pill.classList.add('done');
+        if (s === qs[0].stage) pill.classList.add('active');
+      }
+      btnBack.disabled = currentIndex === 0;
+      btnNext.textContent = currentIndex === total - 1 ? 'Auswertung anzeigen →' : 'Weiter →';
+
+      inputArea.innerHTML = '';
+      inputArea.classList.toggle('q-page--wide', qs.some(q => q.type === 'multi' && q.options.length > 6));
+
+      qs.forEach((q, qi) => {
+        const block = document.createElement('div');
+        block.className = 'q-block';
+        block.dataset.qid = q.id;
+        block.innerHTML = `
+          <div class="q-num">Frage ${questions.indexOf(q) + 1} von ${questions.length}</div>
+          <h2 class="question-title">${q.dynamicTitle ? q.dynamicTitle(answers) : q.title}</h2>
+          <p class="question-hint">${q.hint}</p>
+          <div class="error-msg">Bitte beantworte diese Frage.</div>`;
+
+        if (q.type === 'single' || q.type === 'multi') {
+          const currentArr = Array.isArray(answers[q.id]) ? answers[q.id] : [];
+          const grid = document.createElement('div');
+          grid.className = 'options-grid';
+          q.options.forEach(opt => {
+            const isSel = q.type === 'single' ? answers[q.id] === opt : currentArr.includes(opt);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'opt-btn' + (q.type === 'multi' ? ' multi' : '') + (isSel ? ' selected' : '');
+            btn.innerHTML = `<span>${optLabel(q.id, opt)}</span><span class="opt-check">${isSel ? '✓' : ''}</span>`;
+            btn.onclick = () => {
+              if (q.type === 'single') {
+                answers[q.id] = opt;
+              } else {
+                let next = [...currentArr];
+                if (opt === q.exclusiveOption) next = isSel ? [] : [opt];
+                else {
+                  next = next.filter(i => i !== q.exclusiveOption);
+                  next = isSel ? next.filter(i => i !== opt) : [...next, opt];
+                }
+                answers[q.id] = next;
+              }
+              const y = window.scrollY;
+              renderQuestion();
+              window.scrollTo(0, y);
+              // Alle Fragen dieses Schritts beantwortet (nur Auswahlfragen)? Dann automatisch weiter.
+              const now = pageQuestions(pIdx);
+              if (q.type === 'single' && now.every(x => x.type === 'single') && now.every(isAnswered)) {
+                setTimeout(() => { currentIndex++; renderQuestion(); scrollToCheck(); }, 260);
+              }
+            };
+            grid.appendChild(btn);
+          });
+          block.appendChild(grid);
+        } else if (q.type === 'number') {
+          const val = answers[q.id] !== undefined && answers[q.id] !== 'Keine Angabe' ? answers[q.id] : '';
+          const wrap = document.createElement('div');
+          wrap.className = 'num-wrap';
+          wrap.innerHTML = `
+            <div class="num-input-box">
+              <input type="number" class="num-field" id="num-${q.id}" inputmode="numeric" min="0" step="10" placeholder="${q.placeholder}" value="${val}" />
+              <span class="num-suffix">${q.suffix}</span>
+            </div>`;
+          const input = wrap.querySelector('input');
+          input.addEventListener('input', () => {
+            answers[q.id] = input.value.trim() === '' ? undefined : Number(input.value);
+            block.classList.remove('has-error');
+          });
+          input.addEventListener('keydown', e => { if (e.key === 'Enter') btnNext.click(); });
+          if (q.allowSkip) {
+            const skip = document.createElement('button');
+            skip.type = 'button';
+            skip.className = 'skip-link' + (answers[q.id] === 'Keine Angabe' ? ' is-active' : '');
+            skip.textContent = answers[q.id] === 'Keine Angabe' ? '✓ Keine Angabe – zum Ändern einfach einen Betrag eintragen' : 'Keine Angabe';
+            skip.onclick = () => { answers[q.id] = 'Keine Angabe'; input.value = ''; renderQuestion(); };
+            wrap.appendChild(skip);
+          }
+          block.appendChild(wrap);
+        }
+        inputArea.appendChild(block);
+      });
+    }
+
+    function scrollToCheck() {
+      const card = document.querySelector('.check-card');
+      if (!card) return;
+      const top = card.getBoundingClientRect().top + window.scrollY - 90;
+      if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' });
+    }
+
+    btnNext.onclick = () => {
+      const pages = activePages();
+      const qs = pageQuestions(pages[currentIndex]);
+      let ok = true;
+      qs.forEach(q => {
+        const block = inputArea.querySelector(`.q-block[data-qid="${q.id}"]`);
+        const good = isAnswered(q);
+        if (block) block.classList.toggle('has-error', !good);
+        if (!good) ok = false;
+      });
+      if (!ok) return;
+      currentIndex++;
+      renderQuestion();
+      scrollToCheck();
+    };
+
+    btnBack.onclick = () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+        scrollToCheck();
+      }
+    };
+
+    function showResults() {
+      document.getElementById('quiz-container').style.display = 'none';
+      const resBox = document.getElementById('result-container');
+      resBox.style.display = 'block';
+
+      const income = typeof answers.netIncome === 'number' ? answers.netIncome : 2500;
+      const expenses = typeof answers.expenses === 'number' ? answers.expenses : Math.round(income * 0.72);
+      const emergency = typeof answers.emergencyFund === 'number' ? answers.emergencyFund : 0;
+      const targetEmergency = expenses * 3;
+
+      // 1. Ampel: Cashflow & Notgroschen
+      let cashStatus = 'yellow', cashLabel = 'Genauer hinschauen';
+      let cashText = `Dein Notgroschen liegt bei ${emergency.toLocaleString('de-DE')} €. Richtwert für deine Ausgaben sind ca. ${targetEmergency.toLocaleString('de-DE')} € (3 Monatsausgaben).`;
+      if (emergency >= targetEmergency && answers.tracking === 'Sehr genau, ich tracke sie') {
+        cashStatus = 'green'; cashLabel = 'Gut aufgestellt';
+        cashText = `Starke Basis: Mit ${emergency.toLocaleString('de-DE')} € Puffer bist du liquide abgesichert und kannst Überschüsse gezielt investieren.`;
+      } else if (emergency < expenses * 1.5 || answers.tracking === 'Ehrlich gesagt kaum') {
+        cashStatus = 'red'; cashLabel = 'Handlungsbedarf';
+        cashText = `Dein sofort verfügbarer Puffer (${emergency.toLocaleString('de-DE')} €) ist knapp. Ein separates Tagesgeldkonto & Fixkosten-Check schaffen sofort Luft.`;
+      }
+
+      // 2. Ampel: Kassen- & Netto-Hebel
+      const isEmployee = ['Angestellt', 'In Ausbildung'].includes(answers.job);
+      const kassenStatus = 'yellow';
+      const kassenLabel = 'Sofort-Hebel prüfen';
+      const kassenText = isEmployee
+        ? 'Als Arbeitnehmer/Azubi kannst du dir oft bis zu 300 € Krankenkassen-Bonus + Zusatzbeitrags-Ersparnis sowie bis zu 480 € VL/Jahr vom Arbeitgeber sichern.'
+        : 'Prüfe über Kassenkompass.de deinen GKV-Zusatzbeitrag & Bonusprogramm (bis zu 300 €/Jahr) – das Geld lässt sich direkt in deine Vorsorge umleiten.';
+
+      // 3. Ampel: Altersvorsorge & Rente
+      const retArr = answers.retirement || [];
+      const hasPrivate = retArr.some(r => ['Riester, Rürup oder Altersvorsorgedepot', 'Betriebliche Altersvorsorge', 'Private Rentenversicherung', 'Eigenes Depot fürs Alter', 'Vermietete Immobilie'].includes(r));
+      let retStatus = 'red', retLabel = 'Hohes Förderpotenzial';
+      let retText = 'Aktuell verlässt du dich stark auf die Basis-Versorgung. Mit staatlichen Zulagen und dem Zinseszins-Hebel schließt du deine Rentenlücke deutlich leichter.';
+      if (hasPrivate && answers.pensionInfo === 'Ja, ich kenne meine Renteninformation') {
+        retStatus = 'green'; retLabel = 'Gute Struktur';
+        retText = 'Du sorgst bereits aktiv vor und kennst deine Renteninfo. Ein kurzer Check prüft, ob du alle Zulagen & Steuervorteile voll ausschöpfst.';
+      } else if (hasPrivate) {
+        retStatus = 'yellow'; retLabel = 'Optimierung prüfen';
+        retText = 'Du hast erste Vorsorge-Bausteine gestartet – prüfe, ob deine Netto-Rentenlücke (nach Steuern & Inflation) wirklich gedeckt ist.';
+      }
+
+      document.getElementById('ampel-grid').innerHTML = `
+        <div class="ampel-card">
+          <span class="ampel-status status-${cashStatus}"><span class="ampel-dot"></span>${cashLabel}</span>
+          <h3>1. Cashflow &amp; Notgroschen</h3>
+          <p>${cashText}</p>
+        </div>
+        <div class="ampel-card">
+          <span class="ampel-status status-${kassenStatus}"><span class="ampel-dot"></span>${kassenLabel}</span>
+          <h3>2. Kassen- &amp; Netto-Hebel</h3>
+          <p>${kassenText}</p>
+        </div>
+        <div class="ampel-card">
+          <span class="ampel-status status-${retStatus}"><span class="ampel-dot"></span>${retLabel}</span>
+          <h3>3. Altersvorsorge &amp; Rente</h3>
+          <p>${retText}</p>
+        </div>
+      `;
+
+      // Individuelle Insights
+      const insights = [];
+      insights.push('Bis zu 300 € Krankenkassen-Bonus pro Jahr + Zusatzbeitrags-Check über Kassenkompass.de nutzbar.');
+      if (isEmployee) insights.push('Prüfe deinen Anspruch auf Vermögenswirksame Leistungen (bis zu 40 € / Monat vom Arbeitgeber).');
+      if (answers.children && answers.children !== 'Keine') insights.push(`Mit ${answers.children} Kind(ern) im Haushalt stehen dir erhöhte staatliche Kinderzulagen in der Altersvorsorge zu.`);
+      if (answers.workHours && answers.workHours.startsWith('Teilzeit')) insights.push('Durch Teilzeit entsteht oft eine unbemerkte Rentenlücke – staatliche Zulagen wirken hier überproportional stark.');
+      if (answers.living === 'Mit Partner (nicht verheiratet)') insights.push('Unverheiratete Paare sollten gegenseitige Vorsorgevollmachten & Hinterbliebenen-Regelungen prüfen.');
+      if (answers.pets === 'Ja') insights.push('Haustiere im Haushalt: Tierarzt-Rücklagen und ggf. Tierhalterhaftpflicht im Budget einplanen.');
+      if (answers.housing === 'Eigentum mit laufendem Kredit') insights.push('Laufender Immobilienkredit: Zinsbindung, Anschlussfinanzierung und Kreditabsicherung regelmäßig checken.');
+
+      const listEl = document.getElementById('insight-list');
+      listEl.innerHTML = insights.map(i => `<li>${i}</li>`).join('');
+
+      // Potenzial-Badge
+      const maxPot = isEmployee ? 'ca. 680 € – 1.150 € / Jahr' : 'ca. 350 € – 780 € / Jahr';
+      document.getElementById('potential-badge').textContent = `Geschätzter ungenutzter Geldhebel: ${maxPot}`;
+
+      // Lokal speichern für danke.html Übergabe
+      try {
+        sessionStorage.setItem('geldhebel_check', JSON.stringify({
+          answers,
+          summary: { cashLabel, kassenLabel, retLabel, maxPot },
+          // Für die persönliche PDF auf danke.html
+          ampel: [
+            { title: 'Cashflow & Notgroschen', status: cashStatus, label: cashLabel, text: cashText },
+            { title: 'Kassen- & Netto-Hebel', status: kassenStatus, label: kassenLabel, text: kassenText },
+            { title: 'Altersvorsorge & Rente', status: retStatus, label: retLabel, text: retText }
+          ],
+          insights,
+          meta: { isEmployee, hasPrivate, targetEmergency, createdAt: new Date().toISOString() }
+        }));
+      } catch (e) {}
+    }
+
+    document.getElementById('btn-start-check').onclick = () => {
+      document.getElementById('check-intro').style.display = 'none';
+      const qc = document.getElementById('quiz-container');
+      qc.style.display = 'block';
+      qc.classList.add('fade-in');
+      currentIndex = 0;
+      renderQuestion();
+    };
+
+    document.getElementById('btn-restart').onclick = () => {
+      currentIndex = 0;
+      document.getElementById('result-container').style.display = 'none';
+      document.getElementById('quiz-container').style.display = 'block';
+      renderQuestion();
+    };
+
+
+    renderQuestion();
+  </script>
+  <script src="assets/js/form-config.js"></script>
+  <script src="assets/js/forms.js"></script>
+  <script>
+    // Checklisten-Anmeldung: an Brevo (Double-Opt-in) senden, dann zur Danke-Seite
+    (function () {
+      const form = document.getElementById('lead-form');
+      if (!form || !window.GeldhebelForms) return;
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const F = window.GeldhebelForms, f = F.cfg.fields;
+        const name = document.getElementById('lead-name').value.trim();
+        const email = document.getElementById('lead-email').value.trim();
+        const btn = form.querySelector('button[type="submit"]');
+        const err = document.getElementById('lead-error');
+        const label = btn.textContent;
+        btn.disabled = true; btn.textContent = 'Wird gesendet …'; err.style.display = 'none';
+        try {
+          await F.sendToBrevo(F.cfg.pdfFormUrl, { [f.email]: email, [f.firstName]: name });
+          F.saveLead(name, email);
+          window.location.href = 'danke.html';
+        } catch (ex) {
+          err.textContent = 'Das hat leider nicht geklappt. Bitte prüfe deine E-Mail-Adresse und versuche es noch einmal.';
+          err.style.display = 'block';
+          btn.disabled = false; btn.textContent = label;
+        }
+      });
+    })();
+  </script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
