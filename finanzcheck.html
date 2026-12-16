@@ -282,7 +282,7 @@
         stage: 2,
         stageName: 'Etappe 2: Beruf & Cashflow',
         title: 'In welchem Umfang arbeitest du aktuell?',
-        hint: 'Teilzeit und Minijob haben direkte Auswirkungen auf Rentenpunkte und VL-Ansprüche.',
+        hint: 'Teilzeit und Minijob haben direkte Auswirkungen auf deine Rentenpunkte.',
         type: 'single',
         skipIf: (ans) => ['In Rente / Pension', 'Aktuell nicht berufstätig'].includes(ans.job),
         options: ['Vollzeit', 'Teilzeit (25 Std. oder mehr)', 'Teilzeit (unter 25 Stunden)', 'Minijob', 'Derzeit nicht erwerbstätig', 'Anderes']
@@ -297,7 +297,7 @@
         type: 'multi',
         exclusiveOption: ['Nichts davon', 'Weiß ich nicht'],
         showIf: (ans) => ['Angestellt', 'In Ausbildung'].includes(ans.job),
-        options: ['Vermögenswirksame Leistungen (VL)', 'Betriebsrente mit Arbeitgeberzuschuss', 'Jobrad, Sachbezüge oder Zuschüsse', 'Nichts davon', 'Weiß ich nicht']
+        options: ['Betriebsrente mit Arbeitgeberzuschuss', 'Jobrad, Sachbezüge oder Zuschüsse', 'Nichts davon', 'Weiß ich nicht']
       },
       {
         id: 'healthInsurance',
@@ -755,7 +755,6 @@
       const isRetired = answers.job === 'In Rente / Pension';
       const isEmployee = ['Angestellt', 'In Ausbildung'].includes(answers.job);
       const benefits = Array.isArray(answers.employerBenefits) ? answers.employerBenefits : [];
-      const hasVL = benefits.includes('Vermögenswirksame Leistungen (VL)');
       const hasBavZuschuss = benefits.includes('Betriebsrente mit Arbeitgeberzuschuss');
       const isGKV = !['Privat versichert', 'Privat mit Beihilfe'].includes(answers.healthInsurance);
       const kids = { '1': 1, '2': 2, '3 oder mehr': 3 }[answers.children] || 0;
@@ -796,8 +795,6 @@
         kassenText = 'Mit privater Krankenversicherung greift der Kassen-Bonus nicht. Hebel sind hier Beitragsrückerstattung und ein Tarifwechsel innerhalb deiner Versicherung (§ 204 VVG).';
       } else {
         const parts = ['Viele gesetzliche Kassen zahlen bis zu 300 € Bonus im Jahr – und der Zusatzbeitrag unterscheidet sich je Kasse deutlich.'];
-        if (isEmployee && !hasVL) parts.push('Dazu kommen bis zu 480 € VL im Jahr, falls dein Arbeitgeber sie zahlt.');
-        if (isEmployee && hasVL) parts.push('VL bekommst du schon – sehr gut.');
         kassenText = parts.join(' ');
       }
       if (answers.healthInsurance === 'Weiß ich nicht') kassenText += ' Ob du gesetzlich oder privat versichert bist, steht auf deiner Versichertenkarte bzw. im Schreiben deiner Versicherung.';
@@ -866,7 +863,6 @@
       // --- Individuelle Erkenntnisse ----------------------------------------
       const insights = [];
       if (isGKV) insights.push('Bis zu 300 € Krankenkassen-Bonus pro Jahr + Zusatzbeitrags-Check über Kassenkompass.de nutzbar.');
-      if (isEmployee && !hasVL) insights.push('Frag deinen Arbeitgeber nach Vermögenswirksamen Leistungen (bis zu 40 € / Monat zusätzlich).');
       if (isEmployee && !hasBavZuschuss && answers.job === 'Angestellt') insights.push('Bei einer Betriebsrente aus Entgeltumwandlung muss der Arbeitgeber meist mindestens 15 % dazugeben – das lohnt sich zu prüfen.');
       if (kids > 0 && !isRetired) insights.push(`Mit ${kids === 1 ? 'einem Kind' : (answers.children === '3 oder mehr' ? '3 oder mehr Kindern' : kids + ' Kindern')} gibt es im Altersvorsorgedepot bis zu 300 € Kinderzulage pro Kind und Jahr – solange Kindergeld bezogen wird.`);
       if (answers.childrenSaving === 'Noch nicht') insights.push('Schon 25 € im Monat in einem Kinder-Sparplan können bis zum 18. Geburtstag auf rund 9.700 € wachsen (bei angenommenen 6 % Rendite pro Jahr).');
@@ -890,7 +886,6 @@
       // --- Potenzial: Summe der Hebel, die zu den Antworten passen ----------
       let lo = 0, hi = 0;
       if (isGKV) { lo += 100; hi += 300; }
-      if (isEmployee && !hasVL) { lo += 80; hi += 480; }
       if (!isRetired && !hasAVD) {
         lo += 180; hi += 540;                    // Grundzulage AVD
         lo += kids * 150; hi += kids * 300;      // Kinderzulage
@@ -913,7 +908,7 @@
           ],
           insights,
           kpis: kpis.map(([label, value, sub]) => ({ label, value, sub })),
-          meta: { isEmployee, hasPrivate, hasVL, isGKV, isRetired, isSelf, household, targetEmergency, targetMonths, pensionGap, createdAt: new Date().toISOString() }
+          meta: { isEmployee, hasPrivate, isGKV, isRetired, isSelf, household, targetEmergency, targetMonths, pensionGap, createdAt: new Date().toISOString() }
         }));
       } catch (e) {}
     }
