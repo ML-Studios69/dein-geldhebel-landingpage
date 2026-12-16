@@ -50,8 +50,8 @@
 
     const now = [];
     if (meta.isGKV !== false) {
+      now.push({ t: 'Krankenkassenwechsel prüfen', d: 'Andere Kassen zahlen oft höhere Boni und verlangen einen niedrigeren Zusatzbeitrag. Ein Vergleich über Kassenkompass.de dauert nur wenige Minuten, der Wechsel ist meist unkompliziert.' });
       now.push({ t: 'Kassen-Bonus einreichen', d: 'Bonusprogramm deiner Krankenkasse prüfen und Nachweise (Zahnvorsorge, Check-ups, Sport, Impfungen) einreichen – oft 100 bis 300 € im Jahr.' });
-      now.push({ t: 'Zusatzbeitrag vergleichen', d: 'Über Kassenkompass.de prüfen, ob eine andere Kasse weniger Zusatzbeitrag oder mehr Bonus bietet.' });
     } else {
       now.push({ t: 'PKV-Tarif prüfen', d: 'Beitragsrückerstattung nutzen und prüfen, ob ein Tarifwechsel innerhalb deiner Versicherung (§ 204 VVG) Beitrag spart.' });
     }
