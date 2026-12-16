@@ -55,9 +55,6 @@
     } else {
       now.push({ t: 'PKV-Tarif prüfen', d: 'Beitragsrückerstattung nutzen und prüfen, ob ein Tarifwechsel innerhalb deiner Versicherung (§ 204 VVG) Beitrag spart.' });
     }
-    if (!hasCheck || (meta.isEmployee && !meta.hasVL)) {
-      now.push({ t: 'Vermögenswirksame Leistungen erfragen', d: 'Bei deinem Arbeitgeber bzw. in deinem Tarifvertrag nachfragen: bis zu 40 € im Monat zusätzlich.' });
-    }
     if (!hasCheck || cashStatus !== 'green') {
       const target = meta.targetEmergency ? ` (Richtwert für dich: ca. ${eur(meta.targetEmergency)})` : '';
       const months = meta.targetMonths === 6 ? 'sechs' : 'drei';
