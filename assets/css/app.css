@@ -1234,3 +1234,69 @@
   .kpi { padding: 10px 12px; }
   .kpi-val { font-size: 1.1rem; }
 }
+
+/* =========================================================
+   Landingpage: bewegter Hero (Glanzlichter + durchlaufende Schilder)
+   ========================================================= */
+.landing-hero { position: relative; overflow: hidden; padding-bottom: 0; }
+.landing-hero > .container { position: relative; z-index: 2; }
+.hero-motion { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.hero-glow {
+  position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55;
+  animation: glowDrift 16s ease-in-out infinite alternate;
+}
+.hero-glow--a { width: 420px; height: 420px; top: -140px; right: -60px; background: rgba(248, 207, 74, 0.35); }
+.hero-glow--b { width: 480px; height: 480px; bottom: -220px; left: -120px; background: rgba(41, 98, 168, 0.6); animation-duration: 20s; animation-delay: -6s; }
+@keyframes glowDrift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-60px, 40px) scale(1.12); }
+  100% { transform: translate(40px, -30px) scale(0.95); }
+}
+
+/* Dezente Hintergrund-Schrift, läuft nach rechts */
+.bg-ticker { position: absolute; left: 0; right: 0; top: 18px; overflow: hidden; opacity: .07; }
+.bg-ticker-track {
+  display: flex; gap: 48px; width: max-content; white-space: nowrap;
+  font-size: 3.4rem; font-weight: 900; letter-spacing: -0.02em; color: #fff;
+  animation: tickerRight 70s linear infinite;
+}
+@keyframes tickerRight { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+/* Sichtbare Schilder unten im Hero, laufen nach links */
+.ticker {
+  position: relative; z-index: 2; margin: 34px -20px 0; padding: 14px 0;
+  background: rgba(255, 255, 255, 0.05); border-top: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.ticker-track { display: flex; width: max-content; animation: tickerLeft 38s linear infinite; }
+.ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
+.ticker-set { display: flex; gap: 12px; padding-right: 12px; }
+@keyframes tickerLeft { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ticker-chip {
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  padding: 9px 16px; border-radius: 999px; text-decoration: none;
+  color: #fff; font-weight: 700; font-size: 0.92rem;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(4px);
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+.ticker-chip:hover, .ticker-chip:focus-visible {
+  background: rgba(248, 207, 74, 0.16); border-color: #F8CF4A; color: #F8CF4A; transform: translateY(-2px);
+}
+.ticker-chip:focus-visible { outline: 2px solid #F8CF4A; outline-offset: 2px; }
+
+@media (max-width: 768px) {
+  .landing-hero { padding-bottom: 0; }
+  .ticker { margin: 22px -16px 0; padding: 10px 0; }
+  .ticker-chip { padding: 7px 13px; font-size: 0.84rem; }
+  .ticker-track { animation-duration: 30s; }
+  .bg-ticker-track { font-size: 2.4rem; }
+  .hero-glow--a { width: 260px; height: 260px; }
+  .hero-glow--b { width: 300px; height: 300px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-glow, .bg-ticker-track, .ticker-track { animation: none; }
+  .ticker { overflow-x: auto; }
+}

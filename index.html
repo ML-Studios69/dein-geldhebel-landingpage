@@ -65,6 +65,12 @@
   <main>
   <!-- Landingpage: kurzer Einstieg -->
   <section class="hero landing-hero">
+    <!-- Bewegter Hintergrund: Glanzlichter und durchlaufende Schilder -->
+    <div class="hero-motion" aria-hidden="true">
+      <span class="hero-glow hero-glow--a"></span>
+      <span class="hero-glow hero-glow--b"></span>
+      <div class="bg-ticker bg-ticker--top"><div class="bg-ticker-track"><span>Finanzcheck</span><span>Geldhebel-Rechner</span><span>Altersvorsorgedepot</span><span>Krankenkassen-Vergleich</span><span>Mehr Netto</span><span>Mehr Rente</span><span>Kassen-Bonus</span><span>Zulagen</span><span>Zinseszins</span><span>Notgroschen</span><span>Finanzcheck</span><span>Geldhebel-Rechner</span><span>Altersvorsorgedepot</span><span>Krankenkassen-Vergleich</span><span>Mehr Netto</span><span>Mehr Rente</span><span>Kassen-Bonus</span><span>Zulagen</span><span>Zinseszins</span><span>Notgroschen</span></div></div>
+    </div>
     <div class="container">
       <div class="hero-header">
         <span class="hero-badge">Kostenlos · Anonym · Direkt in deinem Browser</span>
@@ -81,6 +87,31 @@
         </div>
       </div>
     </div>
+    <!-- Durchlaufende Schilder zu den Rubriken (bei Hover/Fokus angehalten) -->
+    <nav class="ticker" aria-label="Alle Rubriken">
+      <div class="ticker-track">
+        <div class="ticker-set">
+          <a class="ticker-chip" href="finanzcheck.html"><span aria-hidden="true">🚦</span>Finanzcheck</a>
+          <a class="ticker-chip" href="rechner.html"><span aria-hidden="true">📈</span>Geldhebel-Rechner</a>
+          <a class="ticker-chip" href="altersvorsorgedepot.html"><span aria-hidden="true">🏦</span>Altersvorsorgedepot</a>
+          <a class="ticker-chip" href="#kassenvergleich"><span aria-hidden="true">🩺</span>Krankenkassen-Vergleich</a>
+          <a class="ticker-chip" href="rechner.html"><span aria-hidden="true">🧮</span>Rentenlücke berechnen</a>
+          <a class="ticker-chip" href="finanzcheck.html#pdf-sichern"><span aria-hidden="true">📄</span>PDF-Checkliste</a>
+          <a class="ticker-chip" href="rechner.html"><span aria-hidden="true">💶</span>Sparplan &amp; Zinseszins</a>
+          <a class="ticker-chip" href="#kassenvergleich"><span aria-hidden="true">🎁</span>Kassen-Bonus bis 300 €</a>
+        </div>
+        <div class="ticker-set" aria-hidden="true">
+          <a class="ticker-chip" href="finanzcheck.html" tabindex="-1"><span aria-hidden="true">🚦</span>Finanzcheck</a>
+          <a class="ticker-chip" href="rechner.html" tabindex="-1"><span aria-hidden="true">📈</span>Geldhebel-Rechner</a>
+          <a class="ticker-chip" href="altersvorsorgedepot.html" tabindex="-1"><span aria-hidden="true">🏦</span>Altersvorsorgedepot</a>
+          <a class="ticker-chip" href="#kassenvergleich" tabindex="-1"><span aria-hidden="true">🩺</span>Krankenkassen-Vergleich</a>
+          <a class="ticker-chip" href="rechner.html" tabindex="-1"><span aria-hidden="true">🧮</span>Rentenlücke berechnen</a>
+          <a class="ticker-chip" href="finanzcheck.html#pdf-sichern" tabindex="-1"><span aria-hidden="true">📄</span>PDF-Checkliste</a>
+          <a class="ticker-chip" href="rechner.html" tabindex="-1"><span aria-hidden="true">💶</span>Sparplan &amp; Zinseszins</a>
+          <a class="ticker-chip" href="#kassenvergleich" tabindex="-1"><span aria-hidden="true">🎁</span>Kassen-Bonus bis 300 €</a>
+        </div>
+      </div>
+    </nav>
   </section>
 
   <!-- Funktionen als Kacheln -->
@@ -113,7 +144,7 @@
         </a>
       </div>
       <!-- Kassenkompass Schnellbrücke -->
-      <div class="kk-banner">
+      <div class="kk-banner" id="kassenvergleich">
         <div style="max-width:650px;">
           <span style="font-size:0.8rem;font-weight:700;color:var(--navy);text-transform:uppercase;">Sofort-Hebel Schritt 1 · Neutrales Vergleichsportal</span>
           <h3 style="color:var(--navy);font-size:1.22rem;margin:4px 0;">Zahlt deine Krankenkasse bis zu 300 € Bonus – oder ist ihr Zusatzbeitrag zu hoch?</h3>
