@@ -127,8 +127,6 @@
             <div class="potential-badge" id="potential-badge">Geschätzter ungenutzter Hebel: ca. 480 € – 960 € / Jahr</div>
           </div>
 
-          <div class="kpi-grid" id="kpi-grid" aria-label="Deine Zahlen auf einen Blick"></div>
-
           <div class="ampel-grid" id="ampel-grid"></div>
 
           <div class="result-insights">
@@ -864,7 +862,7 @@
         </div>
       `;
 
-      // --- Zahlen auf einen Blick -------------------------------------------
+      // --- Zahlen auf einen Blick (nur für die PDF, nicht auf der Seite) ---
       const kpis = [];
       if (household && net !== null) kpis.push(['Haushaltsnetto', eur(net), `du ${eur(ownNet)} + Partner ${eur(partnerNet)}`]);
       else if (ownNet !== null) kpis.push([household ? 'Dein Netto' : 'Netto', eur(ownNet), household ? 'Partner-Netto fehlt für die Haushaltsrechnung' : 'pro Monat']);
@@ -873,9 +871,6 @@
       if (savingsQuote !== null) kpis.push(['Sparquote', Math.round(savingsQuote * 100) + ' %', `${eur(savings)} im Monat`]);
       if (bufferMonths !== null) kpis.push(['Notgroschen reicht', bufferMonths.toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' Monate', `Ziel: ${targetMonths} Monate`]);
       if (pensionGap !== null && pensionGap > 0) kpis.push(['Geschätzte Rentenlücke', eur(pensionGap), 'pro Monat, vor Inflation']);
-      const kpiEl = document.getElementById('kpi-grid');
-      kpiEl.innerHTML = kpis.map(([l, v, s]) => `<div class="kpi"><span class="kpi-label">${l}</span><strong class="kpi-val">${v}</strong><span class="kpi-sub">${s}</span></div>`).join('');
-      kpiEl.style.display = kpis.length ? '' : 'none';
 
       // --- Individuelle Erkenntnisse ----------------------------------------
       const insights = [];
