@@ -1312,3 +1312,45 @@ main { animation: pageIn .45s cubic-bezier(.2, .7, .2, 1) both; }
 @media (prefers-reduced-motion: reduce) {
   main { animation: none; }
 }
+
+/* =========================================================
+   Ingo, der Finanzflamingo (Maskottchen im Landing-Hero)
+   ========================================================= */
+.ingo { margin: 0; position: relative; }
+.ingo-img { display: block; width: auto; height: 100%; filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.35)); }
+.ingo-bubble {
+  position: relative; background: #fff; color: var(--navy);
+  font-size: 0.92rem; line-height: 1.4; font-weight: 600;
+  padding: 10px 14px; border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+.ingo-bubble strong { color: var(--gold-hover); font-weight: 900; }
+.ingo-bubble::after { content: ""; position: absolute; width: 14px; height: 14px; background: #fff; transform: rotate(45deg); }
+
+/* Mobil: Ingo klein links, Sprechblase rechts daneben */
+.landing-hero .hero-split { display: flex; flex-direction: column; }
+.landing-hero .ingo { display: flex; align-items: center; justify-content: center; gap: 12px; height: 132px; margin: -6px auto 14px; max-width: 360px; }
+.landing-hero .ingo-img { order: -1; flex-shrink: 0; }
+.landing-hero .ingo-bubble { text-align: left; }
+.landing-hero .ingo-bubble::after { left: -6px; top: 50%; margin-top: -7px; }
+
+@media (min-width: 769px) {
+  .landing-hero .hero-split {
+    display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: center; gap: 40px;
+  }
+  .landing-hero .hero-header { grid-column: 1; grid-row: 1; text-align: left; margin: 0; max-width: none; }
+  .landing-hero .landing-cta { align-items: flex-start; }
+  .landing-hero .hero-header .trust-pills { justify-content: flex-start; }
+  .landing-hero .ingo {
+    grid-column: 2; grid-row: 1; display: block; height: auto; margin: 0; max-width: none;
+    padding-top: 78px;
+  }
+  .landing-hero .ingo-img { height: 400px; margin: 0 auto; }
+  .landing-hero .ingo-bubble { position: absolute; top: 0; right: 120px; width: 210px; }
+  .landing-hero .ingo-bubble::after { left: auto; right: 26px; top: auto; bottom: -6px; margin-top: 0; }
+  .landing-hero .ingo-img { animation: ingoFloat 5s ease-in-out infinite; }
+}
+@keyframes ingoFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) {
+  .landing-hero .ingo-img { animation: none; }
+}
