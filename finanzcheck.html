@@ -265,15 +265,6 @@
         options: ['Ja, mit Kinderdepot oder ETF-Sparplan', 'Ja, auf Sparbuch oder Tagesgeld', 'Noch nicht']
       },
       {
-        id: 'pets',
-        stage: 1,
-        stageName: 'Etappe 1: Lebenssituation',
-        title: 'Gehören Haustiere zu der Familie?',
-        hint: 'Wichtig für Rücklagen und den passenden Haftpflicht-/Gesundheitsschutz.',
-        type: 'single',
-        options: ['Ja', 'Nein']
-      },
-      {
         id: 'job',
         stage: 2,
         stageName: 'Etappe 2: Beruf & Cashflow',
@@ -310,14 +301,12 @@
       },
       {
         id: 'healthInsurance',
-        extra: true,
         stage: 2,
         stageName: 'Etappe 2: Beruf & Cashflow',
         title: 'Wie bist du krankenversichert?',
-        hint: 'Davon hängt ab, ob der Krankenkassen-Bonus für dich ein Hebel ist.',
+        hint: 'Davon hängt ab, ob Kassen-Bonus und Krankenkassenwechsel für dich ein Hebel sind.',
         type: 'single',
-        showIf: (ans) => ['Selbstständig', 'Verbeamtet'].includes(ans.job),
-        options: ['Gesetzlich versichert', 'Privat versichert', 'Privat mit Beihilfe']
+        options: ['Gesetzlich versichert', 'Privat versichert', 'Weiß ich nicht']
       },
       {
         id: 'netIncome',
@@ -544,7 +533,6 @@
       living: { 'Allein': 'Alleinstehend', 'Mit Partner (nicht verheiratet)': 'In Partnerschaft (unverheiratet)', 'Verheiratet / eingetragene Partnerschaft': 'Verheiratet / eingetragene Lebenspartnerschaft' },
       children: { 'Keine': 'Keine Kinder', '1': '1 Kind', '2': '2 Kinder', '3 oder mehr': '3 oder mehr Kinder' },
       childrenWish: { 'Ja, in den nächsten Jahren': 'Ja, in den kommenden Jahren', 'Vielleicht': 'Noch offen', 'Nein': 'Nein' },
-      pets: { 'Ja': 'Ja, im Haushalt leben Haustiere', 'Nein': 'Nein, keine Haustiere' },
       job: { 'Angestellt': 'Angestellt', 'Selbstständig': 'Selbstständig', 'Verbeamtet': 'Verbeamtet', 'In Elternzeit': 'Elternzeit', 'In Ausbildung': 'Ausbildung', 'Im Studium': 'Studium', 'In Rente / Pension': 'Ruhestand (Rente / Pension)', 'Aktuell nicht berufstätig': 'Derzeit nicht erwerbstätig', 'Anderes': 'Sonstiges' },
       workHours: { 'Teilzeit (25 Std. oder mehr)': 'Teilzeit (ab 25 Wochenstunden)', 'Teilzeit (unter 25 Stunden)': 'Teilzeit (unter 25 Wochenstunden)', 'Minijob': 'Minijob / geringfügige Beschäftigung', 'Anderes': 'Sonstiges' },
       tracking: { 'Sehr genau, ich tracke sie': 'Sehr genau – ich führe ein Haushaltsbuch oder nutze eine App', 'So ungefähr': 'Ungefähr – ich habe einen groben Überblick', 'Ehrlich gesagt kaum': 'Eher wenig – hier gibt es noch Potenzial' },
@@ -553,19 +541,19 @@
       retirement: { 'Gesetzliche Rente': 'Gesetzliche Rentenversicherung', 'Pension': 'Beamtenversorgung (Pension)', 'Riester, Rürup oder Altersvorsorgedepot': 'Riester-/Rürup-Rente oder Altersvorsorgedepot', 'Eigenes Depot fürs Alter': 'Eigenes Wertpapierdepot für den Ruhestand', 'Weiß ich nicht genau': 'Kann ich nicht genau sagen' },
       pensionInfo: { 'Ja, ich kenne meine Renteninformation': 'Ja, ich kenne den Betrag', 'So grob': 'Ungefähr', 'Nein': 'Nein, noch nicht' },
       moneyMode: { 'Wir wirtschaften gemeinsam': 'Gemeinsame Kasse – wir rechnen als Haushalt', 'Teils gemeinsam, teils getrennt': 'Teils gemeinsam, teils getrennt', 'Jeder für sich': 'Getrennte Kassen – jeder rechnet für sich' },
-      healthInsurance: { 'Gesetzlich versichert': 'Gesetzlich (GKV)', 'Privat versichert': 'Privat (PKV)', 'Privat mit Beihilfe': 'Privat mit Beihilfe' },
+      healthInsurance: { 'Gesetzlich versichert': 'Gesetzlich versichert (GKV)', 'Privat versichert': 'Privat versichert (PKV)', 'Weiß ich nicht': 'Kann ich nicht genau sagen' },
       loanFixation: { 'Weiß ich nicht': 'Kann ich nicht genau sagen' },
       employerBenefits: { 'Weiß ich nicht': 'Kann ich nicht genau sagen' }
     };
     const optLabel = (qid, opt) => (OPTION_LABELS[qid] && OPTION_LABELS[qid][opt]) || opt;
 
-    // Je Schritt werden zwei thematisch passende Fragen gemeinsam angezeigt (16 Fragen in 8 Schritten).
+    // Je Schritt werden zwei bis drei thematisch passende Fragen gemeinsam angezeigt (16 Fragen in 8 Schritten).
     // Zusatzfragen erscheinen nur, wenn sie zur Situation passen – direkt im selben Schritt.
     const PAGES = [
       ['age', 'living', 'moneyMode'],
       ['children', 'childrenWish', 'childrenSaving'],
-      ['pets', 'housing', 'loanFixation', 'homeWish'],
-      ['job', 'workHours', 'employerBenefits', 'healthInsurance'],
+      ['housing', 'healthInsurance', 'loanFixation', 'homeWish'],
+      ['job', 'workHours', 'employerBenefits'],
       ['netIncome', 'partnerIncome', 'expenses'],
       ['savingsRate', 'tracking'],
       ['emergencyFund', 'assets'],
@@ -812,6 +800,7 @@
         if (isEmployee && hasVL) parts.push('VL bekommst du schon – sehr gut.');
         kassenText = parts.join(' ');
       }
+      if (answers.healthInsurance === 'Weiß ich nicht') kassenText += ' Ob du gesetzlich oder privat versichert bist, steht auf deiner Versichertenkarte bzw. im Schreiben deiner Versicherung.';
       if (answers.living === 'Alleinerziehend') kassenText += ' Als Alleinerziehende/r steht dir zusätzlich der Entlastungsbetrag in der Steuer zu.';
 
       // --- 3. Ampel: Altersvorsorge & Rente ---------------------------------
@@ -889,7 +878,6 @@
         if (hi > lo * 1.5) insights.push('Eure Einkommen liegen deutlich auseinander: Die Steuerklassen-Kombination (III/V oder IV mit Faktor) beeinflusst euer monatliches Netto – und bei Kinderwunsch auch das Elterngeld.');
       }
       if (isCouple(answers) && !isRetired) insights.push('Auch dein Partner kann eigene Zulagen im Altersvorsorgedepot bekommen – als Paar verdoppelt sich der Förder-Hebel.');
-      if (answers.pets === 'Ja') insights.push('Haustiere im Haushalt: Tierarzt-Rücklagen und ggf. Tierhalterhaftpflicht im Budget einplanen.');
       if (answers.loanFixation === 'In weniger als 2 Jahren') insights.push('Deine Zinsbindung endet bald: Ein Forward-Darlehen oder früher Konditionsvergleich für die Anschlussfinanzierung kann sich jetzt lohnen.');
       else if (answers.housing === 'Eigentum mit laufendem Kredit') insights.push('Laufender Immobilienkredit: Zinsbindung, Anschlussfinanzierung und Kreditabsicherung regelmäßig checken.');
       if (answers.homeWish === 'Ja, in den nächsten 5 Jahren') insights.push('Wohneigentum geplant: Eigenkapital gezielt aufbauen – Wohnungsbauprämie und Arbeitnehmer-Sparzulage können dabei helfen.');
