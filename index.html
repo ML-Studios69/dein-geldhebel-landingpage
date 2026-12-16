@@ -1030,6 +1030,117 @@
       .hero .check-card { padding: 22px 16px; }
     }
 
+
+    /* =========================================================
+       Mobile Navigation: Menü-Button, Sprungmarken, Nach-oben-Knopf,
+       einklappbare Bereiche
+       ========================================================= */
+    .nav-toggle {
+      display: none;
+      width: 44px; height: 44px; flex-shrink: 0;
+      border: 1.5px solid var(--border); border-radius: 12px;
+      background: var(--white, #fff); cursor: pointer;
+      align-items: center; justify-content: center; flex-direction: column; gap: 5px;
+      transition: border-color .2s ease, background .2s ease;
+    }
+    .nav-toggle span {
+      display: block; width: 20px; height: 2.5px; border-radius: 2px; background: var(--navy);
+      transition: transform .25s ease, opacity .2s ease;
+    }
+    .nav-toggle[aria-expanded="true"] { border-color: var(--gold); background: var(--gold-soft); }
+    .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+    .nav-toggle:focus-visible, .to-top:focus-visible, .m-fold-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+    .mobile-menu {
+      position: absolute; left: 0; right: 0; top: 100%;
+      background: #fff; border-bottom: 1px solid var(--border);
+      box-shadow: 0 18px 36px rgba(8, 20, 37, 0.18);
+      padding: 8px 16px 18px;
+      max-height: calc(100vh - 70px); overflow-y: auto;
+    }
+    .mobile-menu[hidden] { display: none; }
+    .mobile-menu ul { list-style: none; margin: 0; padding: 0; }
+    .mobile-menu li + li { border-top: 1px solid var(--border); }
+    .mobile-menu a {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 6px; min-height: 52px;
+      color: var(--navy); font-weight: 700; font-size: 1.02rem; text-decoration: none;
+    }
+    .mobile-menu a .mm-ico {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--bg); font-size: 1.05rem;
+    }
+    .mobile-menu a small { display: block; font-weight: 500; font-size: 0.8rem; color: var(--muted); }
+    .mobile-menu a.active { color: var(--gold-hover); }
+    .mobile-menu a.active .mm-ico { background: var(--gold-soft); }
+    .mobile-menu .btn-gold {
+      justify-content: center; margin-top: 12px; border-radius: 12px; min-height: 50px; color: #081425;
+    }
+    .menu-backdrop {
+      position: fixed; inset: 0; z-index: 90; background: rgba(8, 20, 37, 0.35);
+      opacity: 0; transition: opacity .2s ease; pointer-events: none;
+    }
+    .menu-backdrop.show { opacity: 1; pointer-events: auto; }
+
+    .to-top {
+      position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 80;
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 0; cursor: pointer; color: #F8CF4A; font-size: 1.3rem; line-height: 1;
+      background: linear-gradient(180deg, #1A3F6B 0%, #081425 100%);
+      box-shadow: 0 10px 26px rgba(8, 20, 37, 0.35);
+      display: inline-flex; align-items: center; justify-content: center;
+      opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+
+    /* Einklappbare Bereiche: nur auf dem Handy aktiv */
+    .m-fold-btn {
+      all: unset; display: block; width: 100%; box-sizing: border-box; text-align: center;
+    }
+    .m-fold-chev { display: none; }
+
+    @media (max-width: 768px) {
+      .nav-toggle { display: inline-flex; }
+      .nav-links .btn-gold { white-space: nowrap; }
+      .nav-links { margin-left: auto; }
+      .nav-inner { gap: 10px; }
+      section.block { padding: 48px 16px; }
+
+      .m-fold {
+        border: 1.5px solid var(--border); border-radius: 16px; background: #fff;
+        margin-top: 18px; overflow: hidden;
+      }
+      .m-fold.open { border-color: var(--gold); box-shadow: var(--shadow); }
+      .m-fold > .avd-subhead { margin: 0; font-size: 1.05rem; text-align: left; }
+      .m-fold-btn {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        padding: 16px 16px; cursor: pointer; text-align: left; min-height: 56px;
+      }
+      .m-fold-chev {
+        display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+        width: 30px; height: 30px; border-radius: 50%; background: var(--gold-soft);
+        color: var(--gold-hover); font-size: 0.9rem; transition: transform .25s ease;
+      }
+      .m-fold.open .m-fold-chev { transform: rotate(180deg); }
+      .m-fold-body { padding: 0 14px 18px; }
+      .m-fold:not(.open) .m-fold-body { display: none; }
+      .m-fold .avd-example, .m-fold .avd-intro { margin-top: 12px; }
+    }
+    @media (max-width: 400px) {
+      .nav-links .btn-gold { padding: 9px 11px; font-size: 0.8rem; }
+      .brand { gap: 8px; }
+      .brand-sub { white-space: nowrap; }
+      .brand-title { font-size: 1.12rem; }
+      .brand-sub { font-size: 0.6rem; }
+      .brand-logo { width: 38px; height: 38px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .to-top, .nav-toggle span, .m-fold-chev { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -1068,7 +1179,22 @@
         <a href="#faq">FAQ</a>
         <a href="#finanzcheck" class="btn-gold">Check starten</a>
       </nav>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen">
+        <span></span><span></span><span></span>
+      </button>
     </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Seitennavigation" hidden>
+      <ul>
+        <li><a href="#finanzcheck"><span class="mm-ico" aria-hidden="true">✅</span><span>Finanzcheck<small>16 Fragen, anonym im Browser</small></span></a></li>
+        <li><a href="#so-laeufts"><span class="mm-ico" aria-hidden="true">🧭</span><span>So läuft’s<small>In 3 Schritten zu mehr Netto</small></span></a></li>
+        <li><a href="#rechner"><span class="mm-ico" aria-hidden="true">📈</span><span>Geldhebel-Rechner<small>Rentenlücke, Sparplan, Förderung</small></span></a></li>
+        <li><a href="#altersvorsorgedepot"><span class="mm-ico" aria-hidden="true">🏦</span><span>Altersvorsorgedepot<small>Zulagen &amp; worauf du achten solltest</small></span></a></li>
+        <li><a href="#pdf-sichern"><span class="mm-ico" aria-hidden="true">📄</span><span>Checkliste sichern<small>Kostenloses PDF</small></span></a></li>
+        <li><a href="#transparenz"><span class="mm-ico" aria-hidden="true">🤝</span><span>Fair &amp; Transparent</span></a></li>
+        <li><a href="#faq"><span class="mm-ico" aria-hidden="true">💬</span><span>Häufige Fragen</span></a></li>
+      </ul>
+      <a href="#finanzcheck" class="btn-gold">Check starten →</a>
+    </nav>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
@@ -1886,7 +2012,9 @@
       </div>
 
       <!-- Block 1: Förderung -->
-      <h3 class="avd-subhead">So viel legt der Staat drauf</h3>
+      <div class="m-fold open">
+        <h3 class="avd-subhead"><button type="button" class="m-fold-btn"><span>So viel legt der Staat drauf</span><span class="m-fold-chev" aria-hidden="true">▾</span></button></h3>
+        <div class="m-fold-body">
       <div class="avd-foerder-grid">
         <div class="avd-foerder">
           <div class="avd-foerder-big">30 € <span>→ 45 €</span></div>
@@ -1910,9 +2038,13 @@
       <div style="text-align:center;margin-top:16px;">
         <a href="#rechner" class="btn-navy" id="avd-to-calc">Deine Zulage im Förder-Rechner ausrechnen →</a>
       </div>
+        </div>
+      </div>
 
       <!-- Block 2: Drei-Schichten-Modell -->
-      <h3 class="avd-subhead">Wo das Depot einzuordnen ist: das Drei-Schichten-Modell</h3>
+      <div class="m-fold">
+        <h3 class="avd-subhead"><button type="button" class="m-fold-btn"><span>Wo das Depot einzuordnen ist: das Drei-Schichten-Modell</span><span class="m-fold-chev" aria-hidden="true">▾</span></button></h3>
+        <div class="m-fold-body">
       <p class="avd-intro">Keine Schicht ist die alleinige Lösung. Die wichtigste Frage ist: <strong>Was ist dir wichtiger – Förderung oder Zugriff aufs Geld?</strong></p>
       <div class="avd-table-wrap">
         <table class="avd-table">
@@ -1926,9 +2058,13 @@
           </tbody>
         </table>
       </div>
+        </div>
+      </div>
 
       <!-- Block 3: Checkliste -->
-      <h3 class="avd-subhead">Worauf du beim Altersvorsorgedepot achten solltest</h3>
+      <div class="m-fold">
+        <h3 class="avd-subhead"><button type="button" class="m-fold-btn"><span>Worauf du beim Altersvorsorgedepot achten solltest</span><span class="m-fold-chev" aria-hidden="true">▾</span></button></h3>
+        <div class="m-fold-body">
       <ul class="avd-check">
         <li><strong>⏳ Auszahlplan oder lebenslange Rente?</strong>Ein Auszahlplan endet oft mit 85. Jeder zweite Mann, der heute 27 ist, wird laut Statistik aber über 90 – Frauen noch älter. Eine lebenslange Rente zahlt, solange du lebst.</li>
         <li><strong>💶 Kosten</strong>Für das Standardprodukt sind die Effektivkosten auf max. 1 % pro Jahr gedeckelt. Bei alten Riester-Verträgen waren 3–4 % keine Seltenheit.</li>
@@ -1937,6 +2073,8 @@
         <li><strong>🏠 Eigenheim</strong>Gefördertes Guthaben kann unter Bedingungen für selbst genutztes Wohneigentum eingesetzt werden – nicht jeder Anbieter bietet das an.</li>
         <li><strong>🧩 Nur ein Baustein</strong>Gefördert werden max. 150 € im Monat. Für eine große Rentenlücke reicht das allein meist nicht – es ist ein Baustein in deinem Gesamtplan.</li>
       </ul>
+        </div>
+      </div>
 
       <!-- Block 4: Geldhebel -->
       <div class="avd-hebel">
@@ -2034,6 +2172,9 @@
       </details>
     </div>
   </section>
+
+  <button type="button" class="to-top" id="to-top" aria-label="Nach oben">↑</button>
+  <div class="menu-backdrop" id="menu-backdrop" aria-hidden="true"></div>
 
   <!-- Footer -->
   <footer>
@@ -2587,7 +2728,7 @@
       onScroll();
 
       // Aktiven Menüpunkt markieren
-      const links = Array.from(document.querySelectorAll('.nav-links a[href^="#"]:not(.btn-gold)'));
+      const links = Array.from(document.querySelectorAll('.nav-links a[href^="#"]:not(.btn-gold), .mobile-menu li a[href^="#"]'));
       const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
       if ('IntersectionObserver' in window) {
         const navObs = new IntersectionObserver(entries => {
@@ -2671,6 +2812,62 @@
         }, { threshold: 0.6 });
         document.querySelectorAll('.avd-foerder-big span').forEach(el => cObs.observe(el));
       }
+    })();
+  </script>
+  <script>
+    // Mobile Navigation: Menü, Nach-oben-Knopf, einklappbare Bereiche
+    (function () {
+      const mq = window.matchMedia('(max-width: 768px)');
+      const toggle = document.getElementById('nav-toggle');
+      const menu = document.getElementById('mobile-menu');
+      const backdrop = document.getElementById('menu-backdrop');
+      const toTop = document.getElementById('to-top');
+
+      function setMenu(open) {
+        menu.hidden = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+        backdrop.classList.toggle('show', open);
+      }
+      toggle.addEventListener('click', () => setMenu(menu.hidden));
+      backdrop.addEventListener('click', () => setMenu(false));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !menu.hidden) { setMenu(false); toggle.focus(); }
+      });
+      mq.addEventListener('change', e => { if (!e.matches) setMenu(false); });
+
+      function onScroll() { toTop.classList.toggle('show', window.scrollY > 700); }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+      toTop.addEventListener('click', () => {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      });
+
+      // Einklappbare Bereiche nur auf dem Handy
+      const folds = Array.from(document.querySelectorAll('.m-fold'));
+      function syncFolds() {
+        folds.forEach(f => {
+          const btn = f.querySelector('.m-fold-btn');
+          if (mq.matches) {
+            btn.removeAttribute('tabindex');
+            btn.setAttribute('aria-expanded', String(f.classList.contains('open')));
+          } else {
+            btn.setAttribute('tabindex', '-1');
+            btn.removeAttribute('aria-expanded');
+          }
+        });
+      }
+      folds.forEach(f => {
+        f.querySelector('.m-fold-btn').addEventListener('click', () => {
+          if (!mq.matches) return;
+          f.classList.toggle('open');
+          syncFolds();
+        });
+      });
+      mq.addEventListener('change', syncFolds);
+      syncFolds();
     })();
   </script>
 </body>
