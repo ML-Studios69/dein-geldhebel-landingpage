@@ -156,3 +156,29 @@
       syncFolds();
     })();
   
+/* Weiche Seitenübergänge: beim Klick auf interne Links kurz ausblenden, neue Seite blendet ein */
+(function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  const root = document.documentElement;
+
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a[href]');
+    if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname)) return;
+    // Sprung innerhalb derselben Seite: normal scrollen lassen
+    if (url.pathname === location.pathname && url.search === location.search) return;
+    e.preventDefault();
+    a.classList.add('is-pressed');
+    root.classList.add('page-leaving');
+    setTimeout(() => { location.href = url.href; }, 220);
+  });
+
+  // Zurück-Taste (Seite aus dem Zwischenspeicher): Ausblend-Zustand zurücksetzen
+  window.addEventListener('pageshow', () => {
+    root.classList.remove('page-leaving');
+    document.querySelectorAll('.is-pressed').forEach((el) => el.classList.remove('is-pressed'));
+  });
+})();
