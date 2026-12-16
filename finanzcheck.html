@@ -84,7 +84,7 @@
           <div class="check-intro-icon" aria-hidden="true">🚦</div>
           <span class="check-intro-kicker">Dein persönlicher Finanzcheck</span>
           <h2 class="check-intro-title">Wie viel Geld lässt du gerade liegen?</h2>
-          <p class="check-intro-text">16 kurze Fragen in nur 8 Schritten – danach siehst du sofort deine persönliche Ampel-Auswertung.</p>
+          <p class="check-intro-text">16 kurze Fragen in nur 8 Schritten – je nach Antwort kommen passende Zusatzfragen dazu, zum Beispiel zum Haushaltsnetto mit Partner. Danach siehst du sofort deine persönliche Auswertung.</p>
           <ul class="check-intro-list">
             <li>⏱ ca. 60 Sekunden</li>
             <li>🔒 anonym, ohne Anmeldung</li>
@@ -126,6 +126,8 @@
             <h2 style="font-size:1.6rem;color:var(--navy);margin-top:4px;">Dein individuelles Geldhebel-Ergebnis</h2>
             <div class="potential-badge" id="potential-badge">Geschätzter ungenutzter Hebel: ca. 480 € – 960 € / Jahr</div>
           </div>
+
+          <div class="kpi-grid" id="kpi-grid" aria-label="Deine Zahlen auf einen Blick"></div>
 
           <div class="ampel-grid" id="ampel-grid"></div>
 
@@ -197,6 +199,13 @@
   </footer>
   <script>
     // 16-Schritte Finanzcheck Konfiguration
+    const COUPLE = ['Mit Partner (nicht verheiratet)', 'Verheiratet / eingetragene Partnerschaft'];
+    const isCouple = (ans) => COUPLE.includes(ans.living);
+    // Haushaltsrechnung: Paare, die (teilweise) gemeinsam wirtschaften
+    const isHousehold = (ans) => isCouple(ans) && ans.moneyMode && ans.moneyMode !== 'Jeder für sich';
+    const eur = (n) => Math.round(n).toLocaleString('de-DE') + ' €';
+    const num = (v) => (typeof v === 'number' && !Number.isNaN(v) ? v : null);
+
     const questions = [
       {
         id: 'age',
@@ -217,6 +226,17 @@
         options: ['Allein', 'Alleinerziehend', 'Mit Partner (nicht verheiratet)', 'Verheiratet / eingetragene Partnerschaft']
       },
       {
+        id: 'moneyMode',
+        extra: true,
+        stage: 1,
+        stageName: 'Etappe 1: Lebenssituation',
+        title: 'Wie organisiert ihr eure Finanzen?',
+        hint: 'Danach richten sich die nächsten Fragen: Bei gemeinsamer Kasse rechnen wir mit eurem Haushaltsnetto.',
+        type: 'single',
+        showIf: (ans) => isCouple(ans),
+        options: ['Wir wirtschaften gemeinsam', 'Teils gemeinsam, teils getrennt', 'Jeder für sich']
+      },
+      {
         id: 'children',
         stage: 1,
         stageName: 'Etappe 1: Lebenssituation',
@@ -232,7 +252,19 @@
         title: 'Wünschst du dir weitere Kinder?',
         hint: 'Hilft bei der Einschätzung flexibler Sparraten während einer möglichen Elternzeit.',
         type: 'single',
+        skipIf: (ans) => ans.age === '60 oder älter',
         options: ['Ja, in den nächsten Jahren', 'Vielleicht', 'Nein']
+      },
+      {
+        id: 'childrenSaving',
+        extra: true,
+        stage: 1,
+        stageName: 'Etappe 1: Lebenssituation',
+        title: 'Sparst du bereits für deine Kinder?',
+        hint: 'Schon kleine Beträge wachsen über 18 Jahre spürbar – und für Kinder gibt es eigene Zulagen.',
+        type: 'single',
+        showIf: (ans) => !!ans.children && ans.children !== 'Keine',
+        options: ['Ja, mit Kinderdepot oder ETF-Sparplan', 'Ja, auf Sparbuch oder Tagesgeld', 'Noch nicht']
       },
       {
         id: 'pets',
@@ -267,6 +299,29 @@
         options: ['Vollzeit', 'Teilzeit (25 Std. oder mehr)', 'Teilzeit (unter 25 Stunden)', 'Minijob', 'Anderes']
       },
       {
+        id: 'employerBenefits',
+        extra: true,
+        stage: 2,
+        stageName: 'Etappe 2: Beruf & Cashflow',
+        title: 'Welche Extras bekommst du schon von deinem Arbeitgeber?',
+        hint: 'Mehrfachauswahl möglich. Hier liegt oft Geld, das man einfach nur beantragen muss.',
+        type: 'multi',
+        exclusiveOption: ['Nichts davon', 'Weiß ich nicht'],
+        showIf: (ans) => ['Angestellt', 'In Ausbildung'].includes(ans.job),
+        options: ['Vermögenswirksame Leistungen (VL)', 'Betriebsrente mit Arbeitgeberzuschuss', 'Jobrad, Sachbezüge oder Zuschüsse', 'Nichts davon', 'Weiß ich nicht']
+      },
+      {
+        id: 'healthInsurance',
+        extra: true,
+        stage: 2,
+        stageName: 'Etappe 2: Beruf & Cashflow',
+        title: 'Wie bist du krankenversichert?',
+        hint: 'Davon hängt ab, ob der Krankenkassen-Bonus für dich ein Hebel ist.',
+        type: 'single',
+        showIf: (ans) => ['Selbstständig', 'Verbeamtet'].includes(ans.job),
+        options: ['Gesetzlich versichert', 'Privat versichert', 'Privat mit Beihilfe']
+      },
+      {
         id: 'netIncome',
         stage: 2,
         stageName: 'Etappe 2: Beruf & Cashflow',
@@ -278,23 +333,60 @@
         allowSkip: true
       },
       {
+        id: 'partnerIncome',
+        extra: true,
+        stage: 2,
+        stageName: 'Etappe 2: Beruf & Cashflow',
+        title: 'Und wie hoch ist das Netto deines Partners pro Monat?',
+        hint: 'Damit rechnen wir mit eurem gemeinsamen Haushaltsnetto. Du kannst die Angabe auch überspringen.',
+        type: 'number',
+        suffix: '€ / Monat',
+        placeholder: 'z. B. 2200',
+        allowSkip: true,
+        showIf: (ans) => isHousehold(ans),
+        liveNote: (ans) => {
+          const own = num(ans.netIncome), partner = num(ans.partnerIncome);
+          if (own === null && partner === null) return '';
+          if (own !== null && partner !== null) return `Euer Haushaltsnetto: <strong>${eur(own + partner)}</strong> im Monat (du ${eur(own)} + Partner ${eur(partner)})`;
+          return 'Trag beide Beträge ein, dann siehst du euer Haushaltsnetto.';
+        }
+      },
+      {
         id: 'expenses',
         stage: 2,
         stageName: 'Etappe 2: Beruf & Cashflow',
-        title: 'Wie hoch sind deine monatlichen Ausgaben insgesamt?',
-        hint: 'Inklusive Miete/Kredit, Fixkosten und Alltag.',
+        dynamicTitle: (ans) => isHousehold(ans)
+          ? 'Wie hoch sind eure monatlichen Ausgaben als Haushalt insgesamt?'
+          : 'Wie hoch sind deine monatlichen Ausgaben insgesamt?',
+        dynamicHint: (ans) => !isHousehold(ans)
+          ? 'Inklusive Miete/Kredit, Fixkosten und Alltag – ohne das, was du sparst.'
+          : ans.moneyMode === 'Teils gemeinsam, teils getrennt'
+            ? 'Gemeinsame Kosten plus eure persönlichen Ausgaben – ohne das, was ihr spart.'
+            : 'Inklusive Miete/Kredit, Fixkosten und Alltag – ohne das, was ihr spart.',
         type: 'number',
         suffix: '€ / Monat',
         placeholder: 'z. B. 1850',
-        allowSkip: true
+        allowSkip: true,
+        liveNote: (ans) => {
+          const own = num(ans.netIncome), exp = num(ans.expenses);
+          if (exp === null) return '';
+          const hh = isHousehold(ans);
+          const partner = num(ans.partnerIncome);
+          const net = hh ? (own !== null && partner !== null ? own + partner : null) : own;
+          if (net === null) return '';
+          const rest = net - exp;
+          return rest >= 0
+            ? `Nach den Ausgaben ${hh ? 'bleiben euch' : 'bleiben dir'} rechnerisch <strong>${eur(rest)}</strong> im Monat.`
+            : `Achtung: Die Ausgaben liegen <strong>${eur(-rest)}</strong> über ${hh ? 'eurem Haushaltsnetto' : 'deinem Netto'}.`;
+        }
       },
       {
         id: 'savingsRate',
         stage: 2,
         stageName: 'Etappe 2: Beruf & Cashflow',
-        dynamicTitle: (ans) => ['Mit Partner (nicht verheiratet)', 'Verheiratet / eingetragene Partnerschaft'].includes(ans.living)
+        dynamicTitle: (ans) => isHousehold(ans)
           ? 'Wie viel spart oder investiert ihr zusätzlich pro Monat gemeinsam?'
-          : 'Wie viel sparst oder investierst du zusätzlich pro Monat allein?',
+          : 'Wie viel sparst oder investierst du zusätzlich pro Monat?',
         hint: 'Falls aktuell 0 €, trag einfach 0 ein.',
         type: 'number',
         suffix: '€ / Monat',
@@ -320,10 +412,34 @@
         options: ['Zur Miete', 'Eigentum mit laufendem Kredit', 'Eigentum abbezahlt', 'Andere']
       },
       {
+        id: 'loanFixation',
+        extra: true,
+        stage: 2,
+        stageName: 'Etappe 2: Beruf & Cashflow',
+        title: 'Wann endet die Zinsbindung deiner Finanzierung?',
+        hint: 'Läuft sie bald aus, lohnt es sich, die Anschlussfinanzierung frühzeitig zu planen.',
+        type: 'single',
+        showIf: (ans) => ans.housing === 'Eigentum mit laufendem Kredit',
+        options: ['In weniger als 2 Jahren', 'In 2 bis 5 Jahren', 'In mehr als 5 Jahren', 'Weiß ich nicht']
+      },
+      {
+        id: 'homeWish',
+        extra: true,
+        stage: 2,
+        stageName: 'Etappe 2: Beruf & Cashflow',
+        title: 'Möchtest du irgendwann in die eigenen vier Wände?',
+        hint: 'Für Eigenkapital gibt es eigene Förderwege – und gefördertes Vorsorgegeld kann teils dafür genutzt werden.',
+        type: 'single',
+        showIf: (ans) => ans.housing === 'Zur Miete' && ans.age !== '60 oder älter',
+        options: ['Ja, in den nächsten 5 Jahren', 'Irgendwann vielleicht', 'Nein']
+      },
+      {
         id: 'emergencyFund',
         stage: 3,
         stageName: 'Etappe 3: Rücklagen & Vermögen',
-        title: 'Wie viel Geld liegt sofort verfügbar als Notgroschen bereit?',
+        dynamicTitle: (ans) => isHousehold(ans)
+          ? 'Wie viel Geld liegt bei euch sofort verfügbar als Notgroschen bereit?'
+          : 'Wie viel Geld liegt sofort verfügbar als Notgroschen bereit?',
         hint: 'Zähle hier nur Girokonto + Tagesgeld mit – nicht aber Geld, das schon für Urlaub, Steuern oder Anschaffungen verplant ist.',
         type: 'number',
         suffix: '€ verfügbar',
@@ -373,14 +489,42 @@
         ]
       },
       {
+        id: 'subsidyType',
+        extra: true,
+        stage: 4,
+        stageName: 'Etappe 4: Altersvorsorge',
+        title: 'Welche geförderte Vorsorge hast du genau?',
+        hint: 'Mehrfachauswahl möglich. Bei Riester lohnt sich ein Blick auf den Wechsel ins Altersvorsorgedepot.',
+        type: 'multi',
+        showIf: (ans) => Array.isArray(ans.retirement) && ans.retirement.includes('Riester, Rürup oder Altersvorsorgedepot'),
+        options: ['Riester-Rente', 'Rürup-Rente (Basisrente)', 'Altersvorsorgedepot']
+      },
+      {
         id: 'pensionInfo',
         stage: 4,
         stageName: 'Etappe 4: Altersvorsorge',
-        title: 'Weißt du, wie hoch deine Rente heute voraussichtlich wäre?',
-        hint: 'Gemeint ist der Betrag aus deiner jährlichen Renteninformation.',
+        dynamicTitle: (ans) => ans.job === 'Verbeamtet'
+          ? 'Weißt du, wie hoch deine Pension heute voraussichtlich wäre?'
+          : 'Weißt du, wie hoch deine Rente heute voraussichtlich wäre?',
+        dynamicHint: (ans) => ans.job === 'Verbeamtet'
+          ? 'Gemeint ist der Betrag aus deiner Versorgungsauskunft.'
+          : 'Gemeint ist der Betrag aus deiner jährlichen Renteninformation.',
         type: 'single',
         skipIf: (ans) => ans.job === 'In Rente / Pension',
         options: ['Ja, ich kenne meine Renteninformation', 'So grob', 'Nein']
+      },
+      {
+        id: 'pensionAmount',
+        extra: true,
+        stage: 4,
+        stageName: 'Etappe 4: Altersvorsorge',
+        title: 'Welchen Betrag nennt sie ungefähr – brutto pro Monat?',
+        hint: 'Bei der gesetzlichen Rente ist das die „Höhe Ihrer künftigen Regelaltersrente“. Damit schätzen wir deine Lücke.',
+        type: 'number',
+        suffix: '€ brutto / Monat',
+        placeholder: 'z. B. 1400',
+        allowSkip: true,
+        showIf: (ans) => ['Ja, ich kenne meine Renteninformation', 'So grob'].includes(ans.pensionInfo) && ans.job !== 'In Rente / Pension'
       }
     ];
 
@@ -407,28 +551,38 @@
       housing: { 'Zur Miete': 'Zur Miete', 'Eigentum mit laufendem Kredit': 'Wohneigentum mit laufender Finanzierung', 'Eigentum abbezahlt': 'Wohneigentum (schuldenfrei)', 'Andere': 'Sonstige Wohnform' },
       assets: { 'Depot (Aktien, ETFs und Fonds)': 'Wertpapierdepot (Aktien, ETFs, Fonds)', 'Anteile an Unternehmen (nicht börsennotiert)': 'Unternehmensbeteiligungen (nicht börsennotiert)', 'Rente oder Lebensversicherung': 'Renten- oder Lebensversicherung', 'Gold, Silber oder andere Edelmetalle': 'Edelmetalle (z. B. Gold, Silber)', 'Krypto': 'Kryptowerte', 'Bisher nichts davon': 'Keine der genannten Anlagen' },
       retirement: { 'Gesetzliche Rente': 'Gesetzliche Rentenversicherung', 'Pension': 'Beamtenversorgung (Pension)', 'Riester, Rürup oder Altersvorsorgedepot': 'Riester-/Rürup-Rente oder Altersvorsorgedepot', 'Eigenes Depot fürs Alter': 'Eigenes Wertpapierdepot für den Ruhestand', 'Weiß ich nicht genau': 'Kann ich nicht genau sagen' },
-      pensionInfo: { 'Ja, ich kenne meine Renteninformation': 'Ja, meine Renteninformation liegt mir vor', 'So grob': 'Ungefähr', 'Nein': 'Nein, noch nicht' }
+      pensionInfo: { 'Ja, ich kenne meine Renteninformation': 'Ja, ich kenne den Betrag', 'So grob': 'Ungefähr', 'Nein': 'Nein, noch nicht' },
+      moneyMode: { 'Wir wirtschaften gemeinsam': 'Gemeinsame Kasse – wir rechnen als Haushalt', 'Teils gemeinsam, teils getrennt': 'Teils gemeinsam, teils getrennt', 'Jeder für sich': 'Getrennte Kassen – jeder rechnet für sich' },
+      healthInsurance: { 'Gesetzlich versichert': 'Gesetzlich (GKV)', 'Privat versichert': 'Privat (PKV)', 'Privat mit Beihilfe': 'Privat mit Beihilfe' },
+      loanFixation: { 'Weiß ich nicht': 'Kann ich nicht genau sagen' },
+      employerBenefits: { 'Weiß ich nicht': 'Kann ich nicht genau sagen' }
     };
     const optLabel = (qid, opt) => (OPTION_LABELS[qid] && OPTION_LABELS[qid][opt]) || opt;
 
-    // Je Schritt werden zwei thematisch passende Fragen gemeinsam angezeigt (16 Fragen in 8 Schritten)
+    // Je Schritt werden zwei thematisch passende Fragen gemeinsam angezeigt (16 Fragen in 8 Schritten).
+    // Zusatzfragen erscheinen nur, wenn sie zur Situation passen – direkt im selben Schritt.
     const PAGES = [
-      ['age', 'living'],
-      ['children', 'childrenWish'],
-      ['pets', 'housing'],
-      ['job', 'workHours'],
-      ['netIncome', 'expenses'],
+      ['age', 'living', 'moneyMode'],
+      ['children', 'childrenWish', 'childrenSaving'],
+      ['pets', 'housing', 'loanFixation', 'homeWish'],
+      ['job', 'workHours', 'employerBenefits', 'healthInsurance'],
+      ['netIncome', 'partnerIncome', 'expenses'],
       ['savingsRate', 'tracking'],
       ['emergencyFund', 'assets'],
-      ['retirement', 'pensionInfo']
+      ['retirement', 'subsidyType', 'pensionInfo', 'pensionAmount']
     ];
     const qById = Object.fromEntries(questions.map(q => [q.id, q]));
 
+    const isActive = (q) => (!q.skipIf || !q.skipIf(answers)) && (!q.showIf || q.showIf(answers));
     function getActiveQuestions() {
-      return questions.filter(q => !q.skipIf || !q.skipIf(answers));
+      return PAGES.flat().map(id => qById[id]).filter(q => q && isActive(q));
     }
     function pageQuestions(p) {
-      return PAGES[p].map(id => qById[id]).filter(q => q && (!q.skipIf || !q.skipIf(answers)));
+      return PAGES[p].map(id => qById[id]).filter(q => q && isActive(q));
+    }
+    // Antworten auf Fragen, die durch eine geänderte Antwort weggefallen sind, nicht mehr werten
+    function pruneAnswers() {
+      questions.forEach(q => { if (!isActive(q)) delete answers[q.id]; });
     }
     function activePages() {
       return PAGES.map((_, i) => i).filter(i => pageQuestions(i).length > 0);
@@ -474,11 +628,13 @@
         const block = document.createElement('div');
         block.className = 'q-block';
         block.dataset.qid = q.id;
+        const all = getActiveQuestions();
         block.innerHTML = `
-          <div class="q-num">Frage ${questions.indexOf(q) + 1} von ${questions.length}</div>
+          <div class="q-num">${q.extra ? '<span class="q-extra">Passend zu deiner Antwort</span> · ' : ''}Frage ${all.indexOf(q) + 1} von ${all.length}</div>
           <h2 class="question-title">${q.dynamicTitle ? q.dynamicTitle(answers) : q.title}</h2>
-          <p class="question-hint">${q.hint}</p>
+          <p class="question-hint">${q.dynamicHint ? q.dynamicHint(answers) : q.hint}</p>
           <div class="error-msg">Bitte beantworte diese Frage.</div>`;
+        if (q.extra) block.classList.add('q-block--extra');
 
         if (q.type === 'single' || q.type === 'multi') {
           const currentArr = Array.isArray(answers[q.id]) ? answers[q.id] : [];
@@ -495,13 +651,15 @@
                 answers[q.id] = opt;
               } else {
                 let next = [...currentArr];
-                if (opt === q.exclusiveOption) next = isSel ? [] : [opt];
+                const excl = [].concat(q.exclusiveOption || []);
+                if (excl.includes(opt)) next = isSel ? [] : [opt];
                 else {
-                  next = next.filter(i => i !== q.exclusiveOption);
+                  next = next.filter(i => !excl.includes(i));
                   next = isSel ? next.filter(i => i !== opt) : [...next, opt];
                 }
                 answers[q.id] = next;
               }
+              pruneAnswers();
               const y = window.scrollY;
               renderQuestion();
               window.scrollTo(0, y);
@@ -527,6 +685,7 @@
           input.addEventListener('input', () => {
             answers[q.id] = input.value.trim() === '' ? undefined : Number(input.value);
             block.classList.remove('has-error');
+            updateLiveNotes();
           });
           input.addEventListener('keydown', e => { if (e.key === 'Enter') btnNext.click(); });
           if (q.allowSkip) {
@@ -534,12 +693,28 @@
             skip.type = 'button';
             skip.className = 'skip-link' + (answers[q.id] === 'Keine Angabe' ? ' is-active' : '');
             skip.textContent = answers[q.id] === 'Keine Angabe' ? '✓ Keine Angabe – zum Ändern einfach einen Betrag eintragen' : 'Keine Angabe';
-            skip.onclick = () => { answers[q.id] = 'Keine Angabe'; input.value = ''; renderQuestion(); };
+            skip.onclick = () => { answers[q.id] = 'Keine Angabe'; input.value = ''; pruneAnswers(); renderQuestion(); };
             wrap.appendChild(skip);
           }
           block.appendChild(wrap);
         }
+        if (q.liveNote) {
+          const note = document.createElement('p');
+          note.className = 'q-live';
+          note.dataset.qid = q.id;
+          block.appendChild(note);
+        }
         inputArea.appendChild(block);
+      });
+      updateLiveNotes();
+    }
+
+    // Live-Hinweise unter Zahlenfeldern (z. B. Haushaltsnetto) sofort aktualisieren
+    function updateLiveNotes() {
+      inputArea.querySelectorAll('.q-live').forEach(el => {
+        const html = qById[el.dataset.qid].liveNote(answers);
+        el.innerHTML = html;
+        el.style.display = html ? '' : 'none';
       });
     }
 
@@ -579,41 +754,96 @@
       const resBox = document.getElementById('result-container');
       resBox.style.display = 'block';
 
-      const income = typeof answers.netIncome === 'number' ? answers.netIncome : 2500;
-      const expenses = typeof answers.expenses === 'number' ? answers.expenses : Math.round(income * 0.72);
-      const emergency = typeof answers.emergencyFund === 'number' ? answers.emergencyFund : 0;
-      const targetEmergency = expenses * 3;
+      // --- Kennzahlen -------------------------------------------------------
+      const household = isHousehold(answers);
+      const ownNet = num(answers.netIncome);
+      const partnerNet = household ? num(answers.partnerIncome) : null;
+      // Bei Haushaltsrechnung nur dann mit Haushaltsnetto rechnen, wenn beide Beträge bekannt sind
+      const net = household ? (ownNet !== null && partnerNet !== null ? ownNet + partnerNet : null) : ownNet;
+      const expensesKnown = num(answers.expenses);
+      const savings = num(answers.savingsRate) || 0;
+      const emergency = num(answers.emergencyFund) || 0;
+      const isSelf = answers.job === 'Selbstständig';
+      const isRetired = answers.job === 'In Rente / Pension';
+      const isEmployee = ['Angestellt', 'In Ausbildung'].includes(answers.job);
+      const benefits = Array.isArray(answers.employerBenefits) ? answers.employerBenefits : [];
+      const hasVL = benefits.includes('Vermögenswirksame Leistungen (VL)');
+      const hasBavZuschuss = benefits.includes('Betriebsrente mit Arbeitgeberzuschuss');
+      const isGKV = !['Privat versichert', 'Privat mit Beihilfe'].includes(answers.healthInsurance);
+      const kids = { '1': 1, '2': 2, '3 oder mehr': 3 }[answers.children] || 0;
+      const wir = household; // Ansprache „ihr/euch“ statt „du/dir“
 
-      // 1. Ampel: Cashflow & Notgroschen
-      let cashStatus = 'yellow', cashLabel = 'Genauer hinschauen';
-      let cashText = `Dein Notgroschen liegt bei ${emergency.toLocaleString('de-DE')} €. Richtwert für deine Ausgaben sind ca. ${targetEmergency.toLocaleString('de-DE')} € (3 Monatsausgaben).`;
-      if (emergency >= targetEmergency && answers.tracking === 'Sehr genau, ich tracke sie') {
-        cashStatus = 'green'; cashLabel = 'Gut aufgestellt';
-        cashText = `Starke Basis: Mit ${emergency.toLocaleString('de-DE')} € Puffer bist du liquide abgesichert und kannst Überschüsse gezielt investieren.`;
-      } else if (emergency < expenses * 1.5 || answers.tracking === 'Ehrlich gesagt kaum') {
-        cashStatus = 'red'; cashLabel = 'Handlungsbedarf';
-        cashText = `Dein sofort verfügbarer Puffer (${emergency.toLocaleString('de-DE')} €) ist knapp. Ein separates Tagesgeldkonto & Fixkosten-Check schaffen sofort Luft.`;
+      // Ausgaben: ohne Angabe grob schätzen (und das offen sagen)
+      const expenses = expensesKnown !== null ? expensesKnown : (net !== null ? Math.round(net * 0.72) : null);
+      const expensesEstimated = expensesKnown === null && expenses !== null;
+      const free = net !== null && expenses !== null ? net - expenses - savings : null;
+      const savingsQuote = net ? savings / net : null;
+      const targetMonths = isSelf ? 6 : 3;
+      const targetEmergency = expenses !== null ? expenses * targetMonths : null;
+      const bufferMonths = expenses ? emergency / expenses : null;
+
+      // --- 1. Ampel: Cashflow & Notgroschen ---------------------------------
+      let cashStatus = 'yellow', cashLabel = 'Genauer hinschauen', cashText;
+      if (expenses === null) {
+        cashText = `${wir ? 'Euer' : 'Dein'} Notgroschen liegt bei ${eur(emergency)}. Ohne Angaben zu Netto und Ausgaben können wir nicht prüfen, wie lange er reicht – als Richtwert gelten ${targetMonths} Monatsausgaben.`;
+      } else {
+        const monthsTxt = bufferMonths !== null ? bufferMonths.toLocaleString('de-DE', { maximumFractionDigits: 1 }) : '0';
+        cashText = `${wir ? 'Euer' : 'Dein'} Notgroschen von ${eur(emergency)} reicht für etwa ${monthsTxt} Monate. Richtwert${isSelf ? ' für Selbstständige' : ''}: ${targetMonths} Monatsausgaben, also ca. ${eur(targetEmergency)}${expensesEstimated ? ' (Ausgaben geschätzt)' : ''}.`;
+        if (free !== null && free < 0) {
+          cashStatus = 'red'; cashLabel = 'Handlungsbedarf';
+          cashText = `Ausgaben und Sparrate liegen zusammen ${eur(-free)} über ${wir ? 'eurem Haushaltsnetto' : 'deinem Netto'}. ${wir ? 'Prüft' : 'Prüf'} zuerst Fixkosten und Abos, damit kein Minus entsteht. ` + cashText;
+        } else if (bufferMonths >= targetMonths && answers.tracking !== 'Ehrlich gesagt kaum') {
+          cashStatus = 'green'; cashLabel = 'Gut aufgestellt';
+          cashText = `Starke Basis: ${wir ? 'Euer' : 'Dein'} Puffer von ${eur(emergency)} deckt rund ${monthsTxt} Monatsausgaben. Überschüsse ${wir ? 'könnt ihr' : 'kannst du'} gezielt investieren.`;
+        } else if (bufferMonths < 1.5 || answers.tracking === 'Ehrlich gesagt kaum') {
+          cashStatus = 'red'; cashLabel = 'Handlungsbedarf';
+          cashText += ' Ein separates Tagesgeldkonto und ein Fixkosten-Check schaffen schnell Luft.';
+        }
       }
 
-      // 2. Ampel: Kassen- & Netto-Hebel
-      const isEmployee = ['Angestellt', 'In Ausbildung'].includes(answers.job);
-      const kassenStatus = 'yellow';
-      const kassenLabel = 'Sofort-Hebel prüfen';
-      const kassenText = isEmployee
-        ? 'Als Arbeitnehmer/Azubi kannst du dir oft bis zu 300 € Krankenkassen-Bonus + Zusatzbeitrags-Ersparnis sowie bis zu 480 € VL/Jahr vom Arbeitgeber sichern.'
-        : 'Prüfe über Kassenkompass.de deinen GKV-Zusatzbeitrag & Bonusprogramm (bis zu 300 €/Jahr) – das Geld lässt sich direkt in deine Vorsorge umleiten.';
+      // --- 2. Ampel: Kassen- & Netto-Hebel ----------------------------------
+      let kassenStatus = 'yellow', kassenLabel = 'Sofort-Hebel prüfen', kassenText;
+      if (!isGKV) {
+        kassenLabel = 'Tarif prüfen';
+        kassenText = 'Mit privater Krankenversicherung greift der Kassen-Bonus nicht. Hebel sind hier Beitragsrückerstattung und ein Tarifwechsel innerhalb deiner Versicherung (§ 204 VVG).';
+      } else {
+        const parts = ['Viele gesetzliche Kassen zahlen bis zu 300 € Bonus im Jahr – und der Zusatzbeitrag unterscheidet sich je Kasse deutlich.'];
+        if (isEmployee && !hasVL) parts.push('Dazu kommen bis zu 480 € VL im Jahr, falls dein Arbeitgeber sie zahlt.');
+        if (isEmployee && hasVL) parts.push('VL bekommst du schon – sehr gut.');
+        kassenText = parts.join(' ');
+      }
+      if (answers.living === 'Alleinerziehend') kassenText += ' Als Alleinerziehende/r steht dir zusätzlich der Entlastungsbetrag in der Steuer zu.';
 
-      // 3. Ampel: Altersvorsorge & Rente
+      // --- 3. Ampel: Altersvorsorge & Rente ---------------------------------
       const retArr = answers.retirement || [];
+      const subsidy = Array.isArray(answers.subsidyType) ? answers.subsidyType : [];
       const hasPrivate = retArr.some(r => ['Riester, Rürup oder Altersvorsorgedepot', 'Betriebliche Altersvorsorge', 'Private Rentenversicherung', 'Eigenes Depot fürs Alter', 'Vermietete Immobilie'].includes(r));
+      const hasAVD = subsidy.includes('Altersvorsorgedepot');
       let retStatus = 'red', retLabel = 'Hohes Förderpotenzial';
       let retText = 'Aktuell verlässt du dich stark auf die Basis-Versorgung. Mit staatlichen Zulagen und dem Zinseszins-Hebel schließt du deine Rentenlücke deutlich leichter.';
-      if (hasPrivate && answers.pensionInfo === 'Ja, ich kenne meine Renteninformation') {
+      if (isRetired) {
+        retStatus = 'yellow'; retLabel = 'Ruhestand gestalten';
+        retText = 'Du bist bereits im Ruhestand. Jetzt zählt, dass dein Geld planbar reicht: Entnahmeplan, Puffer für größere Ausgaben und günstige Anlage des Vermögens.';
+      } else if (hasPrivate && answers.pensionInfo === 'Ja, ich kenne meine Renteninformation') {
         retStatus = 'green'; retLabel = 'Gute Struktur';
         retText = 'Du sorgst bereits aktiv vor und kennst deine Renteninfo. Ein kurzer Check prüft, ob du alle Zulagen & Steuervorteile voll ausschöpfst.';
       } else if (hasPrivate) {
         retStatus = 'yellow'; retLabel = 'Optimierung prüfen';
         retText = 'Du hast erste Vorsorge-Bausteine gestartet – prüfe, ob deine Netto-Rentenlücke (nach Steuern & Inflation) wirklich gedeckt ist.';
+      } else if (answers.job === 'Verbeamtet' || retArr.includes('Pension')) {
+        retStatus = 'yellow'; retLabel = 'Versorgungslücke prüfen';
+        retText = 'Die Pension ist eine solide Basis, deckt aber meist nicht das volle Netto ab. Ein zusätzlicher Baustein schließt die Lücke – auch Beamte bekommen die Zulagen fürs Altersvorsorgedepot.';
+      }
+      // Konkrete Lücke aus der Renteninformation (grob: netto ≈ 85 % von brutto, ohne Inflation)
+      const pensionGross = num(answers.pensionAmount);
+      let pensionGap = null;
+      if (!isRetired && pensionGross !== null && ownNet !== null) {
+        const pensionNet = Math.round(pensionGross * 0.85);
+        pensionGap = ownNet - pensionNet;
+        retText += pensionGap > 0
+          ? ` Laut deiner Angabe erhältst du ca. ${eur(pensionGross)} brutto, also grob ${eur(pensionNet)} netto. Gegenüber deinem heutigen Netto fehlen damit ca. ${eur(pensionGap)} im Monat – vor Inflation.`
+          : ` Laut deiner Angabe (ca. ${eur(pensionGross)} brutto, grob ${eur(pensionNet)} netto) deckt die Rente dein heutiges Netto weitgehend – Inflation ist dabei noch nicht berücksichtigt.`;
+        if (pensionGap > 0 && retStatus === 'green') { retStatus = 'yellow'; retLabel = 'Lücke prüfen'; }
       }
 
       document.getElementById('ampel-grid').innerHTML = `
@@ -634,21 +864,55 @@
         </div>
       `;
 
-      // Individuelle Insights
+      // --- Zahlen auf einen Blick -------------------------------------------
+      const kpis = [];
+      if (household && net !== null) kpis.push(['Haushaltsnetto', eur(net), `du ${eur(ownNet)} + Partner ${eur(partnerNet)}`]);
+      else if (ownNet !== null) kpis.push([household ? 'Dein Netto' : 'Netto', eur(ownNet), household ? 'Partner-Netto fehlt für die Haushaltsrechnung' : 'pro Monat']);
+      if (expenses !== null) kpis.push([wir ? 'Haushaltsausgaben' : 'Ausgaben', eur(expenses), expensesEstimated ? 'geschätzt (72 % vom Netto)' : 'pro Monat']);
+      if (free !== null) kpis.push(['Frei verfügbar', (free < 0 ? '-' : '') + eur(Math.abs(free)), 'nach Ausgaben & Sparrate']);
+      if (savingsQuote !== null) kpis.push(['Sparquote', Math.round(savingsQuote * 100) + ' %', `${eur(savings)} im Monat`]);
+      if (bufferMonths !== null) kpis.push(['Notgroschen reicht', bufferMonths.toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' Monate', `Ziel: ${targetMonths} Monate`]);
+      if (pensionGap !== null && pensionGap > 0) kpis.push(['Geschätzte Rentenlücke', eur(pensionGap), 'pro Monat, vor Inflation']);
+      const kpiEl = document.getElementById('kpi-grid');
+      kpiEl.innerHTML = kpis.map(([l, v, s]) => `<div class="kpi"><span class="kpi-label">${l}</span><strong class="kpi-val">${v}</strong><span class="kpi-sub">${s}</span></div>`).join('');
+      kpiEl.style.display = kpis.length ? '' : 'none';
+
+      // --- Individuelle Erkenntnisse ----------------------------------------
       const insights = [];
-      insights.push('Bis zu 300 € Krankenkassen-Bonus pro Jahr + Zusatzbeitrags-Check über Kassenkompass.de nutzbar.');
-      if (isEmployee) insights.push('Prüfe deinen Anspruch auf Vermögenswirksame Leistungen (bis zu 40 € / Monat vom Arbeitgeber).');
-      if (answers.children && answers.children !== 'Keine') insights.push(`Mit ${answers.children} Kind(ern) im Haushalt stehen dir erhöhte staatliche Kinderzulagen in der Altersvorsorge zu.`);
+      if (isGKV) insights.push('Bis zu 300 € Krankenkassen-Bonus pro Jahr + Zusatzbeitrags-Check über Kassenkompass.de nutzbar.');
+      if (isEmployee && !hasVL) insights.push('Frag deinen Arbeitgeber nach Vermögenswirksamen Leistungen (bis zu 40 € / Monat zusätzlich).');
+      if (isEmployee && !hasBavZuschuss && answers.job === 'Angestellt') insights.push('Bei einer Betriebsrente aus Entgeltumwandlung muss der Arbeitgeber meist mindestens 15 % dazugeben – das lohnt sich zu prüfen.');
+      if (kids > 0 && !isRetired) insights.push(`Mit ${kids === 1 ? 'einem Kind' : (answers.children === '3 oder mehr' ? '3 oder mehr Kindern' : kids + ' Kindern')} gibt es im Altersvorsorgedepot bis zu 300 € Kinderzulage pro Kind und Jahr – solange Kindergeld bezogen wird.`);
+      if (answers.childrenSaving === 'Noch nicht') insights.push('Schon 25 € im Monat in einem Kinder-Sparplan können bis zum 18. Geburtstag auf rund 9.700 € wachsen (bei angenommenen 6 % Rendite pro Jahr).');
+      if (answers.childrenSaving === 'Ja, auf Sparbuch oder Tagesgeld') insights.push('Für Kinder-Sparziele mit 10+ Jahren Laufzeit bringt ein breit gestreuter ETF-Sparplan meist deutlich mehr als Sparbuch oder Tagesgeld.');
       if (answers.workHours && answers.workHours.startsWith('Teilzeit')) insights.push('Durch Teilzeit entsteht oft eine unbemerkte Rentenlücke – staatliche Zulagen wirken hier überproportional stark.');
       if (answers.living === 'Mit Partner (nicht verheiratet)') insights.push('Unverheiratete Paare sollten gegenseitige Vorsorgevollmachten & Hinterbliebenen-Regelungen prüfen.');
+      if (answers.living === 'Verheiratet / eingetragene Partnerschaft' && ownNet !== null && partnerNet !== null) {
+        const hi = Math.max(ownNet, partnerNet), lo = Math.min(ownNet, partnerNet);
+        if (hi > lo * 1.5) insights.push('Eure Einkommen liegen deutlich auseinander: Die Steuerklassen-Kombination (III/V oder IV mit Faktor) beeinflusst euer monatliches Netto – und bei Kinderwunsch auch das Elterngeld.');
+      }
+      if (isCouple(answers) && !isRetired) insights.push('Auch dein Partner kann eigene Zulagen im Altersvorsorgedepot bekommen – als Paar verdoppelt sich der Förder-Hebel.');
       if (answers.pets === 'Ja') insights.push('Haustiere im Haushalt: Tierarzt-Rücklagen und ggf. Tierhalterhaftpflicht im Budget einplanen.');
-      if (answers.housing === 'Eigentum mit laufendem Kredit') insights.push('Laufender Immobilienkredit: Zinsbindung, Anschlussfinanzierung und Kreditabsicherung regelmäßig checken.');
+      if (answers.loanFixation === 'In weniger als 2 Jahren') insights.push('Deine Zinsbindung endet bald: Ein Forward-Darlehen oder früher Konditionsvergleich für die Anschlussfinanzierung kann sich jetzt lohnen.');
+      else if (answers.housing === 'Eigentum mit laufendem Kredit') insights.push('Laufender Immobilienkredit: Zinsbindung, Anschlussfinanzierung und Kreditabsicherung regelmäßig checken.');
+      if (answers.homeWish === 'Ja, in den nächsten 5 Jahren') insights.push('Wohneigentum geplant: Eigenkapital gezielt aufbauen – Wohnungsbauprämie und Arbeitnehmer-Sparzulage können dabei helfen.');
+      if (subsidy.includes('Riester-Rente')) insights.push('Alter Riester-Vertrag: Kosten prüfen und klären, ob eine Übertragung ins neue Altersvorsorgedepot sinnvoll ist.');
+      if (isSelf && !hasPrivate) insights.push('Als Selbstständige/r baust du kaum gesetzliche Rente auf – eine eigene, flexible Vorsorge ist hier besonders wichtig.');
 
       const listEl = document.getElementById('insight-list');
       listEl.innerHTML = insights.map(i => `<li>${i}</li>`).join('');
 
-      // Potenzial-Badge
-      const maxPot = isEmployee ? 'ca. 680 € – 1.150 € / Jahr' : 'ca. 350 € – 780 € / Jahr';
+      // --- Potenzial: Summe der Hebel, die zu den Antworten passen ----------
+      let lo = 0, hi = 0;
+      if (isGKV) { lo += 100; hi += 300; }
+      if (isEmployee && !hasVL) { lo += 80; hi += 480; }
+      if (!isRetired && !hasAVD) {
+        lo += 180; hi += 540;                    // Grundzulage AVD
+        lo += kids * 150; hi += kids * 300;      // Kinderzulage
+        if (isCouple(answers)) { lo += 180; hi += 540; } // Zulage für den Partner
+      }
+      const round = (n) => Math.round(n / 10) * 10;
+      const maxPot = hi > 0 ? `ca. ${eur(round(lo))} – ${eur(round(hi))} / Jahr` : 'individuell im Gespräch prüfen';
       document.getElementById('potential-badge').textContent = `Geschätzter ungenutzter Geldhebel: ${maxPot}`;
 
       // Lokal speichern für danke.html Übergabe
@@ -663,7 +927,8 @@
             { title: 'Altersvorsorge & Rente', status: retStatus, label: retLabel, text: retText }
           ],
           insights,
-          meta: { isEmployee, hasPrivate, targetEmergency, createdAt: new Date().toISOString() }
+          kpis: kpis.map(([label, value, sub]) => ({ label, value, sub })),
+          meta: { isEmployee, hasPrivate, hasVL, isGKV, isRetired, isSelf, household, targetEmergency, targetMonths, pensionGap, createdAt: new Date().toISOString() }
         }));
       } catch (e) {}
     }

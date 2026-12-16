@@ -50,7 +50,10 @@
     const labels = {
       age: 'Alter', living: 'Lebenssituation', children: 'Kinder', job: 'Beruf', workHours: 'Arbeitszeit',
       netIncome: 'Netto/Monat', expenses: 'Ausgaben/Monat', savingsRate: 'Sparrate', tracking: 'Ausgaben-Überblick',
-      housing: 'Wohnen', emergencyFund: 'Notgroschen', assets: 'Vermögen', retirement: 'Altersvorsorge', pensionInfo: 'Renteninfo'
+      housing: 'Wohnen', emergencyFund: 'Notgroschen', assets: 'Vermögen', retirement: 'Altersvorsorge', pensionInfo: 'Renteninfo',
+      moneyMode: 'Finanzen als Paar', partnerIncome: 'Netto Partner/Monat', childrenSaving: 'Sparen für Kinder',
+      employerBenefits: 'Arbeitgeber-Extras', healthInsurance: 'Krankenversicherung', loanFixation: 'Ende Zinsbindung',
+      homeWish: 'Wunsch Eigenheim', subsidyType: 'Geförderte Vorsorge', pensionAmount: 'Rente laut Info (brutto)'
     };
     Object.keys(labels).forEach((k) => {
       if (a[k] == null || a[k] === '') return;

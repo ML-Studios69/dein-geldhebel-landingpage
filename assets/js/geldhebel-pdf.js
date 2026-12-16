@@ -49,36 +49,59 @@
     const cashStatus = ampel[0] ? ampel[0].status : 'yellow';
 
     const now = [];
-    now.push({ t: 'Kassen-Bonus einreichen', d: 'Bonusprogramm deiner Krankenkasse prüfen und Nachweise (Zahnvorsorge, Check-ups, Sport, Impfungen) einreichen – oft 100 bis 300 € im Jahr.' });
-    now.push({ t: 'Zusatzbeitrag vergleichen', d: 'Über Kassenkompass.de prüfen, ob eine andere Kasse weniger Zusatzbeitrag oder mehr Bonus bietet.' });
-    if (!hasCheck || meta.isEmployee) {
+    if (meta.isGKV !== false) {
+      now.push({ t: 'Kassen-Bonus einreichen', d: 'Bonusprogramm deiner Krankenkasse prüfen und Nachweise (Zahnvorsorge, Check-ups, Sport, Impfungen) einreichen – oft 100 bis 300 € im Jahr.' });
+      now.push({ t: 'Zusatzbeitrag vergleichen', d: 'Über Kassenkompass.de prüfen, ob eine andere Kasse weniger Zusatzbeitrag oder mehr Bonus bietet.' });
+    } else {
+      now.push({ t: 'PKV-Tarif prüfen', d: 'Beitragsrückerstattung nutzen und prüfen, ob ein Tarifwechsel innerhalb deiner Versicherung (§ 204 VVG) Beitrag spart.' });
+    }
+    if (!hasCheck || (meta.isEmployee && !meta.hasVL)) {
       now.push({ t: 'Vermögenswirksame Leistungen erfragen', d: 'Bei deinem Arbeitgeber bzw. in deinem Tarifvertrag nachfragen: bis zu 40 € im Monat zusätzlich.' });
     }
     if (!hasCheck || cashStatus !== 'green') {
       const target = meta.targetEmergency ? ` (Richtwert für dich: ca. ${eur(meta.targetEmergency)})` : '';
-      now.push({ t: 'Notgroschen auf eigenes Tagesgeldkonto', d: `Ziel: drei Monatsausgaben als Puffer${target}, getrennt vom Girokonto.` });
+      const months = meta.targetMonths === 6 ? 'sechs' : 'drei';
+      now.push({ t: 'Notgroschen auf eigenes Tagesgeldkonto', d: `Ziel: ${months} Monatsausgaben als Puffer${target}, getrennt vom Girokonto.` });
     }
     if (!hasCheck || a.tracking !== 'Sehr genau, ich tracke sie') {
       now.push({ t: 'Einen Monat Ausgaben notieren', d: 'Fixkosten und Abos auflisten, Unnötiges kündigen – das schafft Luft für deine Sparrate.' });
     }
 
+    if (a.loanFixation === 'In weniger als 2 Jahren') {
+      now.push({ t: 'Anschlussfinanzierung angehen', d: 'Deine Zinsbindung endet bald: Angebote vergleichen und ein Forward-Darlehen prüfen.' });
+    }
+
     const later = [];
-    if (!hasCheck || a.pensionInfo !== 'Ja, ich kenne meine Renteninformation') {
+    if (!meta.isRetired && (!hasCheck || a.pensionInfo !== 'Ja, ich kenne meine Renteninformation')) {
       later.push({ t: 'Renteninformation heraussuchen', d: 'Die jährliche Post der Deutschen Rentenversicherung zeigt deine voraussichtliche Rente. Ohne sie ist die Rentenlücke nur geschätzt.' });
     }
-    later.push({ t: 'Rentenlücke berechnen', d: `Mit dem Rentenlücken-Rechner auf ${SITE.replace('https://', '')} – inklusive 2 % Inflation pro Jahr.` });
+    if (!meta.isRetired) {
+      const gap = meta.pensionGap > 0 ? ` Deine grobe Lücke laut Check: ca. ${eur(meta.pensionGap)} im Monat vor Inflation.` : '';
+      later.push({ t: 'Rentenlücke berechnen', d: `Mit dem Rentenlücken-Rechner auf ${SITE.replace('https://', '')} – inklusive 2 % Inflation pro Jahr.${gap}` });
+    }
     let avd = 'Ab 2027 gibt es 50 % Zulage auf die ersten 30 € im Monat und 25 % bis 150 € im Monat (max. 540 € im Jahr).';
     if (a.children && a.children !== 'Keine') avd += ' Dazu bis zu 300 € Kinderzulage pro Kind und Jahr.';
     if (a.age === 'Unter 30') avd += ' Unter 25 gibt es einmalig 200 € Starterbonus.';
-    later.push({ t: 'Altersvorsorgedepot einplanen', d: avd });
-    if (retArr.includes('Riester, Rürup oder Altersvorsorgedepot')) {
+    if (meta.household || a.living === 'Mit Partner (nicht verheiratet)' || a.living === 'Verheiratet / eingetragene Partnerschaft') avd += ' Auch dein Partner kann eigene Zulagen bekommen.';
+    const subsidy = Array.isArray(a.subsidyType) ? a.subsidyType : null;
+    if (!meta.isRetired && !(subsidy && subsidy.includes('Altersvorsorgedepot'))) later.push({ t: 'Altersvorsorgedepot einplanen', d: avd });
+    if (subsidy ? subsidy.includes('Riester-Rente') : retArr.includes('Riester, Rürup oder Altersvorsorgedepot')) {
       later.push({ t: 'Bestehenden Riester-Vertrag prüfen', d: 'Kosten und Rendite ansehen und prüfen lassen, ob eine Übertragung ins Altersvorsorgedepot sinnvoll ist.' });
     }
     if (meta.hasPrivate) {
       later.push({ t: 'Bestehende Verträge auf Kosten prüfen', d: 'Effektivkosten, Garantien und Fondsauswahl deiner Vorsorgeverträge vergleichen.' });
     }
-    if (a.housing === 'Eigentum mit laufendem Kredit') {
+    if (a.childrenSaving === 'Noch nicht' || a.childrenSaving === 'Ja, auf Sparbuch oder Tagesgeld') {
+      later.push({ t: 'Für die Kinder sparen', d: 'Einen breit gestreuten ETF-Sparplan für die Kinder prüfen – schon 25 € im Monat machen über 18 Jahre einen spürbaren Unterschied.' });
+    }
+    if (a.homeWish === 'Ja, in den nächsten 5 Jahren') {
+      later.push({ t: 'Eigenkapital fürs Eigenheim aufbauen', d: 'Sparziel und Zeitplan festlegen, Wohnungsbauprämie und Arbeitnehmer-Sparzulage prüfen.' });
+    }
+    if (a.housing === 'Eigentum mit laufendem Kredit' && a.loanFixation !== 'In weniger als 2 Jahren') {
       later.push({ t: 'Immobilienkredit checken', d: 'Ende der Zinsbindung, Anschlussfinanzierung und Absicherung des Kredits im Blick behalten.' });
+    }
+    if (a.living === 'Verheiratet / eingetragene Partnerschaft' && typeof a.partnerIncome === 'number') {
+      later.push({ t: 'Steuerklassen prüfen', d: 'Die Kombination der Steuerklassen beeinflusst euer monatliches Netto – und bei Kinderwunsch auch das Elterngeld.' });
     }
     if (a.living === 'Mit Partner (nicht verheiratet)') {
       later.push({ t: 'Gegenseitig absichern', d: 'Vorsorgevollmacht und Regelungen für Hinterbliebene prüfen – ohne Trauschein greift vieles nicht automatisch.' });
@@ -174,12 +197,31 @@
       doc.text(pot, M + 6, y + 15);
       y += 28;
 
+      // Zahlen auf einen Blick
+      if (Array.isArray(check.kpis) && check.kpis.length) {
+        const gap = 4, bw = (CW - 2 * gap) / 3, bh = 16;
+        check.kpis.slice(0, 6).forEach((k, i) => {
+          const col = i % 3, row = Math.floor(i / 3);
+          const x = M + col * (bw + gap), top = y + row * (bh + gap);
+          fill([255, 255, 255]); stroke(C.border); doc.setLineWidth(0.3);
+          doc.roundedRect(x, top, bw, bh, 2.5, 2.5, 'FD');
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); setColor(C.muted);
+          doc.text(String(k.label).toUpperCase(), x + 4, top + 5.2);
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(12); setColor(C.navy);
+          doc.text(String(k.value), x + 4, top + 11.2);
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(6.8); setColor(C.muted);
+          doc.text(doc.splitTextToSize(String(k.sub), bw - 8)[0], x + 4, top + 14.6);
+        });
+        y += Math.ceil(Math.min(check.kpis.length, 6) / 3) * (bh + gap) + 3;
+      }
+
       // Ampel-Karten
       const statusColor = { red: C.red, yellow: C.yellow, green: C.green };
       check.ampel.forEach((amp, i) => {
         doc.setFontSize(9.5);
         const tl = doc.splitTextToSize(amp.text, CW - 24);
         const h = 19 + tl.length * 4.1;
+        if (y + h > H - 22) { doc.addPage(); header('Dein Finanzcheck-Ergebnis'); }
         fill(C.offWhite); stroke(C.border); doc.setLineWidth(0.3);
         doc.roundedRect(M, y, CW, h, 3, 3, 'FD');
         const sc = statusColor[amp.status] || C.yellow;
@@ -202,7 +244,7 @@
         check.insights.forEach((ins) => {
           doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
           const l = doc.splitTextToSize(ins, CW - 6);
-          if (y + l.length * 4.1 > H - 22) return;
+          if (y + l.length * 4.1 > H - 22) { doc.addPage(); header('Dein Finanzcheck-Ergebnis'); }
           fill(C.gold); doc.circle(M + 1.3, y - 1.2, 1, 'F');
           setColor(C.text); doc.text(l, M + 5, y);
           y += l.length * 4.1 + 2;
