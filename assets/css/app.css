@@ -1526,3 +1526,20 @@ footer { background: var(--navy); }
 @media (max-width: 340px) {
   .nav-links .btn-gold { display: none; }
 }
+@media (min-width: 769px) and (max-width: 1100px) {
+  .nav-links { gap: 14px; }
+  .nav-links a { font-size: 0.86rem; white-space: nowrap; }
+  .brand-title { font-size: 1.3rem; white-space: nowrap; }
+  .brand-sub { font-size: 0.64rem; white-space: nowrap; }
+}
+@media (min-width: 769px) and (max-width: 980px) {
+  .nav-links a[href="info.html"], .nav-links a[href="info.html#faq"] { display: none; }
+}
+@media (min-width: 769px) and (max-width: 900px) {
+  .nav-inner { gap: 10px; }
+  .brand { gap: 9px; }
+  .brand-logo.brand-ava { width: 40px; height: 40px; }
+  .brand-title { font-size: 1.14rem; }
+  .brand-sub { font-size: 0.58rem; letter-spacing: 0.04em; }
+  .nav-links { gap: 12px; }
+}
