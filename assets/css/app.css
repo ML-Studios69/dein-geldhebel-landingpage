@@ -1543,3 +1543,19 @@ footer { background: var(--navy); }
   .brand-sub { font-size: 0.58rem; letter-spacing: 0.04em; }
   .nav-links { gap: 12px; }
 }
+/* Unterzeile auch auf dem Handy, klein und bei Bedarf zweizeilig */
+@media (max-width: 480px) {
+  .brand-sub {
+    display: block; font-size: 0.56rem; letter-spacing: 0.03em; line-height: 1.25;
+    margin-top: 2px; white-space: normal; max-width: 165px;
+  }
+  .brand-title { font-size: 1.08rem; }
+}
+@media (max-width: 380px) {
+  .brand-sub { font-size: 0.52rem; max-width: 140px; }
+  .brand-title { font-size: 0.98rem; }
+}
+@media (min-width: 481px) and (max-width: 600px) {
+  .brand-title { font-size: 1.12rem; white-space: nowrap; }
+  .brand-sub { display: block; font-size: 0.58rem; letter-spacing: 0.03em; line-height: 1.25; margin-top: 2px; white-space: normal; max-width: 200px; }
+}
