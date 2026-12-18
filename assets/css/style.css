@@ -756,3 +756,23 @@ p { margin: 0 0 1em; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 .site-footer .footer-copy { margin: 1.25rem auto 0; text-align: center; }
+
+/* =========================================================
+   Rebranding: Ingo der Finanzflamingo (passend zu app.css)
+   ========================================================= */
+body { background: #FAF8F4; }
+.site-header { background: rgba(250, 248, 244, .97); border-bottom: 1px solid #E8E4DC; }
+.site-header.is-scrolled { box-shadow: 0 8px 24px rgba(19, 38, 74, .10); }
+.site-header .logo, .site-header .logo:hover { color: #13264A; }
+.logo b { color: #D06A8A; font-weight: 900; }
+.logo__ava { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #E8E4DC; }
+.site-footer .logo__ava { width: 30px; height: 30px; box-shadow: none; }
+.main-nav__links a { color: #1A2433; font-weight: 600; }
+.main-nav__links a:hover { color: #13264A; border-bottom-color: #D06A8A; }
+.btn--gold { background: #13264A; color: #fff; border-radius: 16px; box-shadow: 0 5px 0 #0A1730; }
+.btn--gold:hover { background: #1E3A68; color: #fff; box-shadow: 0 7px 0 #0A1730; }
+@media (max-width: 480px) {
+  .site-header .logo { font-size: .98rem; gap: .45rem; }
+  .logo__ava { width: 34px; height: 34px; }
+  .site-header .btn--gold { padding: .55rem .85rem; font-size: .88rem; }
+}

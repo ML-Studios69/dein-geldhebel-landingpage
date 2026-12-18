@@ -1236,31 +1236,10 @@
 }
 
 /* =========================================================
-   Landingpage: bewegter Hero (Glanzlichter + durchlaufende Schilder)
+   Landingpage: durchlaufende Schilder
    ========================================================= */
 .landing-hero { position: relative; overflow: hidden; padding-bottom: 0; }
 .landing-hero > .container { position: relative; z-index: 2; }
-.hero-motion { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.hero-glow {
-  position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55;
-  animation: glowDrift 16s ease-in-out infinite alternate;
-}
-.hero-glow--a { width: 420px; height: 420px; top: -140px; right: -60px; background: rgba(248, 207, 74, 0.35); }
-.hero-glow--b { width: 480px; height: 480px; bottom: -220px; left: -120px; background: rgba(41, 98, 168, 0.6); animation-duration: 20s; animation-delay: -6s; }
-@keyframes glowDrift {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(-60px, 40px) scale(1.12); }
-  100% { transform: translate(40px, -30px) scale(0.95); }
-}
-
-/* Dezente Hintergrund-Schrift, läuft nach rechts */
-.bg-ticker { position: absolute; left: 0; right: 0; top: 18px; overflow: hidden; opacity: .07; }
-.bg-ticker-track {
-  display: flex; gap: 48px; width: max-content; white-space: nowrap;
-  font-size: 3.4rem; font-weight: 900; letter-spacing: -0.02em; color: #fff;
-  animation: tickerRight 70s linear infinite;
-}
-@keyframes tickerRight { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 
 /* Sichtbare Schilder unten im Hero, laufen nach links */
 .ticker {
@@ -1292,12 +1271,9 @@
   .ticker { margin: 22px -16px 0; padding: 10px 0; }
   .ticker-chip { padding: 7px 13px; font-size: 0.84rem; }
   .ticker-track { animation-duration: 30s; }
-  .bg-ticker-track { font-size: 2.4rem; }
-  .hero-glow--a { width: 260px; height: 260px; }
-  .hero-glow--b { width: 300px; height: 300px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-glow, .bg-ticker-track, .ticker-track { animation: none; }
+  .ticker-track { animation: none; }
   .ticker { overflow-x: auto; }
 }
 
@@ -1314,43 +1290,172 @@ main { animation: pageIn .45s cubic-bezier(.2, .7, .2, 1) both; }
 }
 
 /* =========================================================
-   Ingo, der Finanzflamingo (Maskottchen im Landing-Hero)
+   Rebranding: Ingo der Finanzflamingo (Entwurf B, neutrale Farben)
+   Creme-Grund, Navy als Hauptfarbe, Altrosa nur als Akzent
    ========================================================= */
-.ingo { margin: 0; position: relative; }
-.ingo-img { display: block; width: auto; height: 100%; filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.35)); }
-.ingo-bubble {
-  position: relative; background: #fff; color: var(--navy);
-  font-size: 0.92rem; line-height: 1.4; font-weight: 600;
-  padding: 10px 14px; border-radius: 16px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+:root {
+  --navy: #13264A;
+  --navy-light: #1E3A68;
+  --rose: #D06A8A;
+  --rose-soft: #F6E7EC;
+  --cream: #FAF8F4;
+  --sand: #E8E4DC;
+  --sand-dark: #DCD6CB;
+  --gold: #F5B82E;
+  --gold-hover: #A87308;
+  --gold-soft: #FFF3D6;
+  --teal: #2F8F86;
+  --teal-soft: #DDF0EE;
+  --bg: #FAF8F4;
+  --text: #1A2433;
+  --muted: #5B6478;
+  --border: #E8E4DC;
+  --shadow: 0 14px 34px rgba(19, 38, 74, 0.10);
 }
-.ingo-bubble strong { color: var(--gold-hover); font-weight: 900; }
-.ingo-bubble::after { content: ""; position: absolute; width: 14px; height: 14px; background: #fff; transform: rotate(45deg); }
+body { background: var(--cream); }
 
-/* Mobil: Ingo klein links, Sprechblase rechts daneben */
-.landing-hero .hero-split { display: flex; flex-direction: column; }
-.landing-hero .ingo { display: flex; align-items: center; justify-content: center; gap: 12px; height: 132px; margin: -6px auto 14px; max-width: 360px; }
-.landing-hero .ingo-img { order: -1; flex-shrink: 0; }
-.landing-hero .ingo-bubble { text-align: left; }
-.landing-hero .ingo-bubble::after { left: -6px; top: 50%; margin-top: -7px; }
+/* Header & Marke mit Ingo */
+header { background: rgba(250, 248, 244, 0.96); border-bottom: 1px solid var(--sand); }
+header.scrolled { box-shadow: 0 8px 24px rgba(19, 38, 74, 0.10); }
+.brand-logo.brand-ava {
+  border-radius: 50%; object-fit: cover; background: var(--rose-soft);
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--sand), 0 6px 14px rgba(19, 38, 74, 0.16);
+}
+.brand:hover .brand-logo.brand-ava { transform: rotate(-6deg) scale(1.06); }
+.brand-title { color: var(--navy); }
+.brand-title b { color: var(--rose); }
+.brand-sub { color: var(--muted); letter-spacing: 0.06em; }
+.nav-links a:not(.btn-gold)::after { background: var(--rose); }
+.scroll-progress { background: linear-gradient(90deg, var(--rose), var(--gold)); }
 
-@media (min-width: 769px) {
-  .landing-hero .hero-split {
-    display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: center; gap: 40px;
-  }
-  .landing-hero .hero-header { grid-column: 1; grid-row: 1; text-align: left; margin: 0; max-width: none; }
-  .landing-hero .landing-cta { align-items: flex-start; }
-  .landing-hero .hero-header .trust-pills { justify-content: flex-start; }
-  .landing-hero .ingo {
-    grid-column: 2; grid-row: 1; display: block; height: auto; margin: 0; max-width: none;
-    padding-top: 78px;
-  }
-  .landing-hero .ingo-img { height: 400px; margin: 0 auto; }
-  .landing-hero .ingo-bubble { position: absolute; top: 0; right: 120px; width: 210px; }
-  .landing-hero .ingo-bubble::after { left: auto; right: 26px; top: auto; bottom: -6px; margin-top: 0; }
-  .landing-hero .ingo-img { animation: ingoFloat 5s ease-in-out infinite; }
+/* Buttons: kräftig, rund, mit "Kante" */
+.btn-gold, .btn-navy {
+  background: var(--navy); color: #fff; border: 0; border-radius: 16px;
+  box-shadow: 0 5px 0 #0A1730; font-weight: 800;
+}
+.btn-gold:hover, .btn-navy:hover {
+  background: var(--navy-light); border-color: transparent;
+  transform: translateY(-2px); box-shadow: 0 7px 0 #0A1730;
+}
+.btn-gold:active, .btn-navy:active { transform: translateY(3px); box-shadow: 0 2px 0 #0A1730; }
+.btn-light {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: #fff; color: var(--navy); font-weight: 800; text-decoration: none;
+  padding: 14px 26px; border-radius: 16px; border: 2px solid var(--sand);
+  box-shadow: 0 5px 0 var(--sand-dark); transition: all .18s ease;
+}
+.btn-light:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--sand-dark); border-color: var(--sand-dark); }
+.btn-light:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--sand-dark); }
+.btn-outline:hover { border-color: var(--rose); color: var(--rose); }
+
+/* Heller Hero auf allen Seiten */
+.hero {
+  background:
+    radial-gradient(700px 380px at 88% -10%, rgba(208, 106, 138, 0.10), transparent 60%),
+    radial-gradient(600px 360px at -10% 110%, rgba(245, 184, 46, 0.10), transparent 60%),
+    var(--cream);
+  color: var(--navy);
+}
+.hero h1 { color: var(--navy); font-weight: 900; letter-spacing: -0.02em; }
+.hero p.lead { color: var(--muted); }
+.hero-badge { background: #fff; border: 2px solid var(--sand); color: var(--navy); font-weight: 700; }
+.trust-pill { background: #fff; border: 1px solid var(--sand); color: var(--navy); }
+.hero .page-back { color: var(--muted); }
+.hl { color: var(--rose); background: linear-gradient(transparent 62%, #F3E2C4 62%); padding: 0 2px; }
+
+/* Landing-Hero: Text links, Ingo mit Kreis und Stickern rechts */
+.landing-hero { padding: 40px 20px 0; }
+.landing-hero .hero-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 24px; }
+.landing-hero .hero-header { text-align: left; margin: 0; max-width: none; }
+.landing-hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.3rem); line-height: 1.06; }
+.landing-hero p.lead { font-size: 1.1rem; max-width: 480px; }
+.landing-cta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 14px; margin: 6px 0 20px; }
+.landing-cta .btn-gold { font-size: 1.05rem; padding: 15px 26px; min-height: 54px; }
+.landing-hero .trust-pills { justify-content: flex-start; }
+.landing-hero .trust-pill { background: transparent; border: 0; padding: 0; font-weight: 700; color: var(--muted); }
+.ingo { margin: 0; position: relative; display: flex; justify-content: center; align-items: center; min-height: 470px; }
+.ingo-blob {
+  position: absolute; left: 50%; top: 50%; width: 420px; height: 420px; transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 40% 40%, #F1D3DC, #E8B9C7);
+  border-radius: 48% 52% 60% 40% / 50% 45% 55% 50%; opacity: .45;
+  animation: blobMorph 12s ease-in-out infinite alternate;
+}
+.ingo-img { position: relative; z-index: 1; height: 450px; width: auto; filter: drop-shadow(0 16px 18px rgba(19, 38, 74, 0.16)); animation: ingoFloat 5s ease-in-out infinite; }
+.sticker {
+  position: absolute; z-index: 2; background: #fff; border: 2px solid var(--sand); border-radius: 14px;
+  padding: 8px 12px; font-weight: 800; font-size: 0.86rem; color: var(--navy); text-decoration: none; white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(19, 38, 74, 0.10); transition: transform .2s ease, border-color .2s ease;
+  animation: stickerBob 6s ease-in-out infinite;
+}
+.sticker:hover, .sticker:focus-visible { border-color: var(--rose); }
+.sticker--1 { top: 34px; left: 2%; --r: -6deg; transform: rotate(var(--r)); }
+.sticker--2 { top: 190px; right: 0; --r: 5deg; transform: rotate(var(--r)); color: var(--teal); animation-delay: -2s; }
+.sticker--3 { bottom: 70px; left: 4%; --r: -3deg; transform: rotate(var(--r)); color: var(--gold-hover); animation-delay: -4s; }
+@keyframes stickerBob { 0%, 100% { transform: rotate(var(--r)) translateY(0); } 50% { transform: rotate(var(--r)) translateY(-6px); } }
+@keyframes blobMorph {
+  0% { border-radius: 48% 52% 60% 40% / 50% 45% 55% 50%; }
+  100% { border-radius: 56% 44% 45% 55% / 42% 56% 44% 58%; }
 }
 @keyframes ingoFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* Schilder-Laufband hell */
+.ticker { background: transparent; border-top: 1px solid var(--sand); margin-top: 26px; }
+.ticker-chip { background: #fff; border: 2px solid var(--sand); color: var(--navy); backdrop-filter: none; }
+.ticker-chip:hover, .ticker-chip:focus-visible { background: #fff; border-color: var(--rose); color: var(--rose); }
+.ticker-chip:focus-visible { outline-color: var(--rose); }
+
+/* Werkzeugkiste */
+#funktionen { background: #F3F1EC; border-radius: 50% 50% 0 0 / 36px 36px 0 0; }
+.section-eyebrow { color: var(--rose); }
+.section-head h2 { color: var(--navy); }
+.tile {
+  background: #fff; border: 2px solid var(--sand); border-radius: 22px;
+  box-shadow: 0 6px 0 var(--sand-dark);
+}
+.tile:hover { transform: translateY(-3px); border-color: var(--rose); box-shadow: 0 9px 0 var(--sand-dark); }
+.tile-ico { border-radius: 16px; background: var(--rose-soft); }
+.tile:nth-child(2) .tile-ico { background: var(--teal-soft); }
+.tile:nth-child(3) .tile-ico { background: var(--gold-soft); }
+.tile:nth-child(4) .tile-ico { background: #E6ECFA; }
+.tile-go { color: var(--rose); }
+.tile--main { background: #fff; border-color: var(--navy); }
+.tile--main h3 { color: var(--navy); }
+.tile--main p { color: var(--muted); }
+.tile--main .tile-ico { background: var(--rose-soft); }
+.tile--main .tile-go { color: var(--rose); }
+.tile.is-pressed, .ticker-chip.is-pressed { border-color: var(--rose); }
+
+/* Karten & Details: Akzent Altrosa statt Gold */
+.card:hover, .avd-foerder:hover, .avd-check li:hover { border-color: var(--rose); box-shadow: 0 16px 34px rgba(19, 38, 74, 0.10); }
+details:hover, details[open] { border-color: var(--rose); }
+
+footer { background: var(--navy); }
+
+@media (max-width: 768px) {
+  .landing-hero { padding: 18px 16px 0; }
+  .landing-hero .hero-split { display: flex; flex-direction: column; gap: 6px; }
+  .landing-hero .ingo { order: -1; min-height: 250px; width: 100%; max-width: 360px; margin: 0 auto; }
+  .ingo-img { height: 240px; }
+  .ingo-blob { width: 230px; height: 230px; }
+  .sticker { font-size: 0.74rem; padding: 6px 9px; border-radius: 11px; }
+  .sticker--1 { top: 18px; left: 0; }
+  .sticker--2 { top: 104px; right: 0; }
+  .sticker--3 { bottom: 26px; left: 2%; }
+  .landing-hero .hero-header { text-align: center; }
+  .landing-hero h1 { font-size: 2rem; }
+  .landing-hero p.lead { margin: 0 auto 14px; font-size: 1rem; }
+  .landing-cta { justify-content: center; }
+  .landing-cta .btn-gold, .landing-cta .btn-light { width: 100%; max-width: 330px; }
+  .landing-hero .trust-pills { justify-content: center; display: flex; }
+  .landing-hero .hero-header .trust-pills { display: flex; }
+  #funktionen { border-radius: 50% 50% 0 0 / 22px 22px 0 0; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .landing-hero .ingo-img { animation: none; }
+  .ingo-img, .ingo-blob, .sticker { animation: none; }
+}
+.nav-links a.btn-gold, .nav-links a.btn-gold:hover { color: #fff; }
+.hebel-tab.active { border-color: var(--navy); }
+@media (max-width: 480px) {
+  .brand-sub { display: none; }
+  .brand-title { font-size: 1.18rem; }
 }

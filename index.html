@@ -7,33 +7,17 @@
   <meta name="description" content="In 60 Sekunden anonym im Browser sehen, wie viel Netto, Krankenkassen-Bonus (bis zu 300 €) und staatliche Förderung du aktuell liegen lässt." />
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="assets/css/app.css?v=09a9b2db" />
+  <link rel="stylesheet" href="assets/css/app.css?v=3eb5c040" />
 </head>
 <body>
   <!-- Header -->
   <header>
     <div class="nav-inner">
-      <a href="index.html" class="brand" aria-label="Dein Geldhebel – zur Startseite">
-        <svg class="brand-logo" width="48" height="48" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="brandBg" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#1B3A63"/>
-              <stop offset="1" stop-color="#07111F"/>
-            </linearGradient>
-            <linearGradient id="brandGold" x1="9" y1="24" x2="27" y2="12" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#F7D35C"/>
-              <stop offset="1" stop-color="#E0A91B"/>
-            </linearGradient>
-          </defs>
-          <rect width="36" height="36" rx="10" fill="url(#brandBg)"/>
-          <g class="brand-arrow">
-            <path d="M9 24L15 18L19 21L27 12" stroke="url(#brandGold)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M22 12H27V17" stroke="url(#brandGold)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-        </svg>
+      <a href="index.html" class="brand" aria-label="Ingo der Finanzflamingo – Dein Geldhebel, zur Startseite">
+        <img class="brand-logo brand-ava" src="assets/img/ingo-avatar.webp" width="48" height="48" alt="" />
         <div>
-          <span class="brand-title">Dein <b>Geldhebel</b></span>
-          <span class="brand-sub">Mehr Netto &amp; Rente</span>
+          <span class="brand-title">Ingo <b>Finanzflamingo</b></span>
+          <span class="brand-sub">Dein Geldhebel · Mehr Netto &amp; Rente</span>
         </div>
       </a>
       <nav class="nav-links" aria-label="Hauptnavigation">
@@ -65,32 +49,29 @@
   <main>
   <!-- Landingpage: kurzer Einstieg -->
   <section class="hero landing-hero">
-    <!-- Bewegter Hintergrund: Glanzlichter und durchlaufende Schilder -->
-    <div class="hero-motion" aria-hidden="true">
-      <span class="hero-glow hero-glow--a"></span>
-      <span class="hero-glow hero-glow--b"></span>
-      <div class="bg-ticker bg-ticker--top"><div class="bg-ticker-track"><span>Finanzcheck</span><span>Geldhebel-Rechner</span><span>Altersvorsorgedepot</span><span>Krankenkassen-Vergleich</span><span>Mehr Netto</span><span>Mehr Rente</span><span>Kassen-Bonus</span><span>Zulagen</span><span>Zinseszins</span><span>Notgroschen</span><span>Finanzcheck</span><span>Geldhebel-Rechner</span><span>Altersvorsorgedepot</span><span>Krankenkassen-Vergleich</span><span>Mehr Netto</span><span>Mehr Rente</span><span>Kassen-Bonus</span><span>Zulagen</span><span>Zinseszins</span><span>Notgroschen</span></div></div>
-    </div>
     <div class="container hero-split">
-      <!-- Ingo, der Finanzflamingo: Maskottchen und Wiedererkennung -->
-      <figure class="ingo">
-        <figcaption class="ingo-bubble">Hi, ich bin <strong>Ingo</strong>, dein Finanzflamingo. Schön, dass du da bist!</figcaption>
-        <img class="ingo-img" src="assets/img/ingo-finanzflamingo.webp" width="436" height="900" alt="Ingo, der Finanzflamingo: ein rosa Zeichentrick-Flamingo im dunkelblauen Sakko mit goldener Fliege und runder Brille" fetchpriority="high" decoding="async" />
-      </figure>
       <div class="hero-header">
-        <span class="hero-badge">Kostenlos · Anonym · Direkt in deinem Browser</span>
-        <h1>Mehr Netto heute, mehr Rente morgen.</h1>
-        <p class="lead">Finde in 60 Sekunden heraus, wie viel Kassen-Bonus, Netto und staatliche Förderung du gerade liegen lässt.</p>
+        <span class="hero-badge">👋 Hi, ich bin Ingo – dein Finanzflamingo</span>
+        <h1>Stell dein Geld auf <span class="hl">sichere Beine.</span></h1>
+        <p class="lead">Mit meinem 60-Sekunden-Check siehst du, wo du gerade Kassen-Bonus, Netto und staatliche Förderung liegen lässt.</p>
         <div class="landing-cta">
-          <a href="finanzcheck.html" class="btn-gold">Kostenlosen Finanzcheck starten →</a>
-          <small>16 kurze Fragen · ohne Anmeldung · sofortiges Ergebnis</small>
+          <a href="finanzcheck.html" class="btn-gold">Check mit Ingo starten →</a>
+          <a href="rechner.html" class="btn-light">Rechner ansehen</a>
         </div>
         <div class="trust-pills">
-          <span class="trust-pill">✓ 100 % anonym</span>
-          <span class="trust-pill">✓ Ampel-Auswertung</span>
-          <span class="trust-pill">✓ PDF-Checkliste</span>
+          <span class="trust-pill">✅ Kostenlos</span>
+          <span class="trust-pill">🔒 Anonym</span>
+          <span class="trust-pill">⏱ 16 Fragen · 60 Sekunden</span>
         </div>
       </div>
+      <!-- Ingo, der Finanzflamingo: Maskottchen und Wiedererkennung -->
+      <figure class="ingo">
+        <span class="ingo-blob" aria-hidden="true"></span>
+        <img class="ingo-img" src="assets/img/ingo-finanzflamingo.webp" width="436" height="900" alt="Ingo, der Finanzflamingo: ein rosa Zeichentrick-Flamingo im dunkelblauen Sakko mit goldener Fliege und runder Brille" fetchpriority="high" decoding="async" />
+        <a class="sticker sticker--1" href="#kassenvergleich">+300 € Kassen-Bonus?</a>
+        <a class="sticker sticker--2" href="altersvorsorgedepot.html">50 % Zulage 🎉</a>
+        <a class="sticker sticker--3" href="rechner.html">Rentenlücke checken</a>
+      </figure>
     </div>
     <!-- Durchlaufende Schilder zu den Rubriken (bei Hover/Fokus angehalten) -->
     <nav class="ticker" aria-label="Alle Rubriken">
@@ -123,8 +104,8 @@
   <section class="block" id="funktionen">
     <div class="container">
       <div class="section-head">
-        <div class="section-eyebrow">Deine Geldhebel</div>
-        <h2>Wähle, womit du starten möchtest</h2>
+        <div class="section-eyebrow">Alles aus meinen Videos – zum Selbst-Ausprobieren</div>
+        <h2>Ingos Werkzeugkiste</h2>
       </div>
       <div class="tile-grid">
         <a class="tile tile--main" href="finanzcheck.html">
@@ -171,7 +152,7 @@
   <footer>
     <div class="footer-inner">
       <div>
-        <strong>Dein Geldhebel · ML Studios</strong><br />
+        <strong>Ingo der Finanzflamingo · Dein Geldhebel · ML Studios</strong><br />
         <span>✓ Keine Tracking-Cookies · Allgemeine Finanzbildung (keine Anlageberatung)</span>
       </div>
       <div class="footer-links">
