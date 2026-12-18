@@ -7,7 +7,7 @@
   <meta name="description" content="Rentenlücke berechnen, Sparplan mit Zinseszins durchspielen und die Förderung im Altersvorsorgedepot ausrechnen." />
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="assets/css/app.css?v=ecbb5240" />
+  <link rel="stylesheet" href="assets/css/app.css?v=9ce9abbf" />
 </head>
 <body>
   <!-- Header -->
@@ -34,7 +34,7 @@
     <nav class="mobile-menu" id="mobile-menu" aria-label="Seitennavigation" hidden>
       <ul>
         <li><a href="index.html"><span class="mm-ico" aria-hidden="true">🏠</span><span>Startseite<small>Alle Funktionen im Überblick</small></span></a></li>
-        <li><a href="finanzcheck.html"><span class="mm-ico" aria-hidden="true">✅</span><span>Finanzcheck<small>16 Fragen, anonym im Browser</small></span></a></li>
+        <li><a href="finanzcheck.html"><span class="mm-ico" aria-hidden="true">✅</span><span>Finanzcheck<small>Rund 20 Fragen, anonym im Browser</small></span></a></li>
         <li><a href="rechner.html" aria-current="page"><span class="mm-ico" aria-hidden="true">📈</span><span>Geldhebel-Rechner<small>Rentenlücke, Sparplan, Förderung</small></span></a></li>
         <li><a href="altersvorsorgedepot.html"><span class="mm-ico" aria-hidden="true">🏦</span><span>Altersvorsorgedepot<small>Zulagen &amp; worauf du achten solltest</small></span></a></li>
         <li><a href="finanzcheck.html#pdf-sichern"><span class="mm-ico" aria-hidden="true">📄</span><span>Checkliste sichern<small>Kostenloses PDF</small></span></a></li>
@@ -50,6 +50,7 @@
   <!-- Geldhebel-Rechner: Tab 1 Rentenlücke, Tab 2 Zinseszins -->
   <section class="block" id="rechner">
     <span id="foerder"></span>
+    <span id="rentenluecke"></span>
     <script>
       // Zahlen in den Rechnern weich hochzählen und Einheit kleiner darstellen
       window.setNum = function (el, value, opts) {
@@ -272,9 +273,12 @@
                   Durch <strong>2 % exponentielle Inflation p. a.</strong> brauchst du mit 67 Jahren <strong>5.412 €</strong>, um die heutige Kaufkraft von 2.500 € zu halten.
                 </p>
 
-                <ul class="calc-detail-list">
-                  <li><span>Benötigtes Kapital mit 67 (für ca. 17,5 Jahre Rentenbezug):</span><strong id="rl-capital-need" style="color:#A87308;">ca. 1.136.520 €</strong></li>
-                </ul>
+                <!-- Benötigter Kapitalberg: deutlich hervorgehoben -->
+                <div class="rl-capital">
+                  <div class="rl-capital-label">Dein benötigter Kapitalberg mit 67</div>
+                  <div class="rl-capital-amount" id="rl-capital-need">ca. 1.136.520 €</div>
+                  <div class="rl-capital-sub">reicht für ca. 17,5 Jahre Rentenbezug</div>
+                </div>
 
                 <!-- Anreiz: nötige Sparrate deutlich hervorgehoben -->
                 <div class="rl-save-highlight">
@@ -498,8 +502,9 @@
           }
 
           function draw(d) {
-            const W = chartBox.clientWidth || 600, H = W < 520 ? 220 : 280;
-            const pad = { l: 76, r: 12, t: 12, b: 28 };
+            // Auf dem Handy flacher und mit schmalerer Achse, damit weniger gescrollt werden muss
+            const W = chartBox.clientWidth || 600, small = W < 520, H = small ? 170 : 280;
+            const pad = { l: small ? 54 : 76, r: small ? 6 : 12, t: 10, b: 24 };
             svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
             svg.setAttribute('width', W); svg.setAttribute('height', H);
             svg.innerHTML = '';
@@ -514,13 +519,13 @@
             // Raster & y-Achse (zurückhaltend)
             for (let v = 0; v <= yMax + 1; v += nice) {
               el('line', { x1: pad.l, x2: W - pad.r, y1: y(v), y2: y(v), stroke: '#ECE8E0', 'stroke-width': 1 });
-              const t = el('text', { x: pad.l - 10, y: y(v) + 4, 'text-anchor': 'end', fill: '#7A8294', 'font-size': 11 });
+              const t = el('text', { x: pad.l - (small ? 6 : 10), y: y(v) + 4, 'text-anchor': 'end', fill: '#7A8294', 'font-size': small ? 10 : 11 });
               t.textContent = v === 0 ? '0 €' : short(v);
             }
             // x-Achse: Start, Mitte, Ende
             const ticks = [...new Set([0, Math.round(d.years / 2), d.years])];
             ticks.forEach(i => {
-              const t = el('text', { x: x(i), y: H - 8, 'text-anchor': i === 0 ? 'start' : i === d.years ? 'end' : 'middle', fill: '#7A8294', 'font-size': 11 });
+              const t = el('text', { x: x(i), y: H - 8, 'text-anchor': i === 0 ? 'start' : i === d.years ? 'end' : 'middle', fill: '#7A8294', 'font-size': small ? 10 : 11 });
               t.textContent = String(d.startY + i);
             });
 
@@ -718,6 +723,13 @@
           if (location.hash === '#foerder') {
             const t = document.querySelector('.hebel-tab[data-panel="tab-avd"]');
             if (t) t.click();
+          }
+          // Direkt-Link aus der PDF-Checkliste (rechner.html#rentenluecke) öffnet den Rentenlücken-Rechner
+          if (location.hash === '#rentenluecke') {
+            const t = document.querySelector('.hebel-tab[data-panel="tab-rente"]');
+            if (t) t.click();
+            const b = document.getElementById('btn-start-rl-calc');
+            if (b) b.click();
           }
         });
         // Umschalten zwischen den Rechner-Tabs

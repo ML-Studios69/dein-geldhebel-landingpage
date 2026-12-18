@@ -46,7 +46,8 @@
     const ampel = (check && check.ampel) || [];
     const hasCheck = !!(check && check.answers);
     const retArr = Array.isArray(a.retirement) ? a.retirement : [];
-    const cashStatus = ampel[0] ? ampel[0].status : 'yellow';
+    const cashCard = ampel.find((x) => x.key === 'cash') || ampel[0];
+    const cashStatus = meta.cashStatus || (cashCard ? cashCard.status : 'yellow');
 
     const now = [];
     if (meta.isGKV !== false) {
@@ -70,11 +71,11 @@
 
     const later = [];
     if (!meta.isRetired && (!hasCheck || a.pensionInfo !== 'Ja, ich kenne meine Renteninformation')) {
-      later.push({ t: 'Renteninformation heraussuchen', d: 'Die jährliche Post der Deutschen Rentenversicherung zeigt deine voraussichtliche Rente. Ohne sie ist die Rentenlücke nur geschätzt.' });
+      later.push({ t: 'Renteninformation heraussuchen', d: 'Die Post der Deutschen Rentenversicherung zeigt deine voraussichtliche Rente. Die erste Renteninformation kommt automatisch ab 27 (wenn du mindestens 5 Jahre Beiträge gezahlt hast). Bist du jünger, kann dein Berater sie im Beratungsgespräch mit dir anfordern.' });
     }
     if (!meta.isRetired) {
       const gap = meta.pensionGap > 0 ? ` Deine grobe Lücke laut Check: ca. ${eur(meta.pensionGap)} im Monat vor Inflation.` : '';
-      later.push({ t: 'Rentenlücke berechnen', d: `Mit dem Rentenlücken-Rechner auf ${SITE.replace('https://', '')} – inklusive 2 % Inflation pro Jahr.${gap}` });
+      later.push({ t: 'Rentenlücke berechnen', d: `Mit dem Rentenlücken-Rechner – inklusive 2 % Inflation pro Jahr.${gap}`, link: { label: 'Zum Rentenlücken-Rechner', url: `${SITE}/rechner.html#rentenluecke` } });
     }
     let avd = 'Ab 2027 gibt es 50 % Zulage auf die ersten 30 € im Monat und 25 % bis 150 € im Monat (max. 540 € im Jahr).';
     if (a.children && a.children !== 'Keine') avd += ' Dazu bis zu 300 € Kinderzulage pro Kind und Jahr.';
@@ -85,9 +86,9 @@
     if (subsidy ? subsidy.includes('Riester-Rente') : retArr.includes('Riester, Rürup oder Altersvorsorgedepot')) {
       later.push({ t: 'Bestehenden Riester-Vertrag prüfen', d: 'Kosten und Rendite ansehen und prüfen lassen, ob eine Übertragung ins Altersvorsorgedepot sinnvoll ist.' });
     }
-    if (meta.hasPrivate) {
-      later.push({ t: 'Bestehende Verträge auf Kosten prüfen', d: 'Effektivkosten, Garantien und Fondsauswahl deiner Vorsorgeverträge vergleichen.' });
-    }
+    later.push({ t: 'Verträge auf Kosten prüfen lassen', d: a.contractCheck === 'In den letzten 12 Monaten'
+      ? 'Deine Verträge sind frisch geprüft – trotzdem lohnt sich ein Blick auf die Effektivkosten. Eine hohe Sparrate bringt wenig, wenn teure Verträge die Rendite aufzehren.'
+      : 'Versicherungen, Vorsorge- und Sparverträge auf Effektivkosten, Garantien und Tarife prüfen lassen. Eine hohe Sparrate bringt wenig, wenn teure Verträge die Rendite aufzehren.' });
     if (a.childrenSaving === 'Noch nicht' || a.childrenSaving === 'Ja, auf Sparbuch oder Tagesgeld') {
       later.push({ t: 'Für die Kinder sparen', d: 'Einen breit gestreuten ETF-Sparplan für die Kinder prüfen – schon 25 € im Monat machen über 18 Jahre einen spürbaren Unterschied.' });
     }
@@ -125,9 +126,9 @@
       fill(C.navy); doc.rect(0, 0, W, 30, 'F');
       fill(C.gold); doc.rect(0, 30, W, 1.2, 'F');
       doc.setFont('helvetica', 'bold'); doc.setFontSize(17); setColor(C.gold);
-      doc.text('Dein Geldhebel', M, 14);
+      doc.text('Ingo der Finanzflamingo', M, 14);
       doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(203, 213, 225);
-      doc.text('Mehr Netto & Rente', M, 20.5);
+      doc.text('Dein Finanzhelfer für mehr Netto und Rente', M, 20.5);
       doc.setFontSize(9); doc.text(subtitle, W - M, 14, { align: 'right' });
       doc.text(`Erstellt am ${dateStr}`, W - M, 20.5, { align: 'right' });
       y = 44;
@@ -156,14 +157,24 @@
       doc.roundedRect(x, top, 4.2, 4.2, 0.8, 0.8, 'FD');
     }
 
-    function checklistSection(title, items) {
+    function checklistSection(title, items, badge) {
+      if (y + 24 > H - 22) { doc.addPage(); header('Deine Checkliste'); }
       doc.setFont('helvetica', 'bold'); doc.setFontSize(12); setColor(C.navy);
-      doc.text(title, M, y); y += 2.5;
+      doc.text(title, M, y);
+      if (badge) {
+        const tw = doc.getTextWidth(title);
+        doc.setFontSize(7.5);
+        const bw = doc.getTextWidth(badge) + 6;
+        fill(C.goldSoft); stroke(C.gold); doc.setLineWidth(0.4);
+        doc.roundedRect(M + tw + 4, y - 4.2, bw, 5.6, 1.4, 1.4, 'FD');
+        setColor(C.goldDark); doc.text(badge, M + tw + 7, y - 0.3);
+      }
+      y += 2.5;
       fill(C.gold); doc.rect(M, y, 18, 0.9, 'F'); y += 6;
       items.forEach((it) => {
         doc.setFontSize(8.8);
         const dl = doc.splitTextToSize(it.d, CW - 9);
-        const need = 5 + dl.length * 3.8 + 3;
+        const need = 5 + dl.length * 3.8 + 3 + (it.link ? 6 : 0);
         if (y + need > H - 22) { doc.addPage(); header('Deine Checkliste'); }
         checkbox(M, y - 3.6);
         doc.setFont('helvetica', 'bold'); doc.setFontSize(10); setColor(C.text);
@@ -171,7 +182,12 @@
         y += 4.6;
         doc.setFont('helvetica', 'normal'); doc.setFontSize(8.8); setColor(C.muted);
         doc.text(dl, M + 8, y);
-        y += dl.length * 3.8 + 3.4;
+        y += dl.length * 3.8 + 2.6;
+        if (it.link) {
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(8.8); setColor(C.navy);
+          doc.textWithLink(`» ${it.link.label}: ${it.link.url.replace('https://', '')}`, M + 8, y - 0.6, { url: it.link.url });
+          y += 6;
+        }
       });
       y += 3;
     }
@@ -182,7 +198,8 @@
       doc.setFont('helvetica', 'bold'); doc.setFontSize(20); setColor(C.navy);
       doc.text(name ? `${name}, dein Geldhebel-Ergebnis` : 'Dein Geldhebel-Ergebnis', M, y);
       y += 7;
-      paragraph('Auswertung deines 16-Fragen-Finanzchecks in drei Bereichen. Die Ampel zeigt, wo du gut aufgestellt bist und wo sich ein genauer Blick lohnt.', 10, C.muted, { after: 5 });
+      const qn = (check.meta && check.meta.questionCount) ? ` (${check.meta.questionCount} beantwortete Fragen)` : '';
+      paragraph(`Auswertung deines Finanzchecks${qn} in ${check.ampel.length} Bereichen. Die Ampel zeigt, wo du gut aufgestellt bist und wo sich ein genauer Blick lohnt.`, 10, C.muted, { after: 5 });
 
       // Potenzial-Box
       const pot = (check.summary && check.summary.maxPot) || '';
@@ -212,12 +229,20 @@
         y += Math.ceil(Math.min(check.kpis.length, 6) / 3) * (bh + gap) + 3;
       }
 
+      if (!(check.meta && check.meta.isRetired)) {
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(9); setColor(C.navy);
+        doc.textWithLink(`» Rentenlücke genau berechnen: ${SITE.replace('https://', '')}/rechner.html#rentenluecke`, M, y, { url: `${SITE}/rechner.html#rentenluecke` });
+        y += 7;
+      }
+
       // Ampel-Karten
       const statusColor = { red: C.red, yellow: C.yellow, green: C.green };
       check.ampel.forEach((amp, i) => {
         doc.setFontSize(9.5);
         const tl = doc.splitTextToSize(amp.text, CW - 24);
-        const h = 19 + tl.length * 4.1;
+        doc.setFontSize(8.6);
+        const hl = amp.hint ? doc.splitTextToSize('Hinweis: ' + amp.hint, CW - 24) : [];
+        const h = 19 + tl.length * 4.1 + (hl.length ? hl.length * 3.7 + 2 : 0);
         if (y + h > H - 22) { doc.addPage(); header('Dein Finanzcheck-Ergebnis'); }
         fill(C.offWhite); stroke(C.border); doc.setLineWidth(0.3);
         doc.roundedRect(M, y, CW, h, 3, 3, 'FD');
@@ -229,14 +254,49 @@
         doc.text(String(amp.label).toUpperCase(), M + 17, y + 13);
         doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); setColor(C.text);
         doc.text(tl, M + 17, y + 18.5);
+        if (hl.length) {
+          doc.setFont('helvetica', 'italic'); doc.setFontSize(8.6); setColor(C.muted);
+          doc.text(hl, M + 17, y + 18.5 + tl.length * 4.1 + 1.5);
+        }
         y += h + 5;
       });
+
+      // Fester Hinweis – unabhängig von der Ampelfarbe
+      {
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(9.2);
+        const nl = doc.splitTextToSize('Unabhängig von deiner Ampel: Lass deine Verträge regelmäßig auf Kosten prüfen. Eine gute Sparrate bringt wenig, wenn teure Verträge einen Teil der Rendite aufzehren.', CW - 12);
+        const nh = 8 + nl.length * 4;
+        if (y + nh > H - 22) { doc.addPage(); header('Dein Finanzcheck-Ergebnis'); }
+        fill(C.goldSoft); stroke(C.gold); doc.setLineWidth(0.4);
+        doc.roundedRect(M, y, CW, nh, 2.5, 2.5, 'FD');
+        doc.setFont('helvetica', 'bold'); setColor(C.navy);
+        doc.text(nl, M + 6, y + 6.5);
+        y += nh + 6;
+      }
+
+      const bulletList = (title, items, dotColor) => {
+        if (!Array.isArray(items) || !items.length) return;
+        if (y + 20 > H - 22) { doc.addPage(); header('Dein Finanzcheck-Ergebnis'); }
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(12); setColor(C.navy);
+        doc.text(title, M, y); y += 2.5;
+        fill(dotColor); doc.rect(M, y, 18, 0.9, 'F'); y += 6;
+        items.forEach((ins) => {
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
+          const l = doc.splitTextToSize(ins, CW - 6);
+          if (y + l.length * 4.1 > H - 22) { doc.addPage(); header('Dein Finanzcheck-Ergebnis'); }
+          fill(dotColor); doc.circle(M + 1.3, y - 1.2, 1, 'F');
+          setColor(C.text); doc.text(l, M + 5, y);
+          y += l.length * 4.1 + 2;
+        });
+        y += 4;
+      };
+      bulletList('Das läuft schon gut', check.positives, C.green);
 
       // Erkenntnisse
       if (Array.isArray(check.insights) && check.insights.length) {
         y += 2;
         doc.setFont('helvetica', 'bold'); doc.setFontSize(12); setColor(C.navy);
-        doc.text('Deine wichtigsten Erkenntnisse', M, y); y += 2.5;
+        doc.text('Hier steckt noch Potenzial', M, y); y += 2.5;
         fill(C.gold); doc.rect(M, y, 18, 0.9, 'F'); y += 6;
         check.insights.forEach((ins) => {
           doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
@@ -257,27 +317,28 @@
     y += 7;
     paragraph(hasCheck
       ? 'Passend zu deinen Antworten: Hak die Punkte nacheinander ab. Die Sofort-Hebel bringen schnell Geld, die Vorsorge-Punkte wirken langfristig.'
-      : 'Hak die Punkte nacheinander ab. Für deine persönliche Ampel-Auswertung mach den kostenlosen 16-Fragen-Check auf ' + SITE.replace('https://', '') + '.',
+      : 'Das ist die allgemeine Checkliste. Für deine persönliche Ampel-Auswertung mach den kostenlosen Finanzcheck (rund 20 Fragen) auf ' + SITE.replace('https://', '') + '.',
       10, C.muted, { after: 6 });
 
     const list = buildChecklist(check);
     checklistSection('Sofort-Hebel – diese Woche', list.now);
-    checklistSection('Vorsorge – in den nächsten 4 Wochen', list.later);
+    checklistSection('Vorsorge – in den nächsten 4 Wochen', list.later, 'WICHTIG FÜR DEIN BERATUNGSGESPRÄCH');
+    paragraph('Die Punkte der nächsten 4 Wochen sind die Grundlage für dein persönliches Beratungsgespräch: Bring Renteninformation, Vertragsunterlagen und deine Rentenlücke am besten direkt mit.', 8.8, C.muted, { after: 4 });
 
     // CTA-Box
-    if (y + 30 > H - 22) { doc.addPage(); header('Deine Checkliste'); }
+    if (y + 27 > H - 18) { doc.addPage(); header('Deine Checkliste'); }
     fill(C.navy); doc.roundedRect(M, y, CW, 27, 3, 3, 'F');
     doc.setFont('helvetica', 'bold'); doc.setFontSize(12); setColor(C.gold);
-    doc.text('Kostenloser 30-Minuten-Check', M + 7, y + 9);
+    doc.text('Kostenloser 30-Minuten-Check – deine persönliche Beratung', M + 7, y + 9);
     doc.setFont('helvetica', 'normal'); doc.setFontSize(9.2); doc.setTextColor(255, 255, 255);
-    doc.text(doc.splitTextToSize('Wir rechnen deine Zahlen gemeinsam durch: Kassen-Bonus, Zulagen und deine Rentenlücke – unverbindlich und ohne Verkaufsdruck.', CW - 14), M + 7, y + 15);
+    doc.text(doc.splitTextToSize('Im persönlichen Gespräch mit einem Berater gehen wir deine Zahlen durch: Kassen-Bonus, Zulagen, Verträge und deine Rentenlücke – für dich komplett kostenfrei.', CW - 14), M + 7, y + 15);
     doc.setFont('helvetica', 'bold'); setColor(C.gold);
     doc.textWithLink(`Jetzt anfragen: ${SITE.replace('https://', '')}/danke.html#termin`, M + 7, y + 23.5, { url: `${SITE}/danke.html#termin` });
 
     const total = doc.getNumberOfPages();
     for (let p = 1; p <= total; p++) { doc.setPage(p); footer(p, total); }
 
-    doc.setProperties({ title: 'Dein Geldhebel – persönliches Ergebnis', author: 'Dein Geldhebel · ML Studios' });
+    doc.setProperties({ title: 'Ingo der Finanzflamingo – persönliches Ergebnis', author: 'Dein Geldhebel · ML Studios' });
     return doc;
   }
 

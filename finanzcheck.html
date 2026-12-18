@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Finanzcheck – Dein Geldhebel | Mehr Netto &amp; Rente</title>
-  <meta name="description" content="Kostenloser, anonymer Finanzcheck: 16 kurze Fragen, sofortige Ampel-Auswertung zu Netto, Krankenkassen-Bonus und Altersvorsorge." />
+  <meta name="description" content="Kostenloser, anonymer Finanzcheck: rund 20 kurze Fragen, sofortige Ampel-Auswertung zu Netto, Krankenkassen-Bonus und Altersvorsorge." />
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="assets/css/app.css?v=ecbb5240" />
+  <link rel="stylesheet" href="assets/css/app.css?v=9ce9abbf" />
 </head>
 <body>
   <!-- Header -->
@@ -34,7 +34,7 @@
     <nav class="mobile-menu" id="mobile-menu" aria-label="Seitennavigation" hidden>
       <ul>
         <li><a href="index.html"><span class="mm-ico" aria-hidden="true">🏠</span><span>Startseite<small>Alle Funktionen im Überblick</small></span></a></li>
-        <li><a href="finanzcheck.html" aria-current="page"><span class="mm-ico" aria-hidden="true">✅</span><span>Finanzcheck<small>16 Fragen, anonym im Browser</small></span></a></li>
+        <li><a href="finanzcheck.html" aria-current="page"><span class="mm-ico" aria-hidden="true">✅</span><span>Finanzcheck<small>Rund 20 Fragen, anonym im Browser</small></span></a></li>
         <li><a href="rechner.html"><span class="mm-ico" aria-hidden="true">📈</span><span>Geldhebel-Rechner<small>Rentenlücke, Sparplan, Förderung</small></span></a></li>
         <li><a href="altersvorsorgedepot.html"><span class="mm-ico" aria-hidden="true">🏦</span><span>Altersvorsorgedepot<small>Zulagen &amp; worauf du achten solltest</small></span></a></li>
         <li><a href="finanzcheck.html#pdf-sichern"><span class="mm-ico" aria-hidden="true">📄</span><span>Checkliste sichern<small>Kostenloses PDF</small></span></a></li>
@@ -53,8 +53,8 @@
       <div class="hero-header">
         <a href="index.html" class="page-back">← Startseite</a><br />
         <span class="hero-badge">Kostenlos · Anonym · Direkt in deinem Browser</span>
-        <h1>In 60 Sekunden sehen, wie viel Netto, Kassen-Bonus &amp; Förderung du liegen lässt.</h1>
-        <p class="lead">Beantworte 16 kurze Fragen zu deiner Lebens- und Finanzsituation – ohne Anmeldung und ohne Tracking-Cookies. Du erhältst sofort deine persönliche Ampel-Auswertung.</p>
+        <h1>In wenigen Minuten sehen, wie viel Netto, Kassen-Bonus &amp; Förderung du liegen lässt.</h1>
+        <p class="lead">Beantworte rund 20 kurze Fragen zu deiner Lebens- und Finanzsituation – ohne Anmeldung und ohne Tracking-Cookies. Du erhältst sofort deine persönliche Ampel-Auswertung.</p>
         <div class="trust-pills">
           <span class="trust-pill">✓ 100 % anonym im Browser</span>
           <span class="trust-pill">✓ Individuelle Ampel-Auswertung</span>
@@ -68,9 +68,9 @@
           <div class="check-intro-icon" aria-hidden="true">🚦</div>
           <span class="check-intro-kicker">Dein persönlicher Finanzcheck</span>
           <h2 class="check-intro-title">Wie viel Geld lässt du gerade liegen?</h2>
-          <p class="check-intro-text">16 kurze Fragen in nur 8 Schritten – je nach Antwort kommen passende Zusatzfragen dazu, zum Beispiel zum Haushaltsnetto mit Partner. Danach siehst du sofort deine persönliche Auswertung.</p>
+          <p class="check-intro-text">Rund 20 kurze Fragen in 8 Schritten – 16 Grundfragen, dazu passende Unterfragen je nach deinen Antworten, zum Beispiel zum Haushaltsnetto mit Partner. Danach siehst du sofort deine persönliche Auswertung.</p>
           <ul class="check-intro-list">
-            <li>⏱ ca. 60 Sekunden</li>
+            <li>⏱ ca. 3 Minuten</li>
             <li>🔒 anonym, ohne Anmeldung</li>
             <li>📊 sofortiges Ergebnis</li>
           </ul>
@@ -83,7 +83,7 @@
             <div class="stage-pill active" id="stage-1">1. Lebenssituation</div>
             <div class="stage-pill" id="stage-2">2. Beruf &amp; Cashflow</div>
             <div class="stage-pill" id="stage-3">3. Rücklagen &amp; Vermögen</div>
-            <div class="stage-pill" id="stage-4">4. Altersvorsorge</div>
+            <div class="stage-pill" id="stage-4">4. Rente &amp; Verträge</div>
           </div>
 
           <div class="progress-meta">
@@ -108,14 +108,25 @@
           <div class="result-header">
             <span style="font-size:0.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;">Deine persönliche Auswertung</span>
             <h2 style="font-size:1.6rem;color:var(--navy);margin-top:4px;">Dein individuelles Geldhebel-Ergebnis</h2>
+            <p class="result-count" id="result-count"></p>
             <div class="potential-badge" id="potential-badge">Geschätzter ungenutzter Hebel: ca. 480 € – 960 € / Jahr</div>
           </div>
 
           <div class="ampel-grid" id="ampel-grid"></div>
 
-          <div class="result-insights">
-            <strong style="color:var(--navy);">Deine wichtigsten persönlichen Erkenntnisse aus deinen Angaben:</strong>
-            <ul id="insight-list"></ul>
+          <div class="result-note">
+            <strong>Unabhängig von deiner Ampel:</strong> Lass deine Verträge regelmäßig auf Kosten prüfen. Eine gute Sparrate bringt wenig, wenn teure Verträge einen Teil der Rendite aufzehren.
+          </div>
+
+          <div class="result-feedback">
+            <div class="result-insights result-insights--plus">
+              <strong>Das läuft schon gut</strong>
+              <ul id="positive-list"></ul>
+            </div>
+            <div class="result-insights result-insights--minus">
+              <strong>Hier steckt noch Potenzial</strong>
+              <ul id="insight-list"></ul>
+            </div>
           </div>
 
           <div class="result-actions">
@@ -134,9 +145,9 @@
   <section class="block" id="pdf-sichern">
     <div class="container">
       <div class="optin-box">
-        <span class="section-eyebrow">Kostenloser Download</span>
-        <h2 style="color:var(--navy);margin-bottom:8px;">2-Seiten-Checkliste: Bis zu 300 € Kassen-Bonus sichern &amp; Rente hebeln</h2>
-        <p style="color:var(--muted);font-size:0.95rem;margin-bottom:20px;">Trag deine E-Mail-Adresse ein – du gelangst sofort zur Download-Seite mit dem PDF und kannst optional deinen 30-Minuten-Check anfragen.</p>
+        <span class="section-eyebrow">Deine persönliche Checkliste</span>
+        <h2 style="color:var(--navy);margin-bottom:8px;">Deine Auswertung als PDF – mit Ampel, Potenzialen &amp; To-dos</h2>
+        <p style="color:var(--muted);font-size:0.95rem;margin-bottom:20px;">Das PDF wird aus <strong>deinen Antworten im Finanzcheck</strong> erstellt – nicht zu verwechseln mit der allgemeinen Checkliste ohne Fragen. Trag deine E-Mail-Adresse ein – du gelangst sofort zur Download-Seite mit deinem PDF und kannst optional deinen persönlichen 30-Minuten-Check anfragen.</p>
 
         <form id="lead-form" action="danke.html" method="get">
           <div class="form-row">
@@ -187,6 +198,16 @@
     const isHousehold = (ans) => isCouple(ans) && ans.moneyMode && ans.moneyMode !== 'Jeder für sich';
     const eur = (n) => Math.round(n).toLocaleString('de-DE') + ' €';
     const num = (v) => (typeof v === 'number' && !Number.isNaN(v) ? v : null);
+    // Ausgaben werden nur noch grob abgefragt: Spanne → Rechenwert (Mitte der Spanne)
+    const EXPENSE_RANGES = {
+      'Unter 1.000 €': 800,
+      '1.000 bis 2.000 €': 1500,
+      '2.000 bis 3.000 €': 2500,
+      '3.000 bis 4.000 €': 3500,
+      '4.000 bis 5.000 €': 4500,
+      'Mehr als 5.000 €': 5800
+    };
+    const expenseValue = (v) => (typeof v === 'number' ? v : (EXPENSE_RANGES[v] || null));
 
     const questions = [
       {
@@ -329,28 +350,24 @@
         stage: 2,
         stageName: 'Etappe 2: Beruf & Cashflow',
         dynamicTitle: (ans) => isHousehold(ans)
-          ? 'Wie hoch sind eure monatlichen Ausgaben als Haushalt insgesamt?'
-          : 'Wie hoch sind deine monatlichen Ausgaben insgesamt?',
-        dynamicHint: (ans) => !isHousehold(ans)
-          ? 'Inklusive Miete/Kredit, Fixkosten und Alltag – ohne das, was du sparst.'
-          : ans.moneyMode === 'Teils gemeinsam, teils getrennt'
-            ? 'Gemeinsame Kosten plus eure persönlichen Ausgaben – ohne das, was ihr spart.'
-            : 'Inklusive Miete/Kredit, Fixkosten und Alltag – ohne das, was ihr spart.',
-        type: 'number',
-        suffix: '€ / Monat',
-        placeholder: 'z. B. 1850',
-        allowSkip: true,
+          ? 'Wie hoch sind eure monatlichen Ausgaben als Haushalt ungefähr?'
+          : 'Wie hoch sind deine monatlichen Ausgaben ungefähr?',
+        dynamicHint: (ans) => isHousehold(ans)
+          ? 'Eine grobe Einschätzung reicht: Miete/Kredit, Fixkosten und Alltag – ohne das, was ihr spart.'
+          : 'Eine grobe Einschätzung reicht: Miete/Kredit, Fixkosten und Alltag – ohne das, was du sparst.',
+        type: 'single',
+        options: Object.keys(EXPENSE_RANGES).concat('Weiß ich nicht genau'),
         liveNote: (ans) => {
-          const own = num(ans.netIncome), exp = num(ans.expenses);
+          const exp = expenseValue(ans.expenses);
           if (exp === null) return '';
           const hh = isHousehold(ans);
-          const partner = num(ans.partnerIncome);
+          const own = num(ans.netIncome), partner = num(ans.partnerIncome);
           const net = hh ? (own !== null && partner !== null ? own + partner : null) : own;
           if (net === null || net === 0) return '';
           const rest = net - exp;
           return rest >= 0
-            ? `Nach den Ausgaben ${hh ? 'bleiben euch' : 'bleiben dir'} rechnerisch <strong>${eur(rest)}</strong> im Monat.`
-            : `Achtung: Die Ausgaben liegen <strong>${eur(-rest)}</strong> über ${hh ? 'eurem Haushaltsnetto' : 'deinem Netto'}.`;
+            ? `Grob gerechnet ${hh ? 'bleiben euch' : 'bleiben dir'} nach den Ausgaben rund <strong>${eur(rest)}</strong> im Monat.`
+            : `Achtung: Die Ausgaben liegen grob <strong>${eur(-rest)}</strong> über ${hh ? 'eurem Haushaltsnetto' : 'deinem Netto'}.`;
         }
       },
       {
@@ -420,52 +437,40 @@
         allowZero: true
       },
       {
-        id: 'assets',
+        id: 'retirement',
         stage: 3,
         stageName: 'Etappe 3: Rücklagen & Vermögen',
-        title: 'Wo liegt dein Vermögen sonst noch?',
-        hint: 'Mehrfachauswahl möglich – wähle alles aus, was aktuell auf dich zutrifft.',
+        dynamicTitle: (ans) => isHousehold(ans)
+          ? 'Welche Bausteine für Vermögen und Altersvorsorge habt ihr schon?'
+          : 'Welche Bausteine für Vermögen und Altersvorsorge hast du schon?',
+        hint: 'Mehrfachauswahl möglich – wähle alles aus, was aktuell zutrifft. Ein Depot zählt hier unabhängig davon, ob es bei einer Bank oder einem Neobroker liegt.',
         type: 'multi',
-        exclusiveOption: 'Bisher nichts davon',
-        options: [
-          'Festgeld',
-          'Depot (Aktien, ETFs und Fonds)',
-          'Staatsanleihen',
-          'Vermögensverwaltung',
-          'Immobilie als Kapitalanlage',
-          'Anteile an Unternehmen (nicht börsennotiert)',
-          'Rente oder Lebensversicherung',
-          'Bausparvertrag',
-          'Gold, Silber oder andere Edelmetalle',
-          'Krypto',
-          'Bisher nichts davon'
-        ]
-      },
-      {
-        id: 'retirement',
-        stage: 4,
-        stageName: 'Etappe 4: Altersvorsorge',
-        title: 'Wie sorgst du aktuell für das Alter vor?',
-        hint: 'Mehrfachauswahl möglich – wähle deine bestehenden Bausteine.',
-        type: 'multi',
-        exclusiveOption: 'Weiß ich nicht genau',
+        exclusiveOption: ['Bisher nichts davon', 'Weiß ich nicht genau'],
         options: [
           'Gesetzliche Rente',
           'Pension',
-          'Riester, Rürup oder Altersvorsorgedepot',
           'Betriebliche Altersvorsorge',
-          'Private Rentenversicherung',
-          'Eigenes Depot fürs Alter',
-          'Vermietete Immobilie',
+          'Riester, Rürup oder Altersvorsorgedepot',
+          'Private Renten- oder Lebensversicherung',
+          'Depot',
+          'Staats- oder Unternehmensanleihen',
+          'Festgeld',
+          'Bausparvertrag',
+          'Vermögensverwaltung',
           'Selbstgenutzte Immobilie',
+          'Immobilie als Kapitalanlage',
+          'Anteile an Unternehmen (nicht börsennotiert)',
+          'Gold, Silber oder andere Edelmetalle',
+          'Krypto',
+          'Bisher nichts davon',
           'Weiß ich nicht genau'
         ]
       },
       {
         id: 'subsidyType',
         extra: true,
-        stage: 4,
-        stageName: 'Etappe 4: Altersvorsorge',
+        stage: 3,
+        stageName: 'Etappe 3: Rücklagen & Vermögen',
         title: 'Welche geförderte Vorsorge hast du genau?',
         hint: 'Mehrfachauswahl möglich. Bei Riester lohnt sich ein Blick auf den Wechsel ins Altersvorsorgedepot.',
         type: 'multi',
@@ -475,7 +480,7 @@
       {
         id: 'pensionInfo',
         stage: 4,
-        stageName: 'Etappe 4: Altersvorsorge',
+        stageName: 'Etappe 4: Rente & Verträge',
         dynamicTitle: (ans) => ans.job === 'Verbeamtet'
           ? 'Weißt du, wie hoch deine Pension heute voraussichtlich wäre?'
           : 'Weißt du, wie hoch deine Rente heute voraussichtlich wäre?',
@@ -490,7 +495,7 @@
         id: 'pensionAmount',
         extra: true,
         stage: 4,
-        stageName: 'Etappe 4: Altersvorsorge',
+        stageName: 'Etappe 4: Rente & Verträge',
         title: 'Welchen Betrag nennt sie ungefähr – brutto pro Monat?',
         hint: 'Bei der gesetzlichen Rente ist das die „Höhe Ihrer künftigen Regelaltersrente“. Damit schätzen wir deine Lücke.',
         type: 'number',
@@ -498,6 +503,17 @@
         placeholder: 'z. B. 1400',
         allowSkip: true,
         showIf: (ans) => ['Ja, ich kenne meine Renteninformation', 'So grob'].includes(ans.pensionInfo) && ans.job !== 'In Rente / Pension'
+      },
+      {
+        id: 'contractCheck',
+        stage: 4,
+        stageName: 'Etappe 4: Rente & Verträge',
+        dynamicTitle: (ans) => isHousehold(ans)
+          ? 'Wann habt ihr eure Verträge zuletzt prüfen oder vergleichen lassen?'
+          : 'Wann hast du deine Verträge zuletzt prüfen oder vergleichen lassen?',
+        hint: 'Gemeint sind Versicherungen sowie Vorsorge- und Sparverträge. Gerade ältere Verträge haben oft hohe Kosten oder veraltete Tarife.',
+        type: 'single',
+        options: ['In den letzten 12 Monaten', 'Vor 1 bis 3 Jahren', 'Vor mehr als 3 Jahren', 'Noch nie bzw. weiß ich nicht']
       }
     ];
 
@@ -521,8 +537,8 @@
       workHours: { 'Teilzeit (25 Std. oder mehr)': 'Teilzeit (ab 25 Wochenstunden)', 'Teilzeit (unter 25 Stunden)': 'Teilzeit (unter 25 Wochenstunden)', 'Minijob': 'Minijob / geringfügige Beschäftigung', 'Anderes': 'Sonstiges' },
       tracking: { 'Sehr genau, ich tracke sie': 'Sehr genau – ich führe ein Haushaltsbuch oder nutze eine App', 'So ungefähr': 'Ungefähr – ich habe einen groben Überblick', 'Ehrlich gesagt kaum': 'Eher wenig – hier gibt es noch Potenzial' },
       housing: { 'Zur Miete': 'Zur Miete', 'Eigentum mit laufendem Kredit': 'Wohneigentum mit laufender Finanzierung', 'Eigentum abbezahlt': 'Wohneigentum (schuldenfrei)', 'Andere': 'Sonstige Wohnform' },
-      assets: { 'Depot (Aktien, ETFs und Fonds)': 'Wertpapierdepot (Aktien, ETFs, Fonds)', 'Anteile an Unternehmen (nicht börsennotiert)': 'Unternehmensbeteiligungen (nicht börsennotiert)', 'Rente oder Lebensversicherung': 'Renten- oder Lebensversicherung', 'Gold, Silber oder andere Edelmetalle': 'Edelmetalle (z. B. Gold, Silber)', 'Krypto': 'Kryptowerte', 'Bisher nichts davon': 'Keine der genannten Anlagen' },
-      retirement: { 'Gesetzliche Rente': 'Gesetzliche Rentenversicherung', 'Pension': 'Beamtenversorgung (Pension)', 'Riester, Rürup oder Altersvorsorgedepot': 'Riester-/Rürup-Rente oder Altersvorsorgedepot', 'Eigenes Depot fürs Alter': 'Eigenes Wertpapierdepot für den Ruhestand', 'Weiß ich nicht genau': 'Kann ich nicht genau sagen' },
+      retirement: { 'Gesetzliche Rente': 'Gesetzliche Rentenversicherung', 'Pension': 'Beamtenversorgung (Pension)', 'Riester, Rürup oder Altersvorsorgedepot': 'Riester-/Rürup-Rente oder Altersvorsorgedepot', 'Depot': 'Depot – bei Bank oder Neobroker (z. B. ETFs, Aktien, Fonds)', 'Anteile an Unternehmen (nicht börsennotiert)': 'Unternehmensbeteiligungen (nicht börsennotiert)', 'Gold, Silber oder andere Edelmetalle': 'Edelmetalle (z. B. Gold, Silber)', 'Krypto': 'Kryptowerte', 'Bisher nichts davon': 'Bisher nichts davon', 'Weiß ich nicht genau': 'Kann ich nicht genau sagen' },
+      contractCheck: { 'Noch nie bzw. weiß ich nicht': 'Noch nie bzw. kann ich nicht sagen' },
       pensionInfo: { 'Ja, ich kenne meine Renteninformation': 'Ja, ich kenne den Betrag', 'So grob': 'Ungefähr', 'Nein': 'Nein, noch nicht' },
       moneyMode: { 'Wir wirtschaften gemeinsam': 'Gemeinsame Kasse – wir rechnen als Haushalt', 'Teils gemeinsam, teils getrennt': 'Teils gemeinsam, teils getrennt', 'Jeder für sich': 'Getrennte Kassen – jeder rechnet für sich' },
       healthInsurance: { 'Gesetzlich versichert': 'Gesetzlich versichert (GKV)', 'Privat versichert': 'Privat versichert (PKV)', 'Weiß ich nicht': 'Kann ich nicht genau sagen' },
@@ -531,7 +547,7 @@
     };
     const optLabel = (qid, opt) => (OPTION_LABELS[qid] && OPTION_LABELS[qid][opt]) || opt;
 
-    // Je Schritt werden zwei bis drei thematisch passende Fragen gemeinsam angezeigt (16 Fragen in 8 Schritten).
+    // Je Schritt werden zwei bis drei thematisch passende Fragen gemeinsam angezeigt (16 Grundfragen plus passende Unterfragen, meist rund 20, in 8 Schritten).
     // Zusatzfragen erscheinen nur, wenn sie zur Situation passen – direkt im selben Schritt.
     const PAGES = [
       ['age', 'living', 'moneyMode'],
@@ -540,8 +556,8 @@
       ['job', 'workHours', 'employerBenefits'],
       ['netIncome', 'partnerIncome', 'expenses'],
       ['savingsRate', 'tracking'],
-      ['emergencyFund', 'assets'],
-      ['retirement', 'subsidyType', 'pensionInfo', 'pensionAmount']
+      ['emergencyFund', 'retirement', 'subsidyType'],
+      ['pensionInfo', 'pensionAmount', 'contractCheck']
     ];
     const qById = Object.fromEntries(questions.map(q => [q.id, q]));
 
@@ -732,7 +748,7 @@
       const partnerNet = household ? num(answers.partnerIncome) : null;
       // Bei Haushaltsrechnung nur dann mit Haushaltsnetto rechnen, wenn beide Beträge bekannt sind
       const net = household ? (ownNet !== null && partnerNet !== null ? ownNet + partnerNet : null) : ownNet;
-      const expensesKnown = num(answers.expenses);
+      const expensesKnown = expenseValue(answers.expenses);
       const savings = num(answers.savingsRate) || 0;
       const emergency = num(answers.emergencyFund) || 0;
       const isSelf = answers.job === 'Selbstständig';
@@ -743,8 +759,10 @@
       const isGKV = !['Privat versichert', 'Privat mit Beihilfe'].includes(answers.healthInsurance);
       const kids = { '1': 1, '2': 2, '3 oder mehr': 3 }[answers.children] || 0;
       const wir = household; // Ansprache „ihr/euch“ statt „du/dir“
+      const du = (a, b) => (wir ? b : a);
+      const questionCount = getActiveQuestions().length;
 
-      // Ausgaben: ohne Angabe grob schätzen (und das offen sagen)
+      // Ausgaben: grobe Spanne; ohne Angabe grob schätzen (und das offen sagen)
       const expenses = expensesKnown !== null ? expensesKnown : (net ? Math.round(net * 0.72) : null);
       const expensesEstimated = expensesKnown === null && expenses !== null;
       const free = net && expenses !== null ? net - expenses - savings : null;
@@ -753,100 +771,180 @@
       const targetEmergency = expenses !== null ? expenses * targetMonths : null;
       const bufferMonths = expenses ? emergency / expenses : null;
 
-      // --- 1. Ampel: Cashflow & Notgroschen ---------------------------------
-      let cashStatus = 'yellow', cashLabel = 'Genauer hinschauen', cashText;
-      if (expenses === null) {
-        cashText = `${wir ? 'Euer' : 'Dein'} Notgroschen liegt bei ${eur(emergency)}. Ohne Angaben zu Netto und Ausgaben können wir nicht prüfen, wie lange er reicht – als Richtwert gelten ${targetMonths} Monatsausgaben.`;
-      } else {
-        const monthsTxt = bufferMonths !== null ? bufferMonths.toLocaleString('de-DE', { maximumFractionDigits: 1 }) : '0';
-        cashText = `${wir ? 'Euer' : 'Dein'} Notgroschen von ${eur(emergency)} reicht für etwa ${monthsTxt} Monate. Richtwert${isSelf ? ' für Selbstständige' : ''}: ${targetMonths} Monatsausgaben, also ca. ${eur(targetEmergency)}${expensesEstimated ? ' (Ausgaben geschätzt)' : ''}.`;
-        if (free !== null && free < 0) {
-          cashStatus = 'red'; cashLabel = 'Handlungsbedarf';
-          cashText = `Ausgaben und Sparrate liegen zusammen ${eur(-free)} über ${wir ? 'eurem Haushaltsnetto' : 'deinem Netto'}. ${wir ? 'Prüft' : 'Prüf'} zuerst Fixkosten und Abos, damit kein Minus entsteht. ` + cashText;
-        } else if (bufferMonths >= targetMonths && answers.tracking !== 'Ehrlich gesagt kaum') {
-          cashStatus = 'green'; cashLabel = 'Gut aufgestellt';
-          cashText = `Starke Basis: ${wir ? 'Euer' : 'Dein'} Puffer von ${eur(emergency)} deckt rund ${monthsTxt} Monatsausgaben. Überschüsse ${wir ? 'könnt ihr' : 'kannst du'} gezielt investieren.`;
-        } else if (bufferMonths < 1.5 || answers.tracking === 'Ehrlich gesagt kaum') {
-          cashStatus = 'red'; cashLabel = 'Handlungsbedarf';
-          cashText += ' Ein separates Tagesgeldkonto und ein Fixkosten-Check schaffen schnell Luft.';
-        }
-      }
-
-      // --- 2. Ampel: Kassen- & Netto-Hebel ----------------------------------
-      let kassenStatus = 'yellow', kassenLabel = 'Sofort-Hebel prüfen', kassenText;
-      if (!isGKV) {
-        kassenLabel = 'Tarif prüfen';
-        kassenText = 'Mit privater Krankenversicherung greift der Kassen-Bonus nicht. Hebel sind hier Beitragsrückerstattung und ein Tarifwechsel innerhalb deiner Versicherung (§ 204 VVG).';
-      } else {
-        const parts = ['Viele gesetzliche Kassen zahlen bis zu 300 € Bonus im Jahr – und der Zusatzbeitrag unterscheidet sich je Kasse deutlich.'];
-        kassenText = parts.join(' ');
-      }
-      if (answers.healthInsurance === 'Weiß ich nicht') kassenText += ' Ob du gesetzlich oder privat versichert bist, steht auf deiner Versichertenkarte bzw. im Schreiben deiner Versicherung.';
-      if (answers.living === 'Alleinerziehend') kassenText += ' Als Alleinerziehende/r steht dir zusätzlich der Entlastungsbetrag in der Steuer zu.';
-
-      // --- 3. Ampel: Altersvorsorge & Rente ---------------------------------
-      const retArr = answers.retirement || [];
+      const retArr = Array.isArray(answers.retirement) ? answers.retirement : [];
       const subsidy = Array.isArray(answers.subsidyType) ? answers.subsidyType : [];
-      const hasPrivate = retArr.some(r => ['Riester, Rürup oder Altersvorsorgedepot', 'Betriebliche Altersvorsorge', 'Private Rentenversicherung', 'Eigenes Depot fürs Alter', 'Vermietete Immobilie'].includes(r));
+      const PRIVATE = ['Riester, Rürup oder Altersvorsorgedepot', 'Betriebliche Altersvorsorge', 'Private Renten- oder Lebensversicherung', 'Depot', 'Immobilie als Kapitalanlage'];
+      const hasPrivate = retArr.some(r => PRIVATE.includes(r));
       const hasAVD = subsidy.includes('Altersvorsorgedepot');
-      let retStatus = 'red', retLabel = 'Hohes Förderpotenzial';
-      let retText = 'Aktuell verlässt du dich stark auf die Basis-Versorgung. Mit staatlichen Zulagen und dem Zinseszins-Hebel schließt du deine Rentenlücke deutlich leichter.';
-      if (isRetired) {
-        retStatus = 'yellow'; retLabel = 'Ruhestand gestalten';
-        retText = 'Du bist bereits im Ruhestand. Jetzt zählt, dass dein Geld planbar reicht: Entnahmeplan, Puffer für größere Ausgaben und günstige Anlage des Vermögens.';
-      } else if (hasPrivate && answers.pensionInfo === 'Ja, ich kenne meine Renteninformation') {
-        retStatus = 'green'; retLabel = 'Gute Struktur';
-        retText = 'Du sorgst bereits aktiv vor und kennst deine Renteninfo. Ein kurzer Check prüft, ob du alle Zulagen & Steuervorteile voll ausschöpfst.';
-      } else if (hasPrivate) {
-        retStatus = 'yellow'; retLabel = 'Optimierung prüfen';
-        retText = 'Du hast erste Vorsorge-Bausteine gestartet – prüfe, ob deine Netto-Rentenlücke (nach Steuern & Inflation) wirklich gedeckt ist.';
-      } else if (answers.job === 'Verbeamtet' || retArr.includes('Pension')) {
-        retStatus = 'yellow'; retLabel = 'Versorgungslücke prüfen';
-        retText = 'Die Pension ist eine solide Basis, deckt aber meist nicht das volle Netto ab. Ein zusätzlicher Baustein schließt die Lücke – auch Beamte bekommen die Zulagen fürs Altersvorsorgedepot.';
-      }
-      // Konkrete Lücke aus der Renteninformation (grob: netto ≈ 85 % von brutto, ohne Inflation)
-      const pensionGross = num(answers.pensionAmount);
-      let pensionGap = null;
-      if (!isRetired && pensionGross !== null && ownNet) {
-        const pensionNet = Math.round(pensionGross * 0.85);
-        pensionGap = ownNet - pensionNet;
-        retText += pensionGap > 0
-          ? ` Laut deiner Angabe erhältst du ca. ${eur(pensionGross)} brutto, also grob ${eur(pensionNet)} netto. Gegenüber deinem heutigen Netto fehlen damit ca. ${eur(pensionGap)} im Monat – vor Inflation.`
-          : ` Laut deiner Angabe (ca. ${eur(pensionGross)} brutto, grob ${eur(pensionNet)} netto) deckt die Rente dein heutiges Netto weitgehend – Inflation ist dabei noch nicht berücksichtigt.`;
-        if (pensionGap > 0 && retStatus === 'green') { retStatus = 'yellow'; retLabel = 'Lücke prüfen'; }
+      const hasDepot = retArr.includes('Depot') || retArr.includes('Vermögensverwaltung');
+      const INTEREST_ONLY = ['Festgeld', 'Bausparvertrag', 'Staats- oder Unternehmensanleihen'];
+      const assetTypes = retArr.filter(r => !['Gesetzliche Rente', 'Pension', 'Bisher nichts davon', 'Weiß ich nicht genau', 'Selbstgenutzte Immobilie'].includes(r));
+      const contract = answers.contractCheck || '';
+      const contractFresh = contract === 'In den letzten 12 Monaten';
+      const contractOld = contract === 'Vor mehr als 3 Jahren' || contract === 'Noch nie bzw. weiß ich nicht';
+
+      // Grün ist möglich – bekommt aber immer einen Hinweis, worauf trotzdem zu achten ist
+      const cards = {};
+      const card = (key, title, status, label, text, hint) => { cards[key] = { title, status, label, text, hint: status === 'green' ? hint : '' }; };
+
+      // --- Cashflow & Notgroschen -------------------------------------------
+      {
+        let st = 'yellow', lb = 'Genauer hinschauen', tx;
+        if (expenses === null) {
+          tx = `${du('Dein', 'Euer')} Notgroschen liegt bei ${eur(emergency)}. Ohne Angaben zu Netto und Ausgaben können wir nicht prüfen, wie lange er reicht – als Richtwert gelten ${targetMonths} Monatsausgaben.`;
+        } else {
+          const monthsTxt = bufferMonths !== null ? bufferMonths.toLocaleString('de-DE', { maximumFractionDigits: 1 }) : '0';
+          tx = `${du('Dein', 'Euer')} Notgroschen von ${eur(emergency)} reicht für etwa ${monthsTxt} Monate. Richtwert${isSelf ? ' für Selbstständige' : ''}: ${targetMonths} Monatsausgaben, also ca. ${eur(targetEmergency)}${expensesEstimated ? ' (Ausgaben geschätzt)' : ' (bei grob angegebenen Ausgaben)'}.`;
+          if (free !== null && free < 0) {
+            st = 'red'; lb = 'Handlungsbedarf';
+            tx = `Ausgaben und Sparrate liegen zusammen grob ${eur(-free)} über ${du('deinem Netto', 'eurem Haushaltsnetto')}. ${du('Prüf', 'Prüft')} zuerst Fixkosten und Abos, damit kein Minus entsteht. ` + tx;
+          } else if (bufferMonths >= targetMonths && answers.tracking !== 'Ehrlich gesagt kaum') {
+            st = 'green'; lb = 'Gut aufgestellt';
+            tx = `Starke Basis: ${du('Dein', 'Euer')} Puffer von ${eur(emergency)} deckt rund ${monthsTxt} Monatsausgaben. Überschüsse ${du('kannst du', 'könnt ihr')} gezielt investieren.`;
+          } else if (bufferMonths < 1.5 || answers.tracking === 'Ehrlich gesagt kaum') {
+            st = 'red'; lb = 'Handlungsbedarf';
+            tx += ' Ein separates Tagesgeldkonto und ein Fixkosten-Check schaffen schnell Luft.';
+          }
+        }
+        card('cash', 'Cashflow & Notgroschen', st, lb, tx,
+          `Ein großer Puffer auf dem Girokonto verliert durch Inflation an Wert – alles über ${targetMonths} Monatsausgaben ${du('sollte', 'sollte bei euch')} besser arbeiten.`);
       }
 
-      document.getElementById('ampel-grid').innerHTML = `
-        <div class="ampel-card">
-          <span class="ampel-status status-${cashStatus}"><span class="ampel-dot"></span>${cashLabel}</span>
-          <h3>1. Cashflow &amp; Notgroschen</h3>
-          <p>${cashText}</p>
-        </div>
-        <div class="ampel-card">
-          <span class="ampel-status status-${kassenStatus}"><span class="ampel-dot"></span>${kassenLabel}</span>
-          <h3>2. Kassen- &amp; Netto-Hebel</h3>
-          <p>${kassenText}</p>
-        </div>
-        <div class="ampel-card">
-          <span class="ampel-status status-${retStatus}"><span class="ampel-dot"></span>${retLabel}</span>
-          <h3>3. Altersvorsorge &amp; Rente</h3>
-          <p>${retText}</p>
-        </div>
-      `;
+      // --- Sparen & Vermögen ------------------------------------------------
+      {
+        let st = 'yellow', lb = 'Ausbaufähig', tx;
+        const quotePct = savingsQuote !== null ? Math.round(savingsQuote * 100) : null;
+        const quoteTxt = quotePct !== null ? `Mit ${eur(savings)} im Monat ${du('sparst du', 'spart ihr')} rund ${quotePct} % ${du('deines', 'eures')} Nettos.` : `${du('Du sparst', 'Ihr spart')} ${eur(savings)} im Monat.`;
+        const onlyInterest = assetTypes.length > 0 && assetTypes.every(t => INTEREST_ONLY.includes(t));
+        if (savings === 0 && assetTypes.length === 0) {
+          st = 'red'; lb = 'Noch kein Vermögensaufbau';
+          tx = `Aktuell fließt nichts in den Vermögensaufbau. Schon ein kleiner Sparplan ab 25 € im Monat bringt den Zinseszins ins Rollen.`;
+        } else if ((quotePct !== null ? quotePct >= 10 : savings >= 200) && hasDepot) {
+          st = 'green'; lb = 'Auf gutem Weg';
+          tx = `${quoteTxt} Mit Depot ${du('nutzt du', 'nutzt ihr')} bereits die Renditechancen des Kapitalmarkts.`;
+        } else {
+          tx = quoteTxt + (onlyInterest
+            ? ` ${du('Dein', 'Euer')} Vermögen liegt vor allem in Zinsanlagen – nach Inflation bleibt davon oft wenig übrig. Eine breite Streuung, z. B. über ETFs, kann langfristig mehr bringen.`
+            : hasDepot
+              ? ' Eine Sparquote von 10 % oder mehr ist ein guter Richtwert für den langfristigen Vermögensaufbau.'
+              : ' Ein Depot bei Bank oder Neobroker ist der einfachste Weg, langfristig von Renditen zu profitieren.');
+        }
+        card('save', 'Sparen & Vermögen', st, lb, tx,
+          'Eine hohe Sparrate allein reicht nicht: Laufen Spar- oder Vorsorgeverträge mit hohen Kosten, geht ein spürbarer Teil der Rendite verloren.');
+      }
+
+      // --- Altersvorsorge & Rente -------------------------------------------
+      let pensionGap = null;
+      {
+        let st = 'red', lb = 'Hohes Förderpotenzial';
+        let tx = `Aktuell ${du('verlässt du dich', 'verlasst ihr euch')} stark auf die Basis-Versorgung. Mit staatlichen Zulagen und dem Zinseszins-Hebel ${du('schließt du deine', 'schließt ihr eure')} Rentenlücke deutlich leichter.`;
+        if (isRetired) {
+          st = 'yellow'; lb = 'Ruhestand gestalten';
+          tx = 'Du bist bereits im Ruhestand. Jetzt zählt, dass dein Geld planbar reicht: Entnahmeplan, Puffer für größere Ausgaben und günstige Anlage des Vermögens.';
+        } else if (hasPrivate && answers.pensionInfo === 'Ja, ich kenne meine Renteninformation') {
+          st = 'green'; lb = 'Gute Struktur';
+          tx = 'Du sorgst bereits aktiv vor und kennst deine Renteninformation. Ein kurzer Check zeigt, ob du alle Zulagen & Steuervorteile voll ausschöpfst.';
+        } else if (hasPrivate) {
+          st = 'yellow'; lb = 'Optimierung prüfen';
+          tx = 'Du hast erste Vorsorge-Bausteine gestartet – prüfe, ob deine Netto-Rentenlücke (nach Steuern & Inflation) wirklich gedeckt ist.';
+        } else if (answers.job === 'Verbeamtet' || retArr.includes('Pension')) {
+          st = 'yellow'; lb = 'Versorgungslücke prüfen';
+          tx = 'Die Pension ist eine solide Basis, deckt aber meist nicht das volle Netto ab. Ein zusätzlicher Baustein schließt die Lücke – auch Beamte bekommen die Zulagen fürs Altersvorsorgedepot.';
+        }
+        // Konkrete Lücke aus der Renteninformation (grob: netto ≈ 85 % von brutto, ohne Inflation)
+        const pensionGross = num(answers.pensionAmount);
+        if (!isRetired && pensionGross !== null && ownNet) {
+          const pensionNet = Math.round(pensionGross * 0.85);
+          pensionGap = ownNet - pensionNet;
+          tx += pensionGap > 0
+            ? ` Laut deiner Angabe erhältst du ca. ${eur(pensionGross)} brutto, also grob ${eur(pensionNet)} netto. Gegenüber deinem heutigen Netto fehlen damit ca. ${eur(pensionGap)} im Monat – vor Inflation.`
+            : ` Laut deiner Angabe (ca. ${eur(pensionGross)} brutto, grob ${eur(pensionNet)} netto) deckt die Rente dein heutiges Netto weitgehend – Inflation ist dabei noch nicht berücksichtigt.`;
+          if (pensionGap > 0 && st === 'green') { st = 'yellow'; lb = 'Lücke prüfen'; }
+        }
+        card('ret', 'Altersvorsorge & Rente', st, lb, tx,
+          'Gute Struktur heißt nicht automatisch günstige Verträge: Effektivkosten und Zulagen-Nutzung sollten regelmäßig geprüft werden.');
+      }
+
+      // --- Kassen- & Netto-Hebel --------------------------------------------
+      {
+        let st = 'yellow', lb = 'Sofort-Hebel prüfen', tx;
+        if (!isGKV) {
+          lb = 'Tarif prüfen';
+          tx = 'Mit privater Krankenversicherung greift der Kassen-Bonus nicht. Hebel sind hier Beitragsrückerstattung und ein Tarifwechsel innerhalb deiner Versicherung (§ 204 VVG).';
+        } else if (contractFresh) {
+          st = 'green'; lb = 'Kürzlich verglichen';
+          tx = 'Du hast deine Verträge im letzten Jahr prüfen lassen. Bonus und Zusatzbeitrag deiner Krankenkasse sollten dabei mit im Blick gewesen sein.';
+        } else {
+          tx = 'Viele gesetzliche Kassen zahlen bis zu 300 € Bonus im Jahr – und der Zusatzbeitrag unterscheidet sich je Kasse deutlich.';
+        }
+        if (answers.healthInsurance === 'Weiß ich nicht') tx += ' Ob du gesetzlich oder privat versichert bist, steht auf deiner Versichertenkarte bzw. im Schreiben deiner Versicherung.';
+        if (answers.living === 'Alleinerziehend') tx += ' Als Alleinerziehende/r steht dir zusätzlich der Entlastungsbetrag in der Steuer zu.';
+        card('kassen', 'Kassen- & Netto-Hebel', st, lb, tx,
+          'Zusatzbeiträge und Bonusprogramme ändern sich jedes Jahr – ein kurzer Vergleich zum Jahreswechsel lohnt sich trotzdem.');
+      }
+
+      // --- Verträge & Kosten ------------------------------------------------
+      {
+        let st = 'yellow', lb = 'Prüfung fällig', tx;
+        if (contractFresh) {
+          st = 'green'; lb = 'Aktuell geprüft';
+          tx = `${du('Deine', 'Eure')} Verträge wurden in den letzten 12 Monaten geprüft oder verglichen – sehr gut.`;
+        } else if (contractOld) {
+          st = 'red'; lb = 'Kosten-Check empfohlen';
+          tx = `${du('Deine', 'Eure')} Verträge wurden länger nicht oder noch nie geprüft. Gerade ältere Versicherungs- und Vorsorgeverträge haben oft hohe Kosten oder veraltete Tarife.`;
+        } else {
+          tx = `Die letzte Prüfung liegt 1 bis 3 Jahre zurück. Tarife, Kosten und Bedarf ändern sich – ein erneuter Blick lohnt sich.`;
+        }
+        card('vertrag', 'Verträge & Kosten', st, lb, tx,
+          'Auch geprüfte Verträge können teuer sein: Entscheidend sind die Effektivkosten – ein Vergleich zeigt, ob es günstiger geht.');
+      }
+
+      // Reihenfolge: Bei orangem Kassen-Hebel steht er unter der Altersvorsorge
+      const order = cards.kassen.status === 'yellow'
+        ? ['cash', 'save', 'ret', 'kassen', 'vertrag']
+        : ['cash', 'kassen', 'save', 'ret', 'vertrag'];
+      const ampel = order.map(k => cards[k]);
+
+      document.getElementById('ampel-grid').innerHTML = ampel.map((c, i) => `
+        <div class="ampel-card ampel-card--${c.status}">
+          <span class="ampel-status status-${c.status}"><span class="ampel-dot"></span>${c.label}</span>
+          <h3>${i + 1}. ${c.title.replace('&', '&amp;')}</h3>
+          <p>${c.text}</p>
+          ${c.hint ? `<p class="ampel-hint"><strong>Hinweis:</strong> ${c.hint}</p>` : ''}
+        </div>`).join('');
+      document.getElementById('result-count').textContent = `Auswertung aus ${questionCount} beantworteten Fragen`;
 
       // --- Zahlen auf einen Blick (nur für die PDF, nicht auf der Seite) ---
       const kpis = [];
       if (household && net !== null) kpis.push(['Haushaltsnetto', eur(net), `du ${eur(ownNet)} + Partner ${eur(partnerNet)}`]);
       else if (ownNet !== null) kpis.push([household ? 'Dein Netto' : 'Netto', eur(ownNet), household ? 'Partner-Netto fehlt für die Haushaltsrechnung' : 'pro Monat']);
-      if (expenses !== null) kpis.push([wir ? 'Haushaltsausgaben' : 'Ausgaben', eur(expenses), expensesEstimated ? 'geschätzt (72 % vom Netto)' : 'pro Monat']);
-      if (free !== null) kpis.push(['Frei verfügbar', (free < 0 ? '-' : '') + eur(Math.abs(free)), 'nach Ausgaben & Sparrate']);
+      if (expenses !== null) kpis.push([wir ? 'Haushaltsausgaben' : 'Ausgaben', 'ca. ' + eur(expenses), expensesEstimated ? 'geschätzt (72 % vom Netto)' : `grob: ${answers.expenses}`]);
+      if (free !== null) kpis.push(['Frei verfügbar', (free < 0 ? '-' : '') + 'ca. ' + eur(Math.abs(free)), 'nach Ausgaben & Sparrate']);
       if (savingsQuote !== null) kpis.push(['Sparquote', Math.round(savingsQuote * 100) + ' %', `${eur(savings)} im Monat`]);
       if (bufferMonths !== null) kpis.push(['Notgroschen reicht', bufferMonths.toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' Monate', `Ziel: ${targetMonths} Monate`]);
       if (pensionGap !== null && pensionGap > 0) kpis.push(['Geschätzte Rentenlücke', eur(pensionGap), 'pro Monat, vor Inflation']);
 
-      // --- Individuelle Erkenntnisse ----------------------------------------
+      // --- Rückmeldungen: Was schon gut läuft -------------------------------
+      const positives = [];
+      if (bufferMonths !== null && bufferMonths >= targetMonths) positives.push(`${du('Dein', 'Euer')} Notgroschen deckt mindestens ${targetMonths} Monatsausgaben – das gibt Sicherheit bei unerwarteten Kosten.`);
+      if (savingsQuote !== null && savingsQuote >= 0.1) positives.push(`${du('Du sparst', 'Ihr spart')} mehr als 10 % ${du('deines', 'eures')} Nettos – eine starke Basis für den Vermögensaufbau.`);
+      if (answers.tracking === 'Sehr genau, ich tracke sie') positives.push(`${du('Du hast deine', 'Ihr habt eure')} Ausgaben genau im Blick – das macht jeden weiteren Hebel planbar.`);
+      if (hasDepot) positives.push(`${du('Du investierst', 'Ihr investiert')} bereits am Kapitalmarkt und ${du('nutzt', 'nutzt')} damit langfristige Renditechancen.`);
+      if (assetTypes.length >= 3) positives.push(`${du('Dein', 'Euer')} Vermögen ist auf mehrere Bausteine verteilt – das senkt das Risiko.`);
+      if (hasBavZuschuss) positives.push('Du nutzt bereits den Arbeitgeberzuschuss zur Betriebsrente – geschenktes Geld für deine Vorsorge.');
+      if (answers.pensionInfo === 'Ja, ich kenne meine Renteninformation') positives.push('Du kennst deine Renteninformation – damit lässt sich die Rentenlücke konkret berechnen.');
+      if (hasAVD) positives.push('Du nutzt bereits das Altersvorsorgedepot und damit die staatlichen Zulagen.');
+      if (answers.childrenSaving === 'Ja, mit Kinderdepot oder ETF-Sparplan') positives.push(`${du('Du sparst', 'Ihr spart')} schon renditeorientiert für ${du('deine', 'eure')} Kinder.`);
+      if (answers.loanFixation === 'In mehr als 5 Jahren') positives.push('Deine Zinsbindung läuft noch mehr als 5 Jahre – das gibt Planungssicherheit.');
+      if (answers.housing === 'Eigentum abbezahlt') positives.push('Schuldenfreies Wohneigentum senkt deine Fixkosten im Alter deutlich.');
+      if (contractFresh) positives.push(`${du('Deine', 'Eure')} Verträge sind frisch geprüft.`);
+
+      // --- Rückmeldungen: Wo noch Potenzial steckt --------------------------
       const insights = [];
-      if (isGKV) insights.push('Bis zu 300 € Krankenkassen-Bonus pro Jahr + Zusatzbeitrags-Check über Kassenkompass.de nutzbar.');
+      if (isGKV && !contractFresh) insights.push('Bis zu 300 € Krankenkassen-Bonus pro Jahr + Zusatzbeitrags-Check über Kassenkompass.de nutzbar.');
+      if (contractOld) insights.push(`${du('Deine', 'Eure')} Verträge wurden länger nicht geprüft – bei älteren Verträgen stecken oft vermeidbare Kosten.`);
+      if (savings === 0) insights.push('Aktuell sparst du nichts zusätzlich – schon 25 € im Monat bringen den Zinseszins ins Rollen.');
+      if (!hasDepot && assetTypes.length > 0 && assetTypes.every(t => INTEREST_ONLY.includes(t))) insights.push('Dein Vermögen liegt vor allem in Zinsanlagen – nach Inflation bleibt davon oft wenig Rendite.');
       if (isEmployee && !hasBavZuschuss && answers.job === 'Angestellt') insights.push('Bei einer Betriebsrente aus Entgeltumwandlung muss der Arbeitgeber meist mindestens 15 % dazugeben – das lohnt sich zu prüfen.');
       if (kids > 0 && !isRetired) insights.push(`Mit ${kids === 1 ? 'einem Kind' : (answers.children === '3 oder mehr' ? '3 oder mehr Kindern' : kids + ' Kindern')} gibt es im Altersvorsorgedepot bis zu 300 € Kinderzulage pro Kind und Jahr – solange Kindergeld bezogen wird.`);
       if (answers.childrenSaving === 'Noch nicht') insights.push('Schon 25 € im Monat in einem Kinder-Sparplan können bis zum 18. Geburtstag auf rund 9.700 € wachsen (bei angenommenen 6 % Rendite pro Jahr).');
@@ -859,13 +957,18 @@
       }
       if (isCouple(answers) && !isRetired) insights.push('Auch dein Partner kann eigene Zulagen im Altersvorsorgedepot bekommen – als Paar verdoppelt sich der Förder-Hebel.');
       if (answers.loanFixation === 'In weniger als 2 Jahren') insights.push('Deine Zinsbindung endet bald: Ein Forward-Darlehen oder früher Konditionsvergleich für die Anschlussfinanzierung kann sich jetzt lohnen.');
-      else if (answers.housing === 'Eigentum mit laufendem Kredit') insights.push('Laufender Immobilienkredit: Zinsbindung, Anschlussfinanzierung und Kreditabsicherung regelmäßig checken.');
+      else if (answers.housing === 'Eigentum mit laufendem Kredit' && answers.loanFixation !== 'In mehr als 5 Jahren') insights.push('Laufender Immobilienkredit: Zinsbindung, Anschlussfinanzierung und Kreditabsicherung regelmäßig checken.');
       if (answers.homeWish === 'Ja, in den nächsten 5 Jahren') insights.push('Wohneigentum geplant: Eigenkapital gezielt aufbauen – Wohnungsbauprämie und Arbeitnehmer-Sparzulage können dabei helfen.');
       if (subsidy.includes('Riester-Rente')) insights.push('Alter Riester-Vertrag: Kosten prüfen und klären, ob eine Übertragung ins neue Altersvorsorgedepot sinnvoll ist.');
       if (isSelf && !hasPrivate) insights.push('Als Selbstständige/r baust du kaum gesetzliche Rente auf – eine eigene, flexible Vorsorge ist hier besonders wichtig.');
+      if (!isRetired && answers.pensionInfo === 'Nein') insights.push('Ohne Renteninformation bleibt die Rentenlücke eine Schätzung – sie kommt automatisch ab 27, jünger kannst du sie im Beratungsgespräch anfordern.');
 
-      const listEl = document.getElementById('insight-list');
-      listEl.innerHTML = insights.map(i => `<li>${i}</li>`).join('');
+      const fill = (id, arr, empty) => {
+        const el = document.getElementById(id);
+        el.innerHTML = arr.length ? arr.map(i => `<li>${i}</li>`).join('') : `<li>${empty}</li>`;
+      };
+      fill('positive-list', positives, 'Hier ist noch Luft nach oben – die Punkte rechts zeigen dir, wo du ansetzen kannst.');
+      fill('insight-list', insights, 'Aktuell keine weiteren Auffälligkeiten.');
 
       // --- Potenzial: Summe der Hebel, die zu den Antworten passen ----------
       let lo = 0, hi = 0;
@@ -883,16 +986,13 @@
       try {
         sessionStorage.setItem('geldhebel_check', JSON.stringify({
           answers,
-          summary: { cashLabel, kassenLabel, retLabel, maxPot },
+          summary: { cashLabel: cards.cash.label, kassenLabel: cards.kassen.label, retLabel: cards.ret.label, maxPot },
           // Für die persönliche PDF auf danke.html
-          ampel: [
-            { title: 'Cashflow & Notgroschen', status: cashStatus, label: cashLabel, text: cashText },
-            { title: 'Kassen- & Netto-Hebel', status: kassenStatus, label: kassenLabel, text: kassenText },
-            { title: 'Altersvorsorge & Rente', status: retStatus, label: retLabel, text: retText }
-          ],
+          ampel: ampel.map(c => ({ key: Object.keys(cards).find(k => cards[k] === c), title: c.title, status: c.status, label: c.label, text: c.text, hint: c.hint })),
+          positives,
           insights,
           kpis: kpis.map(([label, value, sub]) => ({ label, value, sub })),
-          meta: { isEmployee, hasPrivate, isGKV, isRetired, isSelf, household, targetEmergency, targetMonths, pensionGap, createdAt: new Date().toISOString() }
+          meta: { isEmployee, hasPrivate, isGKV, isRetired, isSelf, household, targetEmergency, targetMonths, pensionGap, questionCount, cashStatus: cards.cash.status, createdAt: new Date().toISOString() }
         }));
       } catch (e) {}
     }
@@ -917,7 +1017,7 @@
     renderQuestion();
   </script>
   <script src="assets/js/form-config.js?v=c5abc246"></script>
-  <script src="assets/js/forms.js?v=1edc986e"></script>
+  <script src="assets/js/forms.js?v=e8d57739"></script>
   <script>
     // Checklisten-Anmeldung: an Brevo (Double-Opt-in) senden, dann zur Danke-Seite
     (function () {

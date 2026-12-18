@@ -7,7 +7,7 @@
   <meta name="description" content="So funktioniert Dein Geldhebel, warum der Check kostenlos ist und Antworten auf häufige Fragen." />
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="assets/css/app.css?v=ecbb5240" />
+  <link rel="stylesheet" href="assets/css/app.css?v=9ce9abbf" />
 </head>
 <body>
   <!-- Header -->
@@ -34,7 +34,7 @@
     <nav class="mobile-menu" id="mobile-menu" aria-label="Seitennavigation" hidden>
       <ul>
         <li><a href="index.html"><span class="mm-ico" aria-hidden="true">🏠</span><span>Startseite<small>Alle Funktionen im Überblick</small></span></a></li>
-        <li><a href="finanzcheck.html"><span class="mm-ico" aria-hidden="true">✅</span><span>Finanzcheck<small>16 Fragen, anonym im Browser</small></span></a></li>
+        <li><a href="finanzcheck.html"><span class="mm-ico" aria-hidden="true">✅</span><span>Finanzcheck<small>Rund 20 Fragen, anonym im Browser</small></span></a></li>
         <li><a href="rechner.html"><span class="mm-ico" aria-hidden="true">📈</span><span>Geldhebel-Rechner<small>Rentenlücke, Sparplan, Förderung</small></span></a></li>
         <li><a href="altersvorsorgedepot.html"><span class="mm-ico" aria-hidden="true">🏦</span><span>Altersvorsorgedepot<small>Zulagen &amp; worauf du achten solltest</small></span></a></li>
         <li><a href="finanzcheck.html#pdf-sichern"><span class="mm-ico" aria-hidden="true">📄</span><span>Checkliste sichern<small>Kostenloses PDF</small></span></a></li>
@@ -60,7 +60,7 @@
         <div class="card">
           <div class="step-num">1</div>
           <h3>Finanzcheck durchführen</h3>
-          <p>Beantworte die <a href="finanzcheck.html" style="color:var(--navy);font-weight:700;">16 kurzen Fragen</a> anonym in deinem Browser und erkenne sofort auf deiner Ampel, wo Geld liegen bleibt.</p>
+          <p>Beantworte die <a href="finanzcheck.html" style="color:var(--navy);font-weight:700;">rund 20 kurzen Fragen</a> anonym in deinem Browser und erkenne sofort auf deiner Ampel, wo Geld liegen bleibt.</p>
         </div>
         <div class="card">
           <div class="step-num">2</div>
@@ -77,6 +77,38 @@
     </div>
   </section>
 
+  <!-- Wissen: 3-Schichten-Modell der Altersvorsorge -->
+  <section class="block" id="drei-schichten">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">Wissen kompakt</div>
+        <h2>Das 3-Schichten-Modell der Altersvorsorge</h2>
+        <p>In Deutschland wird die Altersvorsorge in drei Schichten eingeteilt. Sie unterscheiden sich darin, wie stark der Staat fördert und wie flexibel du an dein Geld kommst.</p>
+      </div>
+      <div class="grid-3 layers">
+        <div class="card layer">
+          <span class="layer-num">Schicht 1</span>
+          <h3>Basisversorgung</h3>
+          <p>Gesetzliche Rente, Beamtenversorgung (Pension), berufsständische Versorgungswerke und die Rürup-Rente (Basisrente).</p>
+          <p class="layer-meta"><strong>Förderung:</strong> Beiträge sind steuerlich absetzbar, die Rente wird später versteuert. <strong>Flexibilität:</strong> gering – Auszahlung nur als lebenslange Rente.</p>
+        </div>
+        <div class="card layer layer--focus">
+          <span class="layer-num">Schicht 2</span>
+          <h3>Geförderte Zusatzvorsorge</h3>
+          <p>Betriebliche Altersvorsorge, Riester-Rente und ab 2027 das <a href="altersvorsorgedepot.html"><strong>Altersvorsorgedepot</strong></a>, das die Riester-Rente für neue Verträge ablöst.</p>
+          <p class="layer-meta"><strong>Förderung:</strong> staatliche Zulagen bzw. Steuer- und Sozialabgabenvorteile, bei der Betriebsrente oft ein Arbeitgeberzuschuss. <strong>Flexibilität:</strong> mittel – das Geld ist für das Alter gebunden.</p>
+        </div>
+        <div class="card layer">
+          <span class="layer-num">Schicht 3</span>
+          <h3>Private Vorsorge</h3>
+          <p>Depot bzw. ETF-Sparplan, private Renten- und Lebensversicherungen, Immobilien, Tagesgeld und Festgeld.</p>
+          <p class="layer-meta"><strong>Förderung:</strong> keine Zulagen, teils Steuervorteile bei der Auszahlung. <strong>Flexibilität:</strong> hoch – du entscheidest selbst, wann du an dein Geld gehst.</p>
+        </div>
+      </div>
+      <p class="layers-note">Faustregel: Die Schichten ergänzen sich. Schicht 1 bildet die Basis, Schicht 2 holt staatliche Förderung ab, Schicht 3 sorgt für Flexibilität. Welche Mischung zu dir passt, klärst du am besten im persönlichen 30-Minuten-Check. <a href="rechner.html#rentenluecke">Rentenlücke berechnen →</a></p>
+    </div>
+  </section>
+
   <!-- Fair & Transparent -->
   <section class="block alt" id="transparenz">
     <div class="container">
@@ -88,11 +120,11 @@
       <div class="grid-2">
         <div class="card">
           <h3>0 € Kosten &amp; kein Verkaufsdruck</h3>
-          <p>Der Finanzcheck im Browser, die 2-Seiten-Checkliste und das erste 30-Minuten-Orientierungsgespräch sind für dich komplett kostenfrei und unverbindlich.</p>
+          <p>Der Finanzcheck im Browser, die Checkliste und der 30-Minuten-Check – dein persönliches Beratungsgespräch – sind für dich komplett kostenfrei und unverbindlich. Kommt eine Zusammenarbeit zustande, trägt der Makler die Tippgeber-Vergütung, nicht du.</p>
         </div>
         <div class="card">
           <h3>Unabhängige Bildungsmarke &amp; Tippgeber</h3>
-          <p><strong>Dein Geldhebel (ML Studios)</strong> bietet allgemeine Finanzbildung und vermittelt dich nur auf deinen ausdrücklichen Wunsch an zugelassene Finanz- und Versicherungspartner (§ 34d / § 34f GewO). Entscheidest du dich dort für eine Umsetzung, erhalten wir eine reguläre Tippgeber-Vergütung – für dich gelten exakt dieselben Konditionen wie überall sonst.</p>
+          <p><strong>Dein Geldhebel (ML Studios)</strong> bietet allgemeine Finanzbildung und vermittelt dich nur auf deinen ausdrücklichen Wunsch an zugelassene Finanz- und Versicherungspartner (§ 34d GewO). Entscheidest du dich dort für eine Umsetzung, erhalten wir eine reguläre Tippgeber-Vergütung – für dich gelten exakt dieselben Konditionen wie überall sonst.</p>
         </div>
       </div>
     </div>
@@ -106,8 +138,16 @@
         <h2>Kurz &amp; ehrlich beantwortet</h2>
       </div>
       <details>
-        <summary>Werden meine Antworten aus dem 16-Fragen-Check irgendwo gespeichert?</summary>
+        <summary>Werden meine Antworten aus dem Finanzcheck irgendwo gespeichert?</summary>
         <p>Nein. Deine Angaben bleiben während des Checks ausschließlich lokal in deinem eigenen Browser. Nur wenn du auf der nächsten Seite aktiv die Checkbox setzt, dass deine Übersicht zur Vorbereitung auf deinen 30-Minuten-Check mitgesendet werden soll, werden deine Antworten an unser Beratungsteam übermittelt.</p>
+      </details>
+      <details>
+        <summary>Was ist der Unterschied zwischen Checkliste und Finanzcheck?</summary>
+        <p>Die <strong>allgemeine Checkliste</strong> ist ein kostenloses PDF mit den wichtigsten Geldhebeln – ganz ohne Fragen und für alle gleich. Der <strong>persönliche Finanzcheck</strong> stellt dir rund 20 Fragen (16 Grundfragen plus passende Unterfragen) und erstellt daraus deine Ampel-Auswertung und eine Checkliste, die auf deine Antworten zugeschnitten ist.</p>
+      </details>
+      <details>
+        <summary>Was kostet mich der 30-Minuten-Check?</summary>
+        <p>Nichts. Der 30-Minuten-Check ist ein persönliches Beratungsgespräch mit einem Berater und für dich komplett kostenfrei. Kommt eine Zusammenarbeit zustande, zahlt der Makler uns eine Tippgeber-Vergütung – für dich entstehen dadurch keine Mehrkosten.</p>
       </details>
       <details>
         <summary>Muss ich meine Krankenkasse wechseln, um den Bonus zu bekommen?</summary>
