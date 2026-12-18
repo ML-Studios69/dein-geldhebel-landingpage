@@ -142,11 +142,14 @@
     footer a { color: var(--navy); margin: 0 8px; }
     .termin-free { background: #EEF6EF; border-left: 4px solid #2E7D4F; padding: 10px 14px; border-radius: 10px; font-size: 0.92rem; }
     .termin-choice-intro { font-size: 0.92rem; }
-    .booking-or[hidden], .booking-box[hidden], .termin-choice-intro[hidden] { display: none; }
+    .booking-soon { display: flex; gap: 12px; align-items: flex-start; background: #F6F2EA; border: 2px dashed #D9CFBE; border-radius: 14px; padding: 14px 16px; margin: 16px 0 18px; font-size: 0.9rem; color: #1B2B4B; }
+    .booking-soon-ico { font-size: 1.5rem; line-height: 1; }
+    .booking-soon[hidden], .booking-or[hidden], .booking-box[hidden], .termin-choice-intro[hidden] { display: none; }
     .contact-pref { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
     .contact-pref legend { font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; padding: 0; width: 100%; }
     .pref-opt { display: flex; align-items: center; gap: 8px; border: 2px solid #E1E7EF; border-radius: 12px; padding: 10px 14px; cursor: pointer; font-weight: 600; flex: 1 1 140px; }
     .pref-opt input { width: auto; margin: 0; flex: 0 0 auto; }
+    .pref-opt { white-space: nowrap; font-size: 0.92rem; }
     .pref-opt:has(input:checked) { border-color: #1B2B4B; background: #F6F2EA; }
   </style>
 </head>
@@ -187,6 +190,10 @@
           <button type="button" class="btn-gold" id="booking-load">Kalender laden &amp; Termin wählen →</button>
         </div>
         <div id="booking-container"></div>
+      </div>
+      <div class="booking-soon" id="booking-soon" hidden>
+        <span class="booking-soon-ico" aria-hidden="true">📅</span>
+        <div><strong>Online-Terminbuchung folgt in Kürze</strong><br />Bald kannst du dir hier direkt einen freien Slot im Kalender aussuchen. Bis dahin melden wir uns gern per Rückruf oder E-Mail bei dir.</div>
       </div>
       <div class="booking-or" id="booking-or" hidden>oder lieber per Rückruf bzw. E-Mail melden lassen</div>
 
@@ -281,7 +288,7 @@
     // Google-Kalender-Terminbuchung (nur wenn eine Adresse eingetragen ist, Laden erst nach Klick)
     (function () {
       const url = (window.GELDHEBEL_FORMS || {}).googleCalendarUrl;
-      if (!url) return;
+      if (!url) { document.getElementById('booking-soon').hidden = false; return; }
       document.getElementById('booking-box').hidden = false;
       document.getElementById('booking-or').hidden = false;
       document.getElementById('termin-choice-intro').hidden = false;

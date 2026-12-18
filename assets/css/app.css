@@ -1652,3 +1652,14 @@ footer { background: var(--navy); }
 .team-facts { list-style: none; padding: 0; margin: 0 0 10px; font-size: 0.88rem; }
 .team-facts li { padding: 5px 0; border-bottom: 1px dashed var(--sand); }
 .team-quote { font-style: italic; color: var(--muted); font-size: 0.9rem; }
+.team-photo img { width: 80px; height: 80px; border-radius: 50%; }
+.team-lead-wrap { max-width: 720px; margin: 0 auto 34px; }
+.team-card--lead { display: grid; grid-template-columns: 120px 1fr; column-gap: 22px; border-color: var(--navy); }
+.team-card--lead .team-photo { grid-row: span 6; }
+.team-subhead { text-align: center; color: var(--navy); margin: 0 0 18px; }
+@media (max-width: 600px) { .team-card--lead { grid-template-columns: 1fr; } .team-card--lead .team-photo { grid-row: auto; } }
+.team-card--expert { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(208,106,138,0.18); }
+.team-badge { display: inline-block; background: var(--navy); color: #fff; border-radius: 999px; padding: 3px 10px; font-size: 0.74rem; font-weight: 700; margin-bottom: 8px; }
+/* Nav: mit Team-Link nicht umbrechen */
+.nav-links a { white-space: nowrap; }
+@media (min-width: 1101px) { .nav-links { gap: 16px; } .brand-sub { font-size: 0.68rem; white-space: nowrap; } }
