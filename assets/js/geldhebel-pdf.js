@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const SITE = 'https://deingeldhebel.ml-studios.net';
+  const SITE = 'https://finanzflamingo.ml-studios.net';
   const JSPDF_SRC = 'assets/js/vendor/jspdf.umd.min.js';
 
   const C = {
