@@ -1459,3 +1459,60 @@ footer { background: var(--navy); }
   .brand-sub { display: none; }
   .brand-title { font-size: 1.18rem; }
 }
+
+/* =========================================================
+   Rebranding: Geldhebel-Rechner im hellen Ingo-Stil
+   ========================================================= */
+#rechner .hebel-panel, #rechner .calc-box {
+  background: #fff; color: var(--text);
+  border: 2px solid var(--sand); box-shadow: 0 6px 0 var(--sand-dark);
+}
+#rechner .hebel-panel--plain { background: none; border: 0; box-shadow: none; }
+#rechner .hebel-panel h2, #rechner .hebel-panel h3, #rechner .calc-box h2, #rechner .calc-box h3 { color: var(--navy); }
+#rechner .hebel-tab { border: 2px solid var(--sand); box-shadow: 0 5px 0 var(--sand-dark); }
+#rechner .hebel-tab:hover { border-color: var(--rose); }
+#rechner .hebel-tab.active {
+  background: var(--navy); color: #fff; border-color: var(--navy);
+  box-shadow: 0 5px 0 #0A1730;
+}
+#rechner .hebel-tab.active .tab-ico { background: rgba(255, 255, 255, 0.12); }
+#rechner .hebel-tab.active small { color: #F1D3DC; }
+
+#rechner .slider-hint, .zins-scale, .zins-note { color: #7A8294; }
+#rechner .slider-label > span:last-child:not(:first-child) {
+  background: var(--gold-soft); border-color: #F0D9A0; color: #A87308 !important;
+}
+#rechner input[type="range"] {
+  background: linear-gradient(90deg, #F5C850 0%, #E2A917 var(--fill, 50%), #ECE8E0 var(--fill, 50%));
+}
+#rechner input[type="range"]::-webkit-slider-thumb { border-color: var(--navy); box-shadow: 0 3px 10px rgba(19, 38, 74, 0.25); }
+#rechner input[type="range"]::-moz-range-thumb { border-color: var(--navy); box-shadow: 0 3px 10px rgba(19, 38, 74, 0.25); }
+#rechner .toggle-row { background: #F7F5F0; border: 1px solid var(--sand); color: var(--text); }
+#rechner .toggle-row input[type="checkbox"] { accent-color: var(--navy); }
+
+#rechner .calc-output { background: var(--cream); border: 2px solid var(--sand); box-shadow: none; }
+#rechner .calc-kicker { color: #7A8294; }
+#rechner .calc-big { color: var(--navy); }
+#rechner .num-unit, #rechner .calc-sub, .rl-save-note, .rl-locked p { color: var(--muted); }
+#rechner .num-pre { color: #7A8294; }
+.calc-detail-list li { border-top-color: var(--sand); color: var(--text); }
+.calc-detail-list strong, .rl-locked p strong { color: var(--navy); }
+#rechner .rl-save-highlight { background: var(--gold-soft); border: 2px solid #F0D9A0; box-shadow: none; }
+#rechner .rl-save-label { color: var(--muted); }
+#rechner .rl-save-amount { color: #A87308; }
+#rechner .rl-save-amount .num-unit { color: var(--muted); }
+
+.avd-kid-btn { border: 2px solid var(--sand); background: #fff; color: var(--navy); }
+.avd-kid-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+#rechner .avd-calc-hint { background: #F7F5F0; border: 1px dashed #E3CB92; color: var(--muted); }
+.avd-calc-hint strong { color: #A87308; }
+
+.zins-month { background: #fff; color: var(--navy); border: 2px solid var(--sand); color-scheme: light; }
+.zins-month:focus { outline-color: var(--rose); }
+.zins-chart-wrap { border-top-color: var(--sand); }
+.zins-chart-head { color: var(--navy); }
+.zins-legend, .zins-table { color: var(--muted); }
+.zins-table summary { color: #A87308; }
+.zins-table th, .zins-table td { border-bottom-color: var(--sand); }
+.zins-table th { color: #7A8294; }
+.zins-tip { box-shadow: 0 10px 24px rgba(19, 38, 74, 0.18); border: 1px solid var(--sand); }

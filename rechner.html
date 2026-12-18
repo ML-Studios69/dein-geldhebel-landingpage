@@ -7,7 +7,7 @@
   <meta name="description" content="Rentenlücke berechnen, Sparplan mit Zinseszins durchspielen und die Förderung im Altersvorsorgedepot ausrechnen." />
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="assets/css/app.css?v=3eb5c040" />
+  <link rel="stylesheet" href="assets/css/app.css?v=815e4f8f" />
 </head>
 <body>
   <!-- Header -->
@@ -97,15 +97,15 @@
         <!-- Stufe A: Hintergrundwissen (2 umschaltbare Info-Tabs) -->
         <div id="rl-intro-view">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
-            <span style="background:rgba(212,175,55,0.18);border:1px solid rgba(212,175,55,0.45);color:#E3C14C;font-size:0.8rem;font-weight:700;padding:4px 12px;border-radius:999px;">
+            <span style="background:rgba(212,175,55,0.18);border:1px solid rgba(212,175,55,0.45);color:#A87308;font-size:0.8rem;font-weight:700;padding:4px 12px;border-radius:999px;">
               Hintergrundwissen · Warum eine Rentenlücke entsteht
             </span>
 
-            <div style="display:inline-flex;background:rgba(255,255,255,0.08);padding:4px;border-radius:999px;gap:4px;">
+            <div style="display:inline-flex;background:#F1EEE7;padding:4px;border-radius:999px;gap:4px;">
               <button type="button" class="rl-info-subtab active" data-sub="sub-zahler" style="background:#D4AF37;color:#0D1B2A;border:none;font-weight:700;font-size:0.82rem;padding:6px 14px;border-radius:999px;cursor:pointer;">
                 1. Beitragszahler je Rentner
               </button>
-              <button type="button" class="rl-info-subtab" data-sub="sub-niveau" style="background:transparent;color:#E2E8F0;border:none;font-weight:700;font-size:0.82rem;padding:6px 14px;border-radius:999px;cursor:pointer;">
+              <button type="button" class="rl-info-subtab" data-sub="sub-niveau" style="background:transparent;color:#3F4A5E;border:none;font-weight:700;font-size:0.82rem;padding:6px 14px;border-radius:999px;cursor:pointer;">
                 2. Sinkendes Rentenniveau
               </button>
             </div>
@@ -113,98 +113,98 @@
 
           <!-- Info-Subtab 1: Beitragszahler je Rentner (1962 bis Heute) -->
           <div id="sub-zahler">
-            <h3 style="font-size:1.32rem;margin-bottom:8px;color:#FFFFFF;">Immer weniger Beitragszahler finanzieren einen Rentner</h3>
-            <p style="color:#CBD5E1;font-size:0.94rem;margin-bottom:18px;max-width:780px;">
+            <h3 style="font-size:1.32rem;margin-bottom:8px;color:#13264A;">Immer weniger Beitragszahler finanzieren einen Rentner</h3>
+            <p style="color:#5B6478;font-size:0.94rem;margin-bottom:18px;max-width:780px;">
               Im Umlageverfahren zahlen die heutigen Berufstätigen direkt für die aktuellen Rentner. Durch den demografischen Wandel hat sich dieses Verhältnis dramatisch verschoben:
             </p>
 
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px;">
-              <button type="button" class="demo-year-card" data-year="1962" style="background:rgba(212,175,55,0.16);border:1.5px solid #D4AF37;border-radius:14px;padding:15px;text-align:left;color:#FFFFFF;cursor:pointer;">
-                <div style="font-size:0.8rem;color:#E3C14C;font-weight:700;">1962</div>
+              <button type="button" class="demo-year-card" data-year="1962" style="background:rgba(212,175,55,0.16);border:1.5px solid #D4AF37;border-radius:14px;padding:15px;text-align:left;color:#13264A;cursor:pointer;">
+                <div style="font-size:0.8rem;color:#A87308;font-weight:700;">1962</div>
                 <div style="font-size:1.5rem;font-weight:800;margin:3px 0;">6 : 1</div>
-                <div style="font-size:0.83rem;color:#E2E8F0;">6 Beitragszahler je Rentner</div>
+                <div style="font-size:0.83rem;color:#3F4A5E;">6 Beitragszahler je Rentner</div>
                 <div style="margin-top:6px;letter-spacing:1px;font-size:0.9rem;">👤👤👤👤👤👤 → 👴</div>
               </button>
 
-              <button type="button" class="demo-year-card" data-year="1973" style="background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.16);border-radius:14px;padding:15px;text-align:left;color:#FFFFFF;cursor:pointer;">
-                <div style="font-size:0.8rem;color:#E3C14C;font-weight:700;">1973</div>
+              <button type="button" class="demo-year-card" data-year="1973" style="background:#F7F5F0;border:1.5px solid #E8E4DC;border-radius:14px;padding:15px;text-align:left;color:#13264A;cursor:pointer;">
+                <div style="font-size:0.8rem;color:#A87308;font-weight:700;">1973</div>
                 <div style="font-size:1.5rem;font-weight:800;margin:3px 0;">4 : 1</div>
-                <div style="font-size:0.83rem;color:#CBD5E1;">Nur noch 4 Zahler je Rentner</div>
+                <div style="font-size:0.83rem;color:#5B6478;">Nur noch 4 Zahler je Rentner</div>
                 <div style="margin-top:6px;letter-spacing:1px;font-size:0.9rem;">👤👤👤👤 → 👴</div>
               </button>
 
-              <button type="button" class="demo-year-card" data-year="1988" style="background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.16);border-radius:14px;padding:15px;text-align:left;color:#FFFFFF;cursor:pointer;">
-                <div style="font-size:0.8rem;color:#E3C14C;font-weight:700;">1988</div>
+              <button type="button" class="demo-year-card" data-year="1988" style="background:#F7F5F0;border:1.5px solid #E8E4DC;border-radius:14px;padding:15px;text-align:left;color:#13264A;cursor:pointer;">
+                <div style="font-size:0.8rem;color:#A87308;font-weight:700;">1988</div>
                 <div style="font-size:1.5rem;font-weight:800;margin:3px 0;">2 : 1</div>
-                <div style="font-size:0.83rem;color:#CBD5E1;">Halbiert auf 2 Zahler je Rentner</div>
+                <div style="font-size:0.83rem;color:#5B6478;">Halbiert auf 2 Zahler je Rentner</div>
                 <div style="margin-top:6px;letter-spacing:1px;font-size:0.9rem;">👤👤 → 👴</div>
               </button>
 
-              <button type="button" class="demo-year-card" data-year="heute" style="background:rgba(220,38,38,0.14);border:1.5px solid rgba(248,113,113,0.45);border-radius:14px;padding:15px;text-align:left;color:#FFFFFF;cursor:pointer;">
-                <div style="font-size:0.8rem;color:#FCA5A5;font-weight:700;">Heute</div>
-                <div style="font-size:1.5rem;font-weight:800;margin:3px 0;color:#FCA5A5;">~ 2 : 1</div>
-                <div style="font-size:0.83rem;color:#E2E8F0;">Knapp 2 Zahler – Tendenz sinkend</div>
+              <button type="button" class="demo-year-card" data-year="heute" style="background:rgba(220,38,38,0.14);border:1.5px solid rgba(248,113,113,0.45);border-radius:14px;padding:15px;text-align:left;color:#13264A;cursor:pointer;">
+                <div style="font-size:0.8rem;color:#C2413A;font-weight:700;">Heute</div>
+                <div style="font-size:1.5rem;font-weight:800;margin:3px 0;color:#C2413A;">~ 2 : 1</div>
+                <div style="font-size:0.83rem;color:#3F4A5E;">Knapp 2 Zahler – Tendenz sinkend</div>
                 <div style="margin-top:6px;letter-spacing:1px;font-size:0.9rem;">👤👤 → 👴</div>
               </button>
             </div>
 
-            <div style="background:rgba(255,255,255,0.06);border-left:3px solid #D4AF37;padding:13px 16px;border-radius:8px;margin-bottom:20px;font-size:0.91rem;color:#E2E8F0;" id="demo-detail-text">
+            <div style="background:#F7F5F0;border-left:3px solid #D4AF37;padding:13px 16px;border-radius:8px;margin-bottom:20px;font-size:0.91rem;color:#3F4A5E;" id="demo-detail-text">
               <strong>1962 – Das goldene Zeitalter der Rente:</strong> Sechs aktive Arbeitnehmer teilten sich die Rente einer einzigen Person. Dadurch war das Rentenniveau hoch und die Beiträge niedrig.
             </div>
           </div>
 
           <!-- Info-Subtab 2: Sinkendes Rentenniveau (100 € Lohn -> 55 € / 48 € / ca. 46 € in 2039) -->
           <div id="sub-niveau" style="display:none;">
-            <h3 style="font-size:1.32rem;margin-bottom:8px;color:#FFFFFF;">Gleichzeitig sinkt das gesetzliche Rentenniveau</h3>
-            <p style="color:#CBD5E1;font-size:0.94rem;margin-bottom:18px;max-width:780px;">
+            <h3 style="font-size:1.32rem;margin-bottom:8px;color:#13264A;">Gleichzeitig sinkt das gesetzliche Rentenniveau</h3>
+            <p style="color:#5B6478;font-size:0.94rem;margin-bottom:18px;max-width:780px;">
               Das Rentenniveau zeigt, wie viel Rente nach 45 Beitragsjahren im Verhältnis zum Durchschnittslohn übrig bleibt (vor Abzug von Steuern &amp; Krankenversicherung). Beispiel an <strong>100 € monatlichem Lohn</strong>:
             </p>
 
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:18px;">
-              <div style="background:rgba(255,255,255,0.06);border:1.5px solid rgba(255,255,255,0.18);border-radius:14px;padding:16px;">
+              <div style="background:#F7F5F0;border:1.5px solid #E8E4DC;border-radius:14px;padding:16px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                  <span style="font-size:0.82rem;font-weight:700;color:#E3C14C;">1990</span>
-                  <span style="font-size:0.78rem;color:#CBD5E1;">von 100 € Lohn</span>
+                  <span style="font-size:0.82rem;font-weight:700;color:#A87308;">1990</span>
+                  <span style="font-size:0.78rem;color:#5B6478;">von 100 € Lohn</span>
                 </div>
-                <div style="font-size:1.75rem;font-weight:800;color:#FFFFFF;">55,00 €</div>
-                <div style="height:10px;background:rgba(255,255,255,0.12);border-radius:999px;overflow:hidden;margin:10px 0;">
+                <div style="font-size:1.75rem;font-weight:800;color:#13264A;">55,00 €</div>
+                <div style="height:10px;background:#ECE8E0;border-radius:999px;overflow:hidden;margin:10px 0;">
                   <div style="width:55%;height:100%;background:#22C55E;border-radius:999px;"></div>
                 </div>
-                <p style="font-size:0.83rem;color:#CBD5E1;margin:0;">Damals blieben noch rund 55 % des Lohns als Standardrente übrig.</p>
+                <p style="font-size:0.83rem;color:#5B6478;margin:0;">Damals blieben noch rund 55 % des Lohns als Standardrente übrig.</p>
               </div>
 
               <div style="background:rgba(212,175,55,0.12);border:1.5px solid rgba(212,175,55,0.5);border-radius:14px;padding:16px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                  <span style="font-size:0.82rem;font-weight:700;color:#E3C14C;">Heute (2026)</span>
-                  <span style="font-size:0.78rem;color:#CBD5E1;">von 100 € Lohn</span>
+                  <span style="font-size:0.82rem;font-weight:700;color:#A87308;">Heute (2026)</span>
+                  <span style="font-size:0.78rem;color:#5B6478;">von 100 € Lohn</span>
                 </div>
-                <div style="font-size:1.75rem;font-weight:800;color:#E3C14C;">48,00 €</div>
-                <div style="height:10px;background:rgba(255,255,255,0.12);border-radius:999px;overflow:hidden;margin:10px 0;">
+                <div style="font-size:1.75rem;font-weight:800;color:#A87308;">48,00 €</div>
+                <div style="height:10px;background:#ECE8E0;border-radius:999px;overflow:hidden;margin:10px 0;">
                   <div style="width:48%;height:100%;background:#D4AF37;border-radius:999px;"></div>
                 </div>
-                <p style="font-size:0.83rem;color:#E2E8F0;margin:0;">Bereits 7 € weniger pro 100 € Lohn – und davon gehen noch Steuern &amp; KV ab.</p>
+                <p style="font-size:0.83rem;color:#3F4A5E;margin:0;">Bereits 7 € weniger pro 100 € Lohn – und davon gehen noch Steuern &amp; KV ab.</p>
               </div>
 
               <div style="background:rgba(220,38,38,0.14);border:1.5px solid rgba(248,113,113,0.45);border-radius:14px;padding:16px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                  <span style="font-size:0.82rem;font-weight:700;color:#FCA5A5;">Prognose 2039</span>
-                  <span style="font-size:0.78rem;color:#FCA5A5;">von 100 € Lohn</span>
+                  <span style="font-size:0.82rem;font-weight:700;color:#C2413A;">Prognose 2039</span>
+                  <span style="font-size:0.78rem;color:#C2413A;">von 100 € Lohn</span>
                 </div>
-                <div style="font-size:1.75rem;font-weight:800;color:#FCA5A5;">ca. 46,00 €</div>
-                <div style="height:10px;background:rgba(255,255,255,0.12);border-radius:999px;overflow:hidden;margin:10px 0;">
+                <div style="font-size:1.75rem;font-weight:800;color:#C2413A;">ca. 46,00 €</div>
+                <div style="height:10px;background:#ECE8E0;border-radius:999px;overflow:hidden;margin:10px 0;">
                   <div style="width:46%;height:100%;background:#EF4444;border-radius:999px;"></div>
                 </div>
-                <p style="font-size:0.83rem;color:#E2E8F0;margin:0;">Über 54 % deines vorherigen Einkommens fehlen im Alter ohne eigene Vorsorge.</p>
+                <p style="font-size:0.83rem;color:#3F4A5E;margin:0;">Über 54 % deines vorherigen Einkommens fehlen im Alter ohne eigene Vorsorge.</p>
               </div>
             </div>
 
-            <div style="background:rgba(255,255,255,0.06);border-left:3px solid #D4AF37;padding:13px 16px;border-radius:8px;margin-bottom:20px;font-size:0.91rem;color:#E2E8F0;">
+            <div style="background:#F7F5F0;border-left:3px solid #D4AF37;padding:13px 16px;border-radius:8px;margin-bottom:20px;font-size:0.91rem;color:#3F4A5E;">
               <strong>Wichtiger Hinweis:</strong> Die 48 € bzw. 46 € gelten nur, wenn du <strong>45 Jahre lang ununterbrochen</strong> voll eingezahlt hast. Bei Studium, Teilzeit oder Elternzeit liegt der Betrag oft noch deutlich darunter.
             </div>
           </div>
 
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-            <span style="font-size:0.84rem;color:#94A3B8;">Quelle: Deutsche Rentenversicherung / Rentenversicherungsbericht</span>
+            <span style="font-size:0.84rem;color:#7A8294;">Quelle: Deutsche Rentenversicherung / Rentenversicherungsbericht</span>
             <button type="button" class="btn-gold" id="btn-start-rl-calc">Jetzt eigene Rentenlücke berechnen →</button>
           </div>
         </div>
@@ -212,10 +212,10 @@
         <!-- Stufe B: Selbständiger Rentenlücken-Rechner (Anfangsalter ab 16 J., Renteneintritt mit 67, exponentielle 2-%-Inflation) -->
         <div id="rl-calc-view" style="display:none;">
           <div style="margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-            <button type="button" id="btn-back-rl-intro" style="background:none;border:none;color:#E3C14C;font-weight:600;cursor:pointer;font-size:0.9rem;">
+            <button type="button" id="btn-back-rl-intro" style="background:none;border:none;color:#A87308;font-weight:600;cursor:pointer;font-size:0.9rem;">
               ← Zurück zum Hintergrundwissen (Beitragszahler &amp; Rentenniveau)
             </button>
-            <span style="font-size:0.82rem;color:#CBD5E1;">Ergebnis inkl. exponentieller 2 % Inflation p. a.</span>
+            <span style="font-size:0.82rem;color:#5B6478;">Ergebnis inkl. exponentieller 2 % Inflation p. a.</span>
           </div>
 
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px;align-items:start;">
@@ -224,10 +224,10 @@
               <div class="slider-group">
                 <div class="slider-label">
                   <span>Dein aktuelles Alter<small class="slider-hint" id="rl-years-hint">noch 39 Jahre bis zur Rente mit 67</small></span>
-                  <span style="color:var(--gold);" id="rl-age-lbl">28 Jahre</span>
+                  <span style="color:#A87308;" id="rl-age-lbl">28 Jahre</span>
                 </div>
                 <input type="range" id="rl-age" min="16" max="66" step="1" value="28" />
-                <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#CBD5E1;margin-top:4px;">
+                <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#5B6478;margin-top:4px;">
                   <span>16 J.</span>
                   <span>41 J.</span>
                   <span>66 J.</span>
@@ -237,14 +237,14 @@
               <div class="slider-group">
                 <div class="slider-label">
                   <span>Renteneintrittsalter<small class="slider-hint">gesetzliche Regelaltersgrenze</small></span>
-                  <span style="color:var(--gold);">67 Jahre</span>
+                  <span style="color:#A87308;">67 Jahre</span>
                 </div>
               </div>
 
               <div class="slider-group">
                 <div class="slider-label">
                   <span>Wunsch-Netto in der Rente<small class="slider-hint">in heutiger Kaufkraft</small></span>
-                  <span style="color:var(--gold);" id="rl-netto-lbl">2.500 € / Monat</span>
+                  <span style="color:#A87308;" id="rl-netto-lbl">2.500 € / Monat</span>
                 </div>
                 <input type="range" id="rl-netto" min="800" max="6500" step="100" value="2500" />
               </div>
@@ -268,12 +268,12 @@
               <div id="rl-result" hidden>
                 <div class="calc-kicker">So viel brauchst du mit 67 pro Monat</div>
                 <div class="calc-big" id="rl-target-future">5.412 € / Monat</div>
-                <p style="font-size:0.84rem;color:#CBD5E1;margin-bottom:12px;" id="rl-inflation-explain">
+                <p style="font-size:0.84rem;color:#5B6478;margin-bottom:12px;" id="rl-inflation-explain">
                   Durch <strong>2 % exponentielle Inflation p. a.</strong> brauchst du mit 67 Jahren <strong>5.412 €</strong>, um die heutige Kaufkraft von 2.500 € zu halten.
                 </p>
 
                 <ul class="calc-detail-list">
-                  <li><span>Benötigtes Kapital mit 67 (für ca. 17,5 Jahre Rentenbezug):</span><strong id="rl-capital-need" style="color:var(--gold);">ca. 1.136.520 €</strong></li>
+                  <li><span>Benötigtes Kapital mit 67 (für ca. 17,5 Jahre Rentenbezug):</span><strong id="rl-capital-need" style="color:#A87308;">ca. 1.136.520 €</strong></li>
                 </ul>
 
                 <!-- Anreiz: nötige Sparrate deutlich hervorgehoben -->
@@ -283,7 +283,7 @@
                   <div class="rl-save-note">um diesen Betrag mit 67 zur Verfügung zu haben (bei Ø 7 % p. a.)</div>
                 </div>
 
-                <div style="background:rgba(212,175,55,0.12);border:1px solid rgba(212,175,55,0.35);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:0.82rem;color:#F8FAFC;">
+                <div style="background:rgba(212,175,55,0.12);border:1px solid rgba(212,175,55,0.35);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:0.82rem;color:#1A2433;">
                   💡 <strong>Geldhebel-Effekt:</strong> Legst du bis zu 300 € Kassen-Bonus im Jahr (25 € / Monat) ins Altersvorsorgedepot, kommen 50 % Staatszulage dazu – so fließen bereits <strong>37,50 € / Monat</strong> ohne eigenen Netto-Verzicht in deine Vorsorge!
                 </div>
 
@@ -301,7 +301,7 @@
           btn.addEventListener('click', () => {
             document.querySelectorAll('.rl-info-subtab').forEach(b => {
               b.style.background = 'transparent';
-              b.style.color = '#E2E8F0';
+              b.style.color = '#3F4A5E';
             });
             btn.style.background = '#D4AF37';
             btn.style.color = '#0D1B2A';
@@ -322,8 +322,8 @@
         document.querySelectorAll('.demo-year-card').forEach(card => {
           card.addEventListener('click', () => {
             document.querySelectorAll('.demo-year-card').forEach(c => {
-              c.style.borderColor = c.dataset.year === 'heute' ? 'rgba(248,113,113,0.45)' : 'rgba(255,255,255,0.16)';
-              c.style.background = c.dataset.year === 'heute' ? 'rgba(220,38,38,0.14)' : 'rgba(255,255,255,0.05)';
+              c.style.borderColor = c.dataset.year === 'heute' ? 'rgba(248,113,113,0.45)' : '#E8E4DC';
+              c.style.background = c.dataset.year === 'heute' ? 'rgba(220,38,38,0.14)' : '#F7F5F0';
             });
             card.style.borderColor = '#D4AF37';
             card.style.background = 'rgba(212,175,55,0.16)';
@@ -435,7 +435,7 @@
             <div class="calc-sub" id="zins-factor">Aus 54.000 € eingezahlt werden rund 3,4-mal so viel.</div>
             <ul class="calc-detail-list" style="margin-top:16px;">
               <li><span><i class="zins-dot zins-dot--paid"></i>Selbst eingezahlt</span><strong id="zins-paid">54.000 €</strong></li>
-              <li><span><i class="zins-dot zins-dot--gain"></i>Zinsen &amp; Zinseszins</span><strong id="zins-gain" style="color:#F8CF4A;">128.000 €</strong></li>
+              <li><span><i class="zins-dot zins-dot--gain"></i>Zinsen &amp; Zinseszins</span><strong id="zins-gain" style="color:#A87308;">128.000 €</strong></li>
             </ul>
           </div>
 
@@ -513,14 +513,14 @@
 
             // Raster & y-Achse (zurückhaltend)
             for (let v = 0; v <= yMax + 1; v += nice) {
-              el('line', { x1: pad.l, x2: W - pad.r, y1: y(v), y2: y(v), stroke: 'rgba(255,255,255,0.08)', 'stroke-width': 1 });
-              const t = el('text', { x: pad.l - 10, y: y(v) + 4, 'text-anchor': 'end', fill: '#94A3B8', 'font-size': 11 });
+              el('line', { x1: pad.l, x2: W - pad.r, y1: y(v), y2: y(v), stroke: '#ECE8E0', 'stroke-width': 1 });
+              const t = el('text', { x: pad.l - 10, y: y(v) + 4, 'text-anchor': 'end', fill: '#7A8294', 'font-size': 11 });
               t.textContent = v === 0 ? '0 €' : short(v);
             }
             // x-Achse: Start, Mitte, Ende
             const ticks = [...new Set([0, Math.round(d.years / 2), d.years])];
             ticks.forEach(i => {
-              const t = el('text', { x: x(i), y: H - 8, 'text-anchor': i === 0 ? 'start' : i === d.years ? 'end' : 'middle', fill: '#94A3B8', 'font-size': 11 });
+              const t = el('text', { x: x(i), y: H - 8, 'text-anchor': i === 0 ? 'start' : i === d.years ? 'end' : 'middle', fill: '#7A8294', 'font-size': 11 });
               t.textContent = String(d.startY + i);
             });
 
@@ -531,11 +531,11 @@
             el('path', { d: `M ${line('total')} L ${[...pts].reverse().map((p, k) => `${x(pts.length - 1 - k)},${y(p.paid)}`).join(' L ')} Z`, fill: C_GAIN, 'fill-opacity': 0.9 });
             el('path', { d: `M ${line('paid')} L ${base} Z`, fill: C_PAID, 'fill-opacity': 0.9 });
             el('path', { d: `M ${line('paid')}`, fill: 'none', stroke: '#0B1B33', 'stroke-width': 2 });
-            el('path', { d: `M ${line('total')}`, fill: 'none', stroke: '#F8CF4A', 'stroke-width': 2 });
+            el('path', { d: `M ${line('total')}`, fill: 'none', stroke: '#E2A917', 'stroke-width': 2 });
 
             // Hover: Fadenkreuz + Tooltip
-            const cross = el('line', { y1: pad.t, y2: H - pad.b, stroke: 'rgba(255,255,255,0.5)', 'stroke-width': 1, visibility: 'hidden' });
-            const dot = el('circle', { r: 5, fill: '#F8CF4A', stroke: '#0B1B33', 'stroke-width': 2, visibility: 'hidden' });
+            const cross = el('line', { y1: pad.t, y2: H - pad.b, stroke: 'rgba(19,38,74,0.35)', 'stroke-width': 1, visibility: 'hidden' });
+            const dot = el('circle', { r: 5, fill: '#E2A917', stroke: '#0B1B33', 'stroke-width': 2, visibility: 'hidden' });
             const hit = el('rect', { x: pad.l, y: pad.t, width: W - pad.l - pad.r, height: H - pad.t - pad.b, fill: 'transparent' });
             const show = clientX => {
               const rect = svg.getBoundingClientRect();
@@ -597,7 +597,7 @@
             <div class="slider-group">
               <div class="slider-label">
                 <span>Dein Eigenbeitrag<small class="slider-hint">ins Altersvorsorgedepot</small></span>
-                <span style="color:var(--gold);" id="lbl-avd-beitrag">30 € / Monat</span>
+                <span style="color:#A87308;" id="lbl-avd-beitrag">30 € / Monat</span>
               </div>
               <input type="range" id="rng-avd-beitrag" min="10" max="150" step="5" value="30" />
             </div>
@@ -605,7 +605,7 @@
             <div class="slider-group">
               <div class="slider-label">
                 <span>Dein aktuelles Alter</span>
-                <span style="color:var(--gold);" id="lbl-avd-age">28 Jahre</span>
+                <span style="color:#A87308;" id="lbl-avd-age">28 Jahre</span>
               </div>
               <input type="range" id="rng-avd-age" min="16" max="60" step="1" value="28" />
             </div>
@@ -632,7 +632,7 @@
               <li><span>Grundzulage</span><strong id="avd-grund">180 €</strong></li>
               <li><span>Kinderzulage</span><strong id="avd-kind">0 €</strong></li>
               <li><span>Starterbonus (einmalig, unter 25)</span><strong id="avd-start">–</strong></li>
-              <li><span>Mögliches Depot mit 67*</span><strong id="avd-depot" style="color:var(--gold);">–</strong></li>
+              <li><span>Mögliches Depot mit 67*</span><strong id="avd-depot" style="color:#A87308;">–</strong></li>
               <li><span>davon selbst eingezahlt</span><strong id="avd-eingezahlt">–</strong></li>
             </ul>
             <div class="calc-sub" style="margin-top:10px;font-size:0.75rem;">* Beispielrechnung bei Ø 7 % p. a. vor Kosten &amp; Steuern, Kinderzulage für max. 18 Jahre. Keine Garantie.</div>
