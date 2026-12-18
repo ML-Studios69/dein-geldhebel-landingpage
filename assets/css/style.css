@@ -776,3 +776,8 @@ body { background: #FAF8F4; }
   .logo__ava { width: 34px; height: 34px; }
   .site-header .btn--gold { padding: .55rem .85rem; font-size: .88rem; }
 }
+@media (max-width: 380px) {
+  .site-header .logo { white-space: normal; line-height: 1.15; font-size: .92rem; }
+  .logo__ava { width: 30px; height: 30px; }
+  .site-header .btn--gold { padding: .5rem .7rem; font-size: .82rem; white-space: nowrap; }
+}

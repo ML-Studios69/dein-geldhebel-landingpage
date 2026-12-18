@@ -1516,3 +1516,13 @@ footer { background: var(--navy); }
 .zins-table th, .zins-table td { border-bottom-color: var(--sand); }
 .zins-table th { color: #7A8294; }
 .zins-tip { box-shadow: 0 10px 24px rgba(19, 38, 74, 0.18); border: 1px solid var(--sand); }
+@media (max-width: 380px) {
+  .nav-inner { gap: 8px; }
+  .brand { gap: 7px; }
+  .brand-logo.brand-ava { width: 36px; height: 36px; }
+  .brand-title { font-size: 1.02rem; }
+  .nav-links .btn-gold { padding: 9px 12px; font-size: 0.82rem; }
+}
+@media (max-width: 340px) {
+  .nav-links .btn-gold { display: none; }
+}
