@@ -115,6 +115,13 @@
     .booking-or { display: flex; align-items: center; gap: 12px; color: #5A6778; font-size: 0.85rem; font-weight: 600; margin: 22px 0 6px; }
     .booking-or::before, .booking-or::after { content: ""; flex: 1; height: 1px; background: #E1E7EF; }
     @media (max-width: 600px) { .booking-frame { height: 720px; } }
+    .booking-pick-label { font-weight: 700; font-size: 0.92rem !important; margin: 4px 0 10px; }
+    .booking-pick-label[hidden], .booking-active[hidden], .booking-switch[hidden] { display: none; }
+    .booking-picks { display: flex; flex-wrap: wrap; gap: 10px; }
+    .booking-picks .btn-gold { flex: 1 1 200px; justify-content: center; }
+    .booking-picks .is-preferred { box-shadow: 0 0 0 3px rgba(208,106,138,0.35); }
+    .booking-active { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-weight: 700; color: #0D1B2A; margin-top: 8px; }
+    .booking-switch { background: none; border: 0; color: #1B2B4B; text-decoration: underline; font: inherit; font-weight: 600; font-size: 0.86rem; cursor: pointer; padding: 0; }
 
     .check-preview {
       background: var(--gold-soft);
@@ -186,14 +193,19 @@
         <h3>📅 Wunschtermin direkt im Kalender wählen</h3>
         <p>Such dir einen freien 30-Minuten-Slot aus – du bekommst sofort eine Bestätigung per E-Mail.</p>
         <div id="booking-placeholder">
-          <p class="booking-consent">Der Kalender wird von Google bereitgestellt. Erst wenn du auf „Kalender laden“ klickst, wird eine Verbindung zu Google hergestellt und deine IP-Adresse an Google übertragen (auch in die USA möglich). Mehr dazu in der <a href="datenschutz.html#terminbuchung">Datenschutzerklärung</a>.</p>
-          <button type="button" class="btn-gold" id="booking-load">Kalender laden &amp; Termin wählen →</button>
+          <p class="booking-consent">Der Kalender wird von Google bereitgestellt. Erst wenn du auf „Kalender laden“ bzw. auf einen Berater klickst, wird eine Verbindung zu Google hergestellt und deine IP-Adresse an Google übertragen (auch in die USA möglich). Mehr dazu in der <a href="datenschutz.html#terminbuchung">Datenschutzerklärung</a>.</p>
+          <p class="booking-pick-label" id="booking-pick-label" hidden>Bei wem möchtest du deinen Termin buchen?</p>
+          <div class="booking-picks" id="booking-picks"></div>
+        </div>
+        <div class="booking-active" id="booking-active" hidden>
+          <span id="booking-active-name"></span>
+          <button type="button" class="booking-switch" id="booking-switch" hidden>Anderen Berater wählen</button>
         </div>
         <div id="booking-container"></div>
       </div>
       <div class="booking-soon" id="booking-soon" hidden>
         <span class="booking-soon-ico" aria-hidden="true">📅</span>
-        <div><strong>Online-Terminbuchung folgt in Kürze</strong><br />Bald kannst du dir hier direkt einen freien Slot im Kalender aussuchen. Bis dahin melden wir uns gern per Rückruf oder E-Mail bei dir.</div>
+        <div><strong id="booking-soon-title">Online-Terminbuchung folgt in Kürze</strong><br /><span id="booking-soon-text">Bald kannst du dir hier direkt einen freien Slot im Kalender aussuchen. Bis dahin melden wir uns gern per Rückruf oder E-Mail bei dir.</span></div>
       </div>
       <div class="booking-or" id="booking-or" hidden>oder lieber per Rückruf bzw. E-Mail melden lassen</div>
 
@@ -261,7 +273,7 @@
   </footer>
 
   <script src="assets/js/geldhebel-pdf.js?v=3dd90817"></script>
-  <script src="assets/js/form-config.js?v=c5abc246"></script>
+  <script src="assets/js/form-config.js?v=2d158c41"></script>
   <script src="assets/js/forms.js?v=e8d57739"></script>
   <script>
     // URL-Parameter (Name/E-Mail aus Opt-in) vorausfüllen
@@ -285,22 +297,71 @@
       }
     } catch (e) {}
 
-    // Google-Kalender-Terminbuchung (nur wenn eine Adresse eingetragen ist, Laden erst nach Klick)
+    // Google-Kalender-Terminbuchung: je Berater eine eigene Buchungsseite.
+    // Angezeigt wird nur, wofür eine Adresse eingetragen ist; geladen wird erst nach Klick (Datenschutz).
     (function () {
-      const url = (window.GELDHEBEL_FORMS || {}).googleCalendarUrl;
-      if (!url) { document.getElementById('booking-soon').hidden = false; return; }
+      const cfg = window.GELDHEBEL_FORMS || {};
+      const team = (cfg.berater || []).filter(function (b) { return b && b.id && b.name; });
+      const wanted = team.find(function (b) { return b.id === params.get('berater'); }) || null;
+      const options = team.filter(function (b) { return b.googleCalendarUrl; })
+        .map(function (b) { return { id: b.id, label: b.name, url: b.googleCalendarUrl }; });
+      if (cfg.googleCalendarUrl) options.unshift({ id: 'team', label: 'Egal – nächster freier Termin', url: cfg.googleCalendarUrl });
+
+      // Wunschberater von der Team-Seite: für Rückruf/E-Mail in die Nachricht übernehmen
+      const note = document.getElementById('t-note');
+      if (wanted && note && !note.value) note.value = 'Wunschberater: ' + wanted.name + '\n';
+
+      if (!options.length) {
+        if (wanted) {
+          document.getElementById('booking-soon-title').textContent = 'Du möchtest zu ' + wanted.name;
+          document.getElementById('booking-soon-text').textContent = 'Die Online-Buchung für ' + wanted.name + ' folgt in Kürze. Schick uns einfach unten deine Anfrage – wir geben sie direkt an ' + wanted.name + ' weiter.';
+        }
+        document.getElementById('booking-soon').hidden = false;
+        return;
+      }
       document.getElementById('booking-box').hidden = false;
       document.getElementById('booking-or').hidden = false;
       document.getElementById('termin-choice-intro').hidden = false;
-      document.getElementById('booking-load').addEventListener('click', function () {
-        const src = url + (url.includes('gv=true') ? '' : (url.includes('?') ? '&' : '?') + 'gv=true');
+
+      // Gewünschter Berater mit eigener Buchungsseite zuerst
+      if (wanted) options.sort(function (a, b) { return (b.id === wanted.id) - (a.id === wanted.id); });
+
+      const placeholder = document.getElementById('booking-placeholder');
+      const picks = document.getElementById('booking-picks');
+      const active = document.getElementById('booking-active');
+      const container = document.getElementById('booking-container');
+      const single = options.length === 1;
+      if (!single) document.getElementById('booking-pick-label').hidden = false;
+
+      options.forEach(function (o) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-gold' + (wanted && o.id === wanted.id && !single ? ' is-preferred' : '');
+        btn.textContent = single
+          ? (o.id === 'team' ? 'Kalender laden & Termin wählen →' : 'Kalender von ' + o.label + ' laden →')
+          : '📅 ' + o.label;
+        btn.addEventListener('click', function () { load(o); });
+        picks.appendChild(btn);
+      });
+
+      function load(o) {
+        const src = o.url + (o.url.includes('gv=true') ? '' : (o.url.includes('?') ? '&' : '?') + 'gv=true');
         const frame = document.createElement('iframe');
         frame.src = src;
         frame.className = 'booking-frame';
-        frame.title = 'Termin für den 30-Minuten-Check buchen';
+        frame.title = 'Termin für den 30-Minuten-Check buchen' + (o.id === 'team' ? '' : ' bei ' + o.label);
         frame.loading = 'lazy';
-        document.getElementById('booking-placeholder').remove();
-        document.getElementById('booking-container').appendChild(frame);
+        container.innerHTML = '';
+        container.appendChild(frame);
+        placeholder.hidden = true;
+        document.getElementById('booking-active-name').textContent = o.id === 'team' ? 'Kalender: nächster freier Termin' : 'Kalender von ' + o.label;
+        document.getElementById('booking-switch').hidden = single;
+        active.hidden = false;
+      }
+      document.getElementById('booking-switch').addEventListener('click', function () {
+        container.innerHTML = '';
+        active.hidden = true;
+        placeholder.hidden = false;
       });
     })();
 

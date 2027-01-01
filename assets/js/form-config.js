@@ -21,6 +21,16 @@ window.GELDHEBEL_FORMS = {
   // Leer = Kalender wird auf der Danke-Seite nicht angezeigt.
   googleCalendarUrl: '',
 
+  // Eigene Buchungsseite je Berater (Team-Seite + Beraterauswahl auf der Danke-Seite).
+  // Jeder Berater legt in SEINEM Google Kalender einen Terminplan an und schickt
+  // den src="…"-Wert aus „Teilen“ → „Website-Einbettung“ → „Inline-Terminplan“.
+  // Leer = für diesen Berater gibt es (noch) keine Direktbuchung, nur Rückruf/E-Mail.
+  berater: [
+    { id: 'alexander-klug', name: 'Alexander Klug', googleCalendarUrl: '' },
+    { id: 'lukas-maus', name: 'Lukas Maus', googleCalendarUrl: '' },
+    { id: 'lukas-weike', name: 'Lukas Weike', googleCalendarUrl: '' }
+  ],
+
   fields: {
     email: 'EMAIL',
     firstName: 'VORNAME',      // in englischen Brevo-Konten: FIRSTNAME
