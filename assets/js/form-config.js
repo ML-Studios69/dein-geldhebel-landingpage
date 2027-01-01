@@ -28,7 +28,9 @@ window.GELDHEBEL_FORMS = {
   // Teamleitung (Alexander Klug) bewusst nicht buchbar – nur für Sonderfälle.
   berater: [
     { id: 'lukas-maus', name: 'Lukas Maus', googleCalendarUrl: '' },
-    { id: 'lukas-weike', name: 'Lukas Weike', googleCalendarUrl: '' }
+    { id: 'lukas-weike', name: 'Lukas Weike', googleCalendarUrl: '' },
+    // Test-Dummy zum Testen eingehender Anfragen – vor dem Livegang entfernen
+    { id: 'max-lingner', name: 'Max Lingner', email: 'max.lingner@koenigswege.com', googleCalendarUrl: '' }
   ],
 
   fields: {

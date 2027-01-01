@@ -1673,3 +1673,6 @@ footer { background: var(--navy); }
 .pdf-locked { background: var(--cream); border: 2px dashed var(--sand-dark); border-radius: 16px; padding: 18px 20px; text-align: center; }
 .pdf-locked p { color: var(--text); font-size: 0.95rem; margin-bottom: 14px; }
 [hidden].pdf-locked, #pdf-unlocked[hidden] { display: none; }
+.team-card--test { border-style: dashed; }
+.team-badge--test { background: var(--gold-soft, #FFF3D6); color: var(--navy); border: 1px solid var(--sand-dark); }
+.team-facts a { color: var(--navy); font-weight: 600; word-break: break-all; }

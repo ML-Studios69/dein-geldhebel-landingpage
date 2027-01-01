@@ -301,7 +301,7 @@
   </footer>
 
   <script src="assets/js/geldhebel-pdf.js?v=f0028dd5"></script>
-  <script src="assets/js/form-config.js?v=985153b5"></script>
+  <script src="assets/js/form-config.js?v=a8e9b70c"></script>
   <script src="assets/js/forms.js?v=2ae49c69"></script>
   <script>
     // URL-Parameter (Name/E-Mail aus Opt-in) vorausfüllen
@@ -439,6 +439,8 @@
       const share = document.getElementById('t-share-check').checked;
       if (!share) document.getElementById('t-checkdata').value = '';
       const pref = (form.querySelector('input[name="contactPref"]:checked') || {}).value || 'Rückruf';
+      const bSel = ((window.GELDHEBEL_FORMS || {}).berater || []).find(function (b) { return b.id === new URLSearchParams(location.search).get('berater'); });
+      const beraterMail = bSel && bSel.email ? bSel.email : '';
       const full = document.getElementById('t-name').value.trim().split(/\s+/);
       const data = {
         [f.email]: document.getElementById('t-email').value.trim(),
@@ -446,7 +448,7 @@
         [f.lastName]: full.slice(1).join(' '),
         [f.phone]: document.getElementById('t-phone').value.trim(),
         [f.time]: document.getElementById('t-time').value,
-        [f.note]: ('Kontaktwunsch: ' + pref + '\n' + document.getElementById('t-note').value.trim()).trim(),
+        [f.note]: ('Kontaktwunsch: ' + pref + '\n' + (beraterMail ? 'Berater-E-Mail: ' + beraterMail + '\n' : '') + document.getElementById('t-note').value.trim()).trim(),
         [f.check]: share ? F.summarizeCheck(storedCheck) : ''
       };
       const btn = form.querySelector('button[type="submit"]');
