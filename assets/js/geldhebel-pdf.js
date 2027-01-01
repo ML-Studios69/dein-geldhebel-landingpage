@@ -317,7 +317,7 @@
     y += 7;
     paragraph(hasCheck
       ? 'Passend zu deinen Antworten: Hak die Punkte nacheinander ab. Die Sofort-Hebel bringen schnell Geld, die Vorsorge-Punkte wirken langfristig.'
-      : 'Das ist die allgemeine Checkliste. Für deine persönliche Ampel-Auswertung mach den kostenlosen Finanzcheck (rund 20 Fragen) auf ' + SITE.replace('https://', '') + '.',
+      : 'Das ist die allgemeine Checkliste. Für deine persönliche Ampel-Auswertung mach den kostenlosen Finanzcheck (16 Fragen) auf ' + SITE.replace('https://', '') + '.',
       10, C.muted, { after: 6 });
 
     const list = buildChecklist(check);
