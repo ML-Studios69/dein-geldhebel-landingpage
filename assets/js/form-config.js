@@ -30,7 +30,7 @@ window.GELDHEBEL_FORMS = {
     { id: 'lukas-maus', name: 'Lukas Maus', googleCalendarUrl: '' },
     { id: 'lukas-weike', name: 'Lukas Weike', googleCalendarUrl: '' },
     // Test-Dummy zum Testen eingehender Anfragen – vor dem Livegang entfernen
-    { id: 'max-lingner', name: 'Max Lingner', email: 'max.lingner@koenigswege.com', googleCalendarUrl: '' }
+    { id: 'max-lingner', name: 'Max Lingner', test: true, email: 'max.lingner@koenigswege.com', googleCalendarUrl: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2PBfrW6WrA_ej5y9eTkLKno3heuTcHBtmg5XScghQAesvBfw1L44Hshfp0wPMKoOdrdWYQHWtL?gv=true' }
   ],
 
   fields: {

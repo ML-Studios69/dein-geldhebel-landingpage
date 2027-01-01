@@ -301,7 +301,7 @@
   </footer>
 
   <script src="assets/js/geldhebel-pdf.js?v=f0028dd5"></script>
-  <script src="assets/js/form-config.js?v=a8e9b70c"></script>
+  <script src="assets/js/form-config.js?v=50c62628"></script>
   <script src="assets/js/forms.js?v=2ae49c69"></script>
   <script>
     // URL-Parameter (Name/E-Mail aus Opt-in) vorausfüllen
@@ -331,7 +331,8 @@
       const cfg = window.GELDHEBEL_FORMS || {};
       const team = (cfg.berater || []).filter(function (b) { return b && b.id && b.name; });
       const wanted = team.find(function (b) { return b.id === params.get('berater'); }) || null;
-      const options = team.filter(function (b) { return b.googleCalendarUrl; })
+      // Testprofile erscheinen nur, wenn sie gezielt von der Team-Seite gewählt wurden
+      const options = team.filter(function (b) { return b.googleCalendarUrl && (!b.test || (wanted && wanted.id === b.id)); })
         .map(function (b) { return { id: b.id, label: b.name, url: b.googleCalendarUrl }; });
       if (cfg.googleCalendarUrl) options.unshift({ id: 'team', label: 'Egal – nächster freier Termin', url: cfg.googleCalendarUrl });
 
