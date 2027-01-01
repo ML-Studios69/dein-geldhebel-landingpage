@@ -1,5 +1,5 @@
 /*
- * Dein Geldhebel – persönliche Ergebnis-PDF
+ * Ingo der Finanzflamingo – persönliche Ergebnis-PDF
  * Erstellt die PDF komplett im Browser (jsPDF, MIT-Lizenz, lokal unter assets/js/vendor).
  * Es werden keine Daten an einen Server übertragen.
  */
@@ -138,7 +138,7 @@
       stroke(C.border); doc.setLineWidth(0.3); doc.line(M, H - 16, W - M, H - 16);
       doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); setColor(C.muted);
       doc.text('Allgemeine Information, keine Anlage-, Steuer- oder Rechtsberatung. Erstellt lokal in deinem Browser.', M, H - 11);
-      doc.text(`Dein Geldhebel · ML Studios · ${SITE.replace('https://', '')}`, M, H - 7);
+      doc.text(`Ingo der Finanzflamingo · ML Studios · ${SITE.replace('https://', '')}`, M, H - 7);
       doc.text(`Seite ${page} von ${total}`, W - M, H - 7, { align: 'right' });
     }
 
@@ -196,7 +196,7 @@
     if (hasCheck) {
       header('Dein Finanzcheck-Ergebnis');
       doc.setFont('helvetica', 'bold'); doc.setFontSize(20); setColor(C.navy);
-      doc.text(name ? `${name}, dein Geldhebel-Ergebnis` : 'Dein Geldhebel-Ergebnis', M, y);
+      doc.text(name ? `${name}, dein Finanzcheck-Ergebnis` : 'Dein Finanzcheck-Ergebnis', M, y);
       y += 7;
       const qn = (check.meta && check.meta.questionCount) ? ` (${check.meta.questionCount} beantwortete Fragen)` : '';
       paragraph(`Auswertung deines Finanzchecks${qn} in ${check.ampel.length} Bereichen. Die Ampel zeigt, wo du gut aufgestellt bist und wo sich ein genauer Blick lohnt.`, 10, C.muted, { after: 5 });
@@ -313,7 +313,7 @@
     // ---------- Seite 2: Checkliste ----------
     header('Deine Checkliste');
     doc.setFont('helvetica', 'bold'); doc.setFontSize(20); setColor(C.navy);
-    doc.text(hasCheck ? 'Deine persönliche Geldhebel-Checkliste' : 'Deine Geldhebel-Checkliste', M, y);
+    doc.text(hasCheck ? 'Deine persönliche Checkliste' : 'Ingos Checkliste für mehr Netto & Rente', M, y);
     y += 7;
     paragraph(hasCheck
       ? 'Passend zu deinen Antworten: Hak die Punkte nacheinander ab. Die Sofort-Hebel bringen schnell Geld, die Vorsorge-Punkte wirken langfristig.'
@@ -338,7 +338,7 @@
     const total = doc.getNumberOfPages();
     for (let p = 1; p <= total; p++) { doc.setPage(p); footer(p, total); }
 
-    doc.setProperties({ title: 'Ingo der Finanzflamingo – persönliches Ergebnis', author: 'Dein Geldhebel · ML Studios' });
+    doc.setProperties({ title: 'Ingo der Finanzflamingo – persönliches Ergebnis', author: 'Ingo der Finanzflamingo · ML Studios' });
     return doc;
   }
 
@@ -357,9 +357,12 @@
     buildChecklist,
     download: async function (opts) {
       opts = opts || {};
+      const check = opts.check !== undefined ? opts.check : readCheck();
+      // Das PDF gibt es nur nach dem persönlichen Finanzcheck
+      if (!check || !check.ampel || !check.ampel.length) throw new Error('no-check');
       const jsPDF = await loadJsPdf();
-      const doc = generate(jsPDF, opts.check !== undefined ? opts.check : readCheck(), cleanName(opts.name));
-      doc.save(opts.fileName || 'Dein-Geldhebel-Ergebnis.pdf');
+      const doc = generate(jsPDF, check, cleanName(opts.name));
+      doc.save(opts.fileName || 'Finanzflamingo-Ergebnis.pdf');
       return doc;
     }
   };

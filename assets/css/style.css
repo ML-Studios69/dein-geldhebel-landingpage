@@ -781,3 +781,7 @@ body { background: #FAF8F4; }
   .logo__ava { width: 30px; height: 30px; }
   .site-header .btn--gold { padding: .5rem .7rem; font-size: .82rem; white-space: nowrap; }
 }
+
+/* Einheitlicher Hintergrund wie auf den Hauptseiten */
+.legal { background: #FAF8F4; }
+.legal .meta { color: #5B6478; }

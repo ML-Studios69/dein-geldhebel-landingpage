@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Dein Geldhebel – Vanilla JS (keine Frameworks, keine externen Abhängigkeiten)
+   Ingo der Finanzflamingo – Vanilla JS (keine Frameworks, keine externen Abhängigkeiten)
 
    1) Sticky Header
    2) Interaktiver 5-Schritte-Geldhebel-Check mit Ampel-Auswertung

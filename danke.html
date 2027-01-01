@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deine Checkliste &amp; 30-Minuten-Check | Dein Geldhebel</title>
+  <title>Deine Checkliste &amp; 30-Minuten-Check | Ingo der Finanzflamingo</title>
   <style>
     :root {
       --navy: #0D1B2A;
@@ -158,22 +158,50 @@
     .pref-opt input { width: auto; margin: 0; flex: 0 0 auto; }
     .pref-opt { white-space: nowrap; font-size: 0.92rem; }
     .pref-opt:has(input:checked) { border-color: #1B2B4B; background: #F6F2EA; }
+
+    /* === Einheitliches Branding (Ingo der Finanzflamingo) === */
+    :root { --navy: #13264A; --navy-light: #1E3A68; --rose: #D06A8A; --rose-soft: #F6E7EC; --cream: #FAF8F4; --sand: #E8E4DC; --sand-dark: #DCD6CB; --bg: #FAF8F4; --text: #1A2433; --muted: #5B6478; --border: #E8E4DC; --gold: #D06A8A; --gold-soft: #F6E7EC; }
+    body { background: var(--cream); }
+    header { background: rgba(250,248,244,0.96); border-bottom: 1px solid var(--sand); padding: 12px 20px; text-align: left; }
+    .d-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; max-width: 820px; }
+    header { display: flex; justify-content: center; }
+    header .d-brand { width: 100%; max-width: 780px; }
+    .d-brand img { border-radius: 50%; background: var(--rose-soft); box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--sand); }
+    .d-brand-title { display: block; color: var(--navy); font-weight: 800; font-size: 1.15rem; line-height: 1.15; }
+    .d-brand-title b { color: var(--rose); }
+    .d-brand-sub { display: block; color: var(--muted); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+    .d-eyebrow { font-size: 0.78rem; font-weight: 800; color: var(--rose); text-transform: uppercase; letter-spacing: 0.06em; }
+    .card { border-color: var(--sand); box-shadow: 0 14px 34px rgba(19,38,74,0.08); border-radius: 18px; }
+    .btn-gold { background: var(--navy); color: #fff; border: 0; border-radius: 16px; box-shadow: 0 4px 0 #0A1730; }
+    .btn-gold:hover { background: var(--navy-light); color: #fff; box-shadow: 0 5px 0 #0A1730; }
+    .btn-navy { background: #fff; color: var(--navy); border: 2px solid var(--sand-dark); border-radius: 16px; box-shadow: 0 3px 0 var(--sand-dark); }
+    .btn-navy:hover { background: var(--cream); border-color: var(--navy); box-shadow: 0 4px 0 var(--sand-dark); }
+    .booking-box { border-color: var(--sand-dark); background: #fff; }
+    .check-preview { background: var(--rose-soft); border-color: #E9C3D0; }
+    .form-row input, .form-row select, .form-row textarea { border-color: var(--sand-dark); background: #fff; }
+    .form-row input:focus, .form-row select:focus, .form-row textarea:focus { outline: 2px solid var(--rose); outline-offset: 1px; }
+    [hidden] { display: none !important; }
+    footer a { color: var(--navy); }
   </style>
 </head>
 <body>
 
   <header>
-    <a href="index.html">← Ingo der Finanzflamingo · Dein Geldhebel</a>
+    <a href="index.html" class="d-brand" aria-label="Ingo der Finanzflamingo, zur Startseite">
+      <img src="assets/img/ingo-avatar.webp" width="44" height="44" alt="" />
+      <span><span class="d-brand-title">Ingo der <b>Finanzflamingo</b></span><span class="d-brand-sub">Dein Finanzhelfer für mehr Netto und Rente</span></span>
+    </a>
   </header>
 
   <div class="container">
     <!-- Schritt 1: PDF Download & Kassenkompass -->
     <div class="card">
-      <span style="font-size:0.8rem;font-weight:700;color:#B8941F;text-transform:uppercase;">Schritt 1 · Sofort verfügbar</span>
-      <h1 id="pdf-headline">Deine 2-Seiten-Checkliste ist bereit!</h1>
-      <p><span id="pdf-intro">Lade dir jetzt den kompakten Leitfaden herunter</span> und prüfe im zweiten Schritt direkt neutral über <strong>Kassenkompass.de</strong>, wie viel Bonus &amp; Zusatzbeitrag bei deiner Krankenkasse drin sind.</p>
+      <span class="d-eyebrow">Schritt 1 · Deine Checkliste</span>
+      <h1 id="pdf-headline">Deine persönliche Checkliste</h1>
+      <p><span id="pdf-intro">Lade dir jetzt den kompakten Leitfaden herunter</span>. Außerdem kannst du direkt neutral über <strong>Kassenkompass.de</strong> prüfen, wie viel Bonus &amp; Zusatzbeitrag bei deiner Krankenkasse drin sind.</p>
       <div class="btn-row">
-        <button type="button" class="btn-gold" id="pdf-btn">📄 Checkliste als PDF herunterladen</button>
+        <button type="button" class="btn-gold" id="pdf-btn" hidden>📄 Mein Ergebnis als PDF herunterladen</button>
+        <a href="finanzcheck.html" class="btn-gold" id="pdf-start">🚦 Zuerst den Finanzcheck machen →</a>
         <a href="https://kassenkompass.de/bonusrechner.php?fra=19&bdt=eyJ2IjoiNTRRMjdWIiwidmFyIjoiYmVpdHJhZ3NzaWVnZXIifQ.R3WG_GiYsTs25WnvW3S1ng" target="_blank" rel="noopener noreferrer" class="btn-navy">Krankenkasse auf Kassenkompass prüfen* →</a>
       </div>
       <p style="font-size:0.86rem;line-height:1.5;color:#0D1B2A;margin-top:14px;padding-top:12px;border-top:1px dashed #CBD5E1;"><strong>* Werbe- bzw. Partnerlink:</strong> Bei einem Wechsel erhalten wir gegebenenfalls eine Vergütung. Für dich entsteht dadurch kein Nachteil.</p>
@@ -182,7 +210,7 @@
 
     <!-- Schritt 2: 30-Minuten-Check Anfrage -->
     <div class="card" id="termin">
-      <span style="font-size:0.8rem;font-weight:700;color:#B8941F;text-transform:uppercase;">Schritt 2 · Optional &amp; 100 % unverbindlich</span>
+      <span class="d-eyebrow">Schritt 2 · Optional &amp; 100 % unverbindlich</span>
       <h2>Dein kostenloser 30-Minuten-Check – persönliche Beratung</h2>
       <p>Im 30-Minuten-Check sprichst du <strong>persönlich mit einem zugelassenen Berater</strong> – kein Bot, kein Callcenter. Gemeinsam schaut ihr, wie viel Krankenkassen-Bonus, staatliche Zulagen und Kostenersparnis in deiner Situation möglich sind.</p>
       <p class="termin-free"><strong>Für dich komplett kostenfrei:</strong> Die Tippgeber-Vergütung trägt der Makler – du zahlst nichts und gehst keine Verpflichtung ein.</p>
@@ -272,9 +300,9 @@
     <a href="datenschutz.html">Datenschutz</a>
   </footer>
 
-  <script src="assets/js/geldhebel-pdf.js?v=07e5d4e0"></script>
+  <script src="assets/js/geldhebel-pdf.js?v=f0028dd5"></script>
   <script src="assets/js/form-config.js?v=985153b5"></script>
-  <script src="assets/js/forms.js?v=e8d57739"></script>
+  <script src="assets/js/forms.js?v=2ae49c69"></script>
   <script>
     // URL-Parameter (Name/E-Mail aus Opt-in) vorausfüllen
     // Name/E-Mail aus der Checklisten-Anmeldung vorausfüllen (sessionStorage, ältere Links: URL-Parameter)
@@ -366,7 +394,11 @@
     })();
 
     // Persönliche Ergebnis-PDF (wird lokal im Browser erzeugt)
-    if (storedCheck && storedCheck.ampel) {
+    const intro = document.getElementById('pdf-intro');
+    intro.textContent = 'Deine Checkliste entsteht aus deinen Antworten im Finanzcheck – mach ihn zuerst (16 Fragen, ca. 3 Minuten), danach kannst du dein PDF hier herunterladen';
+    if (storedCheck && storedCheck.ampel && storedCheck.ampel.length) {
+      document.getElementById('pdf-btn').hidden = false;
+      document.getElementById('pdf-start').hidden = true;
       document.getElementById('pdf-headline').textContent = 'Dein persönliches Ergebnis ist bereit!';
       document.getElementById('pdf-intro').textContent = 'Lade dir jetzt deine Ampel-Auswertung mit passender Checkliste als PDF herunter';
       document.getElementById('pdf-btn').textContent = '📄 Mein Ergebnis als PDF herunterladen';

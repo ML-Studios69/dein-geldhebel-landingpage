@@ -1,4 +1,4 @@
-/* Dein Geldhebel – gemeinsame Seiten-Skripte (Header, Einblend-Effekte, Mobile-Navigation) */
+/* Ingo der Finanzflamingo – gemeinsame Seiten-Skripte (Header, Einblend-Effekte, Mobile-Navigation) */
     // Design-Update: Header beim Scrollen, Fortschrittsbalken, aktive Navigation, Einblend-Effekte, Zähler
     (function () {
       const header = document.querySelector('header');

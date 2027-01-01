@@ -1,5 +1,5 @@
 /*
- * Dein Geldhebel – Formular-Versand an Brevo
+ * Ingo der Finanzflamingo – Formular-Versand an Brevo
  * Benötigt assets/js/form-config.js
  */
 (function () {
@@ -10,7 +10,7 @@
   // Sendet Felder an ein Brevo-Formular. Gibt true zurück, wenn gesendet.
   async function sendToBrevo(url, data) {
     if (!url) {
-      console.warn('[Dein Geldhebel] Keine Brevo-Formularadresse in assets/js/form-config.js eingetragen – Daten wurden nicht übertragen.');
+      console.warn('[Finanzflamingo] Keine Brevo-Formularadresse in assets/js/form-config.js eingetragen – Daten wurden nicht übertragen.');
       return false;
     }
     if (navigator.onLine === false) throw new Error('offline');

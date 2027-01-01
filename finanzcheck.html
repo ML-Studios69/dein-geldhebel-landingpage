@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Finanzcheck – Dein Geldhebel | Mehr Netto &amp; Rente</title>
+  <title>Finanzcheck | Ingo der Finanzflamingo</title>
   <meta name="description" content="Kostenloser, anonymer Finanzcheck: 16 kurze Fragen, sofortige Ampel-Auswertung zu Netto, Krankenkassen-Bonus und Altersvorsorge." />
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="assets/css/app.css?v=930bc741" />
+  <link rel="stylesheet" href="assets/css/app.css?v=a07993b8" />
 </head>
 <body>
   <!-- Header -->
   <header>
     <div class="nav-inner">
-      <a href="index.html" class="brand" aria-label="Ingo der Finanzflamingo – Dein Geldhebel, zur Startseite">
+      <a href="index.html" class="brand" aria-label="Ingo der Finanzflamingo, zur Startseite">
         <img class="brand-logo brand-ava" src="assets/img/ingo-avatar.webp" width="48" height="48" alt="" />
         <div>
           <span class="brand-title">Ingo der <b>Finanzflamingo</b></span>
@@ -38,7 +38,7 @@
         <li><a href="finanzcheck.html" aria-current="page"><span class="mm-ico" aria-hidden="true">✅</span><span>Finanzcheck<small>16 Fragen, anonym im Browser</small></span></a></li>
         <li><a href="rechner.html"><span class="mm-ico" aria-hidden="true">📈</span><span>Geldhebel-Rechner<small>Rentenlücke, Sparplan, Förderung</small></span></a></li>
         <li><a href="altersvorsorgedepot.html"><span class="mm-ico" aria-hidden="true">🏦</span><span>Altersvorsorgedepot<small>Zulagen &amp; worauf du achten solltest</small></span></a></li>
-        <li><a href="finanzcheck.html#pdf-sichern"><span class="mm-ico" aria-hidden="true">📄</span><span>Checkliste sichern<small>Kostenloses PDF</small></span></a></li>
+        <li><a href="finanzcheck.html#pdf-sichern"><span class="mm-ico" aria-hidden="true">📄</span><span>Persönliche Checkliste<small>PDF nach deinem Finanzcheck</small></span></a></li>
         <li><a href="info.html"><span class="mm-ico" aria-hidden="true">🤝</span><span>So läuft’s &amp; Transparenz<small>Ablauf und wie wir arbeiten</small></span></a></li>
         <li><a href="team.html"><span class="mm-ico" aria-hidden="true">👥</span><span>Unser Team<small>Wer hinter Ingo steckt</small></span></a></li>
         <li><a href="info.html#faq"><span class="mm-ico" aria-hidden="true">💬</span><span>Häufige Fragen</span></a></li>
@@ -109,7 +109,7 @@
         <div class="result-box" id="result-container">
           <div class="result-header">
             <span style="font-size:0.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;">Deine persönliche Auswertung</span>
-            <h2 style="font-size:1.6rem;color:var(--navy);margin-top:4px;">Dein individuelles Geldhebel-Ergebnis</h2>
+            <h2 style="font-size:1.6rem;color:var(--navy);margin-top:4px;">Dein persönliches Finanzcheck-Ergebnis</h2>
             <p class="result-count" id="result-count"></p>
             <div class="potential-badge" id="potential-badge">Geschätzter ungenutzter Hebel: ca. 480 € – 960 € / Jahr</div>
           </div>
@@ -132,7 +132,7 @@
           </div>
 
           <div class="result-actions">
-            <a href="#pdf-sichern" class="btn-gold">✓ 2-Seiten-PDF + Checkliste kostenlos sichern</a>
+            <a href="#pdf-sichern" class="btn-gold">✓ Meine persönliche Checkliste als PDF sichern</a>
             <a href="danke.html#termin" class="btn-navy" id="btn-to-termin">Kostenlosen 30-Minuten-Check anfragen →</a>
           </div>
           <div style="text-align:center;margin-top:14px;">
@@ -149,7 +149,12 @@
       <div class="optin-box">
         <span class="section-eyebrow">Deine persönliche Checkliste</span>
         <h2 style="color:var(--navy);margin-bottom:8px;">Deine Auswertung als PDF – mit Ampel, Potenzialen &amp; To-dos</h2>
-        <p style="color:var(--muted);font-size:0.95rem;margin-bottom:20px;">Das PDF wird aus <strong>deinen Antworten im Finanzcheck</strong> erstellt – nicht zu verwechseln mit der allgemeinen Checkliste ohne Fragen. Trag deine E-Mail-Adresse ein – du gelangst sofort zur Download-Seite mit deinem PDF und kannst optional deinen persönlichen 30-Minuten-Check anfragen.</p>
+        <div id="pdf-locked" class="pdf-locked">
+          <p><strong>🔒 Erst der Check, dann dein PDF:</strong> Die Checkliste wird aus deinen Antworten im Finanzcheck erstellt. Beantworte zuerst die 16 Fragen – danach kannst du dir hier deine persönliche Checkliste als PDF sichern.</p>
+          <a href="#finanzcheck" class="btn-gold" id="pdf-locked-start">Finanzcheck jetzt starten →</a>
+        </div>
+        <div id="pdf-unlocked" hidden>
+        <p style="color:var(--muted);font-size:0.95rem;margin-bottom:20px;">Das PDF wird aus <strong>deinen Antworten im Finanzcheck</strong> erstellt. Trag deine E-Mail-Adresse ein – du gelangst sofort zur Download-Seite mit deinem PDF und kannst optional deinen persönlichen 30-Minuten-Check anfragen.</p>
 
         <form id="lead-form" action="danke.html" method="get">
           <div class="form-row">
@@ -167,6 +172,7 @@
           <button type="submit" class="btn-gold" style="width:100%;padding:14px;">Jetzt Checkliste sichern &amp; Ergebnis öffnen →</button>
           <p id="lead-error" style="display:none;color:#DC2626;font-size:0.86rem;margin-top:10px;"></p>
         </form>
+        </div>
       </div>
     </div>
   </section>
@@ -180,7 +186,7 @@
   <footer>
     <div class="footer-inner">
       <div>
-        <strong>Ingo der Finanzflamingo · Dein Geldhebel · ML Studios</strong><br />
+        <strong>Ingo der Finanzflamingo · ML Studios</strong><br />
         <span>✓ Keine Tracking-Cookies · Allgemeine Finanzbildung (keine Anlageberatung)</span>
       </div>
       <div class="footer-links">
@@ -997,6 +1003,7 @@
           kpis: kpis.map(([label, value, sub]) => ({ label, value, sub })),
           meta: { isEmployee, hasPrivate, isGKV, isRetired, isSelf, household, targetEmergency, targetMonths, pensionGap, questionCount, cashStatus: cards.cash.status, createdAt: new Date().toISOString() }
         }));
+        if (window.unlockPdf) window.unlockPdf();
       } catch (e) {}
     }
 
@@ -1020,14 +1027,23 @@
     renderQuestion();
   </script>
   <script src="assets/js/form-config.js?v=985153b5"></script>
-  <script src="assets/js/forms.js?v=e8d57739"></script>
+  <script src="assets/js/forms.js?v=2ae49c69"></script>
   <script>
     // Checklisten-Anmeldung: an Brevo (Double-Opt-in) senden, dann zur Danke-Seite
     (function () {
       const form = document.getElementById('lead-form');
+      // PDF nur nach abgeschlossenem Check freischalten
+      const hasCheck = () => { try { const c = JSON.parse(sessionStorage.getItem('geldhebel_check') || 'null'); return !!(c && c.ampel && c.ampel.length); } catch (e) { return false; } };
+      window.unlockPdf = function () {
+        const ok = hasCheck();
+        document.getElementById('pdf-locked').hidden = ok;
+        document.getElementById('pdf-unlocked').hidden = !ok;
+      };
+      window.unlockPdf();
       if (!form || !window.GeldhebelForms) return;
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
+        if (!hasCheck()) { window.unlockPdf(); return; }
         const F = window.GeldhebelForms, f = F.cfg.fields;
         const name = document.getElementById('lead-name').value.trim();
         const email = document.getElementById('lead-email').value.trim();
@@ -1047,6 +1063,6 @@
       });
     })();
   </script>
-  <script src="assets/js/site.js?v=5024033f"></script>
+  <script src="assets/js/site.js?v=1edf358f"></script>
 </body>
 </html>
